@@ -102,9 +102,30 @@
         <button type="button" id="rr-close" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
       </div>
       <div id="rr-list" class="twin-reel-cmt-list" style="margin-bottom:12px;"></div>
-      <form id="rr-form" style="display:flex;gap:8px;">
-        <input id="rr-input" class="twin-input" type="text" maxlength="400" placeholder="Viết bình luận cho video này..." required />
-        <button type="submit" id="rr-send" class="twin-btn twin-btn-primary twin-btn-sm">Gửi</button>
+      <form id="rr-form" class="twin-comment-form" style="margin-top:0;">
+        <a href="./profile.html" class="twin-cmt-avatar-wrap" title="Trang cá nhân">
+          <img id="rr-me-avatar" class="twin-avatar twin-cmt-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbeafe'/%3E%3C/svg%3E" alt="" />
+        </a>
+        <div class="twin-cmt-composer-main">
+          <div id="rr-replying-bar" class="twin-cmt-replying-bar" style="display:none;"></div>
+          <div id="rr-pill" class="twin-cmt-pill">
+            <input id="rr-input" class="twin-cmt-input" type="text" maxlength="400" placeholder="Bình luận về video này..." />
+            <div class="twin-cmt-tools">
+              <label class="twin-cmt-tool-btn" title="Đính kèm ảnh" aria-label="Đính kèm ảnh">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                <input id="rr-photo-input" type="file" accept="image/*" hidden />
+              </label>
+              <label class="twin-cmt-tool-btn" title="Đính kèm video" aria-label="Đính kèm video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/></svg>
+                <input id="rr-video-input" type="file" accept="video/*" hidden />
+              </label>
+              <button type="submit" id="rr-send" class="twin-cmt-send-btn" title="Gửi bình luận" aria-label="Gửi bình luận">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6a.75.75 0 0 0-1.05.84l1.95 6.06 9.2 1.5-9.2 1.5-1.95 6.06a.75.75 0 0 0 1.05.84Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="rr-attach-preview" class="twin-cmt-attach-preview" style="display:none;"></div>
+        </div>
       </form>
       <div id="rr-guest-hint" class="twin-guest-inline-note" style="display:none;">
         Chế độ Khách chỉ xem bình luận. <a href="./login.html">Đăng nhập</a> để bình luận video.
@@ -114,6 +135,12 @@
 
   <script type="module">
     import { initTwinPage, getSiteSettings } from "./assets/js/layout.js";
+    import {
+      renderCommentThreadHtml,
+      bindCommentThreadEvents,
+      toggleCommentReactionInDoc,
+      expandCommentThread
+    } from "./assets/js/post-ui.js";
     import {
       db,
       collection,
@@ -131,6 +158,7 @@
       limit,
       onSnapshot,
       serverTimestamp,
+      uploadToCloudinary,
       uploadVideoToCloudinary,
       readVideoMetadata,
       getVideoPosterUrl,
@@ -331,14 +359,127 @@
     const rrTitle = document.getElementById("rr-title");
     const rrList = document.getElementById("rr-list");
     const rrForm = document.getElementById("rr-form");
+    const rrMeAvatar = document.getElementById("rr-me-avatar");
+    const rrReplyingBar = document.getElementById("rr-replying-bar");
+    const rrPill = document.getElementById("rr-pill");
     const rrInput = document.getElementById("rr-input");
+    const rrPhotoInput = document.getElementById("rr-photo-input");
+    const rrVideoInput = document.getElementById("rr-video-input");
+    const rrAttachPreview = document.getElementById("rr-attach-preview");
     const rrSendBtn = document.getElementById("rr-send");
     const rrGuestHint = document.getElementById("rr-guest-hint");
     let replyingItemKey = null;
+    let rrFile = null;
+    let rrKind = "";
+    let rrObjUrl = "";
+    let rrReplyTarget = null;
+
+    const clearRrReplyTarget = () => {
+      rrReplyTarget = null;
+      if (rrReplyingBar) {
+        rrReplyingBar.innerHTML = "";
+        rrReplyingBar.style.display = "none";
+      }
+      if (rrInput && me && !isGuestUser(me)) {
+        rrInput.placeholder = `Bình luận dưới tên ${me.name || "bạn"}`;
+      }
+    };
+
+    const setRrReplyTarget = (target) => {
+      if (!target || !target.rootKey) {
+        clearRrReplyTarget();
+        return;
+      }
+      rrReplyTarget = {
+        rootKey: String(target.rootKey),
+        authorUid: String(target.authorUid || ""),
+        authorName: String(target.authorName || "Thành viên")
+      };
+      if (rrReplyingBar) {
+        rrReplyingBar.innerHTML = `
+          <span>Đang trả lời <strong>${escapeHtml(rrReplyTarget.authorName)}</strong></span>
+          <button type="button" class="twin-cmt-replying-cancel" title="Hủy trả lời" aria-label="Hủy trả lời">✕</button>
+        `;
+        rrReplyingBar.style.display = "flex";
+        rrReplyingBar.querySelector(".twin-cmt-replying-cancel")?.addEventListener("click", clearRrReplyTarget);
+      }
+      if (rrInput) {
+        rrInput.placeholder = `Trả lời ${rrReplyTarget.authorName}...`;
+        rrInput.focus();
+      }
+    };
+
+    const syncRrState = () => {
+      const ready = Boolean((rrInput?.value || "").trim() || rrFile);
+      rrPill?.classList.toggle("has-content", ready);
+    };
+
+    const clearRrAttachment = () => {
+      if (rrObjUrl) {
+        URL.revokeObjectURL(rrObjUrl);
+        rrObjUrl = "";
+      }
+      rrFile = null;
+      rrKind = "";
+      if (rrPhotoInput) rrPhotoInput.value = "";
+      if (rrVideoInput) rrVideoInput.value = "";
+      if (rrAttachPreview) {
+        rrAttachPreview.innerHTML = "";
+        rrAttachPreview.style.display = "none";
+      }
+      syncRrState();
+    };
+
+    const selectRrFile = (file, kind) => {
+      if (!file) return;
+      if (kind === "video") {
+        const cfg = getSiteSettings();
+        if (!cfg.allowVideoPosts && !isUserAdmin(me)) {
+          showToast("Quản trị viên hiện đã tạm tắt tải video.");
+          return;
+        }
+        const maxMb = cfg.maxVideoSizeMb || 100;
+        if (file.size > maxMb * 1024 * 1024) {
+          showToast(`Video quá lớn (giới hạn ${maxMb}MB).`);
+          return;
+        }
+      }
+      clearRrAttachment();
+      rrFile = file;
+      rrKind = kind;
+      rrObjUrl = URL.createObjectURL(file);
+      if (rrAttachPreview) {
+        rrAttachPreview.innerHTML = `
+          <div class="twin-cmt-attach-thumb">
+            ${
+              kind === "video"
+                ? `<video src="${rrObjUrl}" muted playsinline></video><span class="twin-cmt-attach-badge">Video</span>`
+                : `<img src="${rrObjUrl}" alt="Ảnh đính kèm" />`
+            }
+            <button type="button" class="twin-cmt-attach-rm" title="Gỡ tệp" aria-label="Gỡ tệp">✕</button>
+          </div>
+        `;
+        rrAttachPreview.style.display = "flex";
+        rrAttachPreview.querySelector(".twin-cmt-attach-rm")?.addEventListener("click", clearRrAttachment);
+      }
+      syncRrState();
+      rrInput?.focus();
+    };
+
+    rrInput?.addEventListener("input", syncRrState);
+    rrPhotoInput?.addEventListener("change", () => {
+      const f = rrPhotoInput.files?.[0];
+      if (f) selectRrFile(f, "image");
+    });
+    rrVideoInput?.addEventListener("change", () => {
+      const f = rrVideoInput.files?.[0];
+      if (f) selectRrFile(f, "video");
+    });
 
     document.getElementById("rr-close").onclick = () => {
       replyModal.classList.remove("open");
       replyingItemKey = null;
+      clearRrReplyTarget();
     };
 
     let uvFile = null;
@@ -570,35 +711,53 @@
       if (!item) return;
       const guest = isGuestUser(me);
       const list = [...getItemCommentsList(item)];
-      list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
       rrTitle.textContent = `Bình luận · ${item.authorName} (${list.length})`;
       if (!list.length) {
         rrList.innerHTML = '<div class="twin-post-meta" style="text-align:center;padding:18px 8px;">Chưa có bình luận nào. Hãy là người đầu tiên bình luận!</div>';
       } else {
-        rrList.innerHTML = list
-          .map(
-            (r) => `
-          <div class="twin-story-reply-item">
-            <a href="./profile.html?uid=${encodeURIComponent(r.authorUid || "")}" class="twin-avatar-link" title="Xem trang cá nhân">
-              <img class="twin-avatar twin-avatar-sm" src="${escapeHtml(r.authorAvatar || DEFAULT_AVATAR)}" alt="" />
-            </a>
-            <div style="min-width:0;flex:1;">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                <a href="./profile.html?uid=${encodeURIComponent(r.authorUid || "")}" class="twin-name-with-badge" style="font-weight:700;font-size:13px;"><span>${escapeHtml(r.authorName || "Thành viên")}</span>${renderAdminIconHtml(r.authorUid)}</a>
-                <span class="twin-post-meta" style="font-size:11px;">${escapeHtml(formatTime(r.createdAt || Date.now()))}</span>
-              </div>
-              <div style="font-size:13.5px;margin-top:2px;word-break:break-word;">${escapeHtml(r.text || "")}</div>
-            </div>
-          </div>`
-          )
-          .join("");
+        rrList.innerHTML = renderCommentThreadHtml(list, me);
+        const reelShareUrl = new URL("./reels.html", window.location.href);
+        reelShareUrl.search = `?id=${encodeURIComponent(item.id)}`;
+        bindCommentThreadEvents(rrList, {
+          currentUser: me,
+          shareUrl: reelShareUrl.href,
+          onReact: async (commentKey, reactionKey) => {
+            try {
+              const colName = item.source === "story" ? "stories" : "posts";
+              const fieldName = item.source === "story" ? "replies" : "comments";
+              const updated = await toggleCommentReactionInDoc({
+                collectionName: colName,
+                docId: item.id,
+                fieldName,
+                commentKey,
+                reactionKey,
+                currentUser: me,
+                notifyLink: `./reels.html?id=${encodeURIComponent(item.id)}`
+              });
+              if (updated && item.raw) {
+                item.raw[fieldName] = updated;
+                renderReplyModalContent(item);
+              }
+            } catch (err) {
+              showToast(friendlyError(err));
+            }
+          },
+          onReply: (target) => {
+            setRrReplyTarget(target);
+          }
+        });
       }
       rrForm.style.display = guest ? "none" : "flex";
+      if (!guest && me) {
+        if (rrMeAvatar) rrMeAvatar.src = me.avatar || DEFAULT_AVATAR;
+        if (rrInput && !rrReplyTarget) rrInput.placeholder = `Bình luận dưới tên ${me.name || "bạn"}`;
+      }
       rrGuestHint.style.display = guest ? "block" : "none";
     }
 
     function openReplyModal(item) {
       replyingItemKey = item.key;
+      clearRrReplyTarget();
       renderReplyModalContent(item);
       replyModal.classList.add("open");
       if (!isGuestUser(me)) setTimeout(() => rrInput.focus(), 60);
@@ -611,21 +770,64 @@
       const item = findLatestItem(replyingItemKey);
       if (!item) return;
       const text = rrInput.value.trim();
-      if (!text) return;
+      if (!text && !rrFile) return;
       rrSendBtn.disabled = true;
-      const commentObj = {
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        authorUid: me.uid,
-        authorName: me.name,
-        authorAvatar: me.avatar || DEFAULT_AVATAR,
-        text,
-        createdAt: Date.now()
-      };
+      rrInput.disabled = true;
+      const fileToUpload = rrFile;
+      const kindToUpload = rrKind;
+      const activeReply = rrReplyTarget ? { ...rrReplyTarget } : null;
+      let imageUrl = "";
+      let videoUrl = "";
+      let videoPoster = "";
       try {
+        if (fileToUpload && kindToUpload === "image") {
+          imageUrl = await uploadToCloudinary(fileToUpload);
+        } else if (fileToUpload && kindToUpload === "video") {
+          const cfg = getSiteSettings();
+          const uploaded = await uploadVideoToCloudinary(fileToUpload, null, {
+            maxSizeMb: cfg.maxVideoSizeMb || 100
+          });
+          videoUrl = uploaded.url;
+          videoPoster = uploaded.poster || getVideoPosterUrl(uploaded.url);
+        }
+        const commentObj = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          authorUid: me.uid,
+          authorName: me.name,
+          authorAvatar: me.avatar || DEFAULT_AVATAR,
+          text,
+          createdAt: Date.now()
+        };
+        if (activeReply) {
+          commentObj.parentId = activeReply.rootKey;
+          if (activeReply.authorUid) commentObj.replyToUid = activeReply.authorUid;
+          if (activeReply.authorName) commentObj.replyToName = activeReply.authorName;
+          expandCommentThread(activeReply.rootKey);
+        }
+        if (imageUrl) commentObj.imageUrl = imageUrl;
+        if (videoUrl) {
+          commentObj.videoUrl = videoUrl;
+          if (videoPoster) commentObj.videoPoster = videoPoster;
+        }
+        const notifDesc = text ? `"${text.slice(0, 45)}"` : videoUrl ? "[Video]" : "[Ảnh]";
+        const notifiedUids = new Set([me.uid]);
+        if (activeReply?.authorUid && !notifiedUids.has(activeReply.authorUid)) {
+          notifiedUids.add(activeReply.authorUid);
+          pushNotification(activeReply.authorUid, {
+            fromUid: me.uid,
+            fromName: me.name,
+            fromAvatar: me.avatar || DEFAULT_AVATAR,
+            type: "comment",
+            ...(item.source === "story" ? { storyId: item.id } : { postId: item.id }),
+            text: `đã trả lời bình luận của bạn: ${notifDesc}`,
+            link: `./reels.html?id=${encodeURIComponent(item.id)}`
+          }).catch(() => {});
+        }
         if (item.source === "story") {
-          if (item.authorUid && item.authorUid !== me.uid) {
+          if (item.authorUid && !notifiedUids.has(item.authorUid)) {
+            notifiedUids.add(item.authorUid);
             const chatId = getChatId(me.uid, item.authorUid);
-            await addDoc(collection(db, "messages", chatId, "items"), {
+            const msgPayload = {
               senderUid: me.uid,
               text,
               storyReply: {
@@ -634,14 +836,20 @@
                 previewText: (item.caption || "Video").slice(0, 80)
               },
               createdAt: serverTimestamp()
-            });
+            };
+            if (imageUrl) msgPayload.imageUrl = imageUrl;
+            if (videoUrl) {
+              msgPayload.videoUrl = videoUrl;
+              if (videoPoster) msgPayload.videoPoster = videoPoster;
+            }
+            await addDoc(collection(db, "messages", chatId, "items"), msgPayload);
             pushNotification(item.authorUid, {
               fromUid: me.uid,
               fromName: me.name,
               fromAvatar: me.avatar || DEFAULT_AVATAR,
               type: "message",
               storyId: item.id,
-              text: `đã bình luận video của bạn: "${text.slice(0, 45)}"`,
+              text: `đã bình luận video của bạn: ${notifDesc}`,
               link: `./messages.html?uid=${encodeURIComponent(me.uid)}`
             }).catch(() => {});
           }
@@ -652,24 +860,29 @@
           await updateDoc(doc(db, "posts", item.id), {
             comments: arrayUnion(commentObj)
           });
-          if (item.authorUid && item.authorUid !== me.uid) {
+          if (item.authorUid && !notifiedUids.has(item.authorUid)) {
+            notifiedUids.add(item.authorUid);
             pushNotification(item.authorUid, {
               fromUid: me.uid,
               fromName: me.name,
               fromAvatar: me.avatar || DEFAULT_AVATAR,
               type: "comment",
               postId: item.id,
-              text: `đã bình luận video của bạn: "${text.slice(0, 45)}"`,
+              text: `đã bình luận video của bạn: ${notifDesc}`,
               link: `./reels.html?id=${encodeURIComponent(item.id)}`
             }).catch(() => {});
           }
         }
         rrInput.value = "";
+        clearRrAttachment();
+        clearRrReplyTarget();
         showToast("Đã gửi bình luận!");
       } catch (err) {
         showToast(friendlyError(err));
       } finally {
+        rrInput.disabled = false;
         rrSendBtn.disabled = false;
+        syncRrState();
       }
     };
 
@@ -738,13 +951,14 @@
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               <span>Đăng video</span>
             </button>
-            <div style="display:flex;align-items:center;gap:6px;pointer-events:auto;">
-              <button type="button" class="twin-reel-top-btn twin-reel-speed-btn btn-reel-speed" title="Tốc độ phát (1x / 1.5x / 2x)">${globalSpeed}x</button>
-              <button type="button" class="twin-reel-top-btn btn-reel-clean" title="Chế độ xem sạch (Ẩn/Hiện chữ)" aria-label="Chế độ xem sạch">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"/><circle cx="12" cy="12" r="2.8"/></svg>
-              </button>
-              <button type="button" class="twin-reel-top-btn btn-reel-mute" title="Bật âm thanh" aria-label="Âm thanh">${globalMuted ? ICON.muted : ICON.sound}</button>
-            </div>
+          </div>
+
+          <div class="twin-reel-utility-btns">
+            <button type="button" class="twin-reel-top-btn twin-reel-speed-btn btn-reel-speed" title="Tốc độ phát (1x / 1.5x / 2x)">${globalSpeed}x</button>
+            <button type="button" class="twin-reel-top-btn btn-reel-clean" title="Chế độ xem sạch (Ẩn/Hiện chữ)" aria-label="Chế độ xem sạch">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"/><circle cx="12" cy="12" r="2.8"/></svg>
+            </button>
+            <button type="button" class="twin-reel-top-btn btn-reel-mute" title="Bật âm thanh" aria-label="Âm thanh">${globalMuted ? ICON.muted : ICON.sound}</button>
           </div>
 
           <div class="twin-reel-rail">

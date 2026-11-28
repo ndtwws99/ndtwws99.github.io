@@ -294,11 +294,10 @@ svg { display: block; flex-shrink: 0; }
 .twin-nav-link.twin-nav-tab {
   width: auto;
   min-width: 82px;
-  padding: 0 18px;
+  padding: 0 16px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
   font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -312,9 +311,6 @@ svg { display: block; flex-shrink: 0; }
 .twin-nav-link.active {
   color: var(--text);
   font-weight: 800;
-}
-.twin-nav-link.active svg {
-  stroke-width: 2.35;
 }
 .twin-nav-link.active::after {
   content: "";
@@ -2119,30 +2115,56 @@ svg { display: block; flex-shrink: 0; }
   grid-template-columns: repeat(4, 1fr);
   gap: 4px;
   padding-top: 6px;
+  margin-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+}
+.twin-post-actions .twin-react-wrap {
+  display: flex;
 }
 .twin-action-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 7px;
+  width: 100%;
   min-height: 40px;
-  padding: 8px;
+  padding: 8px 10px;
   border-radius: var(--radius-sm);
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-3);
   transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
 }
+.twin-action-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.twin-action-count {
+  font-size: 13.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
 .twin-action-btn svg {
+  width: 20px;
+  height: 20px;
   transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .twin-action-btn:hover {
+  color: var(--text);
   background: var(--surface-2);
 }
 .twin-action-btn:hover svg { transform: scale(1.08); }
 .twin-action-btn:active { transform: scale(0.92); }
 .twin-action-btn.reacted {
   color: var(--primary);
+}
+.twin-action-btn.reacted .twin-action-count {
+  font-weight: 600;
 }
 .twin-action-emoji {
   font-size: 20px;
@@ -2281,15 +2303,410 @@ svg { display: block; flex-shrink: 0; }
 
 /* Comments */
 .twin-comments { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
-.twin-comment-item { display: flex; gap: 9px; margin-bottom: 10px; }
-.twin-comment-bubble {
-  background: var(--surface-2);
-  padding: 8px 13px;
-  border-radius: 16px;
+.twin-comment-thread { margin-bottom: 12px; }
+.twin-comment-thread:last-child { margin-bottom: 0; }
+.twin-comment-item { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+.twin-comment-thread .twin-comment-item { margin-bottom: 0; }
+.twin-comment-item.is-reply { gap: 8px; }
+.twin-avatar-xs { width: 26px; height: 26px; }
+.twin-comment-replies {
+  position: relative;
+  margin-left: 42px;
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.twin-cmt-reply-slot.is-hidden-reply {
+  display: none;
+}
+.twin-cmt-more-replies {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0 2px 26px;
+  margin-top: -2px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-3);
+  cursor: pointer;
+  align-self: flex-start;
+  transition: color 0.14s ease;
+}
+.twin-cmt-more-replies:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.twin-cmt-branch-curve {
+  position: absolute;
+  left: 11px;
+  top: -12px;
+  width: 11px;
+  height: 22px;
+  border-left: 1.8px solid var(--border-strong);
+  border-bottom: 1.8px solid var(--border-strong);
+  border-bottom-left-radius: 10px;
+  pointer-events: none;
+}
+.twin-comment-body-col {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.twin-cmt-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  line-height: 1.3;
+}
+.twin-cmt-author-link {
+  font-weight: 700;
   font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+}
+.twin-cmt-author-link:hover {
+  text-decoration: underline;
+}
+.twin-cmt-dot {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1;
+}
+.twin-comment-time {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.twin-cmt-text {
+  font-size: 14px;
+  line-height: 1.42;
+  color: var(--text);
+  word-break: break-word;
   max-width: 100%;
 }
-.twin-comment-form { display: flex; gap: 8px; margin-top: 10px; }
+.twin-cmt-mention {
+  font-weight: 700;
+  color: #1877f2;
+  margin-right: 3px;
+}
+.twin-cmt-mention:hover {
+  text-decoration: underline;
+}
+.twin-comment-meta-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+  flex-wrap: wrap;
+}
+.twin-cmt-meta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  padding: 2px 0;
+  cursor: pointer;
+  transition: color 0.14s ease, transform 0.12s ease;
+}
+.twin-cmt-meta-btn:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+.twin-cmt-like-btn {
+  text-decoration: none !important;
+}
+.twin-cmt-like-btn:active {
+  transform: scale(0.92);
+}
+.twin-cmt-like-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.twin-cmt-rx-active {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+}
+.twin-cmt-like-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.twin-cmt-meta-btn.reacted {
+  font-weight: 700;
+}
+.twin-cmt-rx-summary {
+  display: inline-flex;
+  align-items: center;
+  margin-left: -4px;
+}
+.twin-cmt-rx-mini {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  object-fit: contain;
+  display: block;
+}
+.twin-cmt-rx-mini + .twin-cmt-rx-mini {
+  margin-left: -4px;
+}
+.twin-cmt-react-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.twin-cmt-react-picker {
+  bottom: calc(100% + 6px);
+  left: -6px;
+  padding: 5px 7px;
+  gap: 4px;
+  z-index: 60;
+}
+.twin-cmt-react-picker::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+}
+.twin-cmt-react-picker .twin-react-emoji {
+  width: 30px;
+  height: 30px;
+}
+.twin-cmt-react-picker .twin-rx-picker-img {
+  width: 26px;
+  height: 26px;
+}
+@media (hover: hover) {
+  .twin-cmt-react-wrap:hover .twin-cmt-react-picker {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+  }
+}
+.twin-cmt-react-wrap.open .twin-cmt-react-picker {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+.twin-cmt-replying-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 12px;
+  background: var(--primary-soft);
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.twin-cmt-replying-bar strong {
+  color: var(--text);
+}
+.twin-cmt-replying-cancel {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-3);
+  background: transparent;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.twin-cmt-replying-cancel:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: var(--text);
+}
+[data-theme="dark"] .twin-cmt-mention {
+  color: #4599ff;
+}
+[data-theme="dark"] .twin-cmt-replying-cancel:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.twin-comment-media-img {
+  display: block;
+  margin-top: 4px;
+  max-width: min(240px, 100%);
+  max-height: 220px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid var(--border-subtle);
+  cursor: zoom-in;
+}
+.twin-comment-media-video {
+  display: block;
+  margin-top: 4px;
+  max-width: min(280px, 100%);
+  max-height: 240px;
+  border-radius: 14px;
+  background: #000000;
+  border: 1px solid var(--border-subtle);
+}
+.twin-comment-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 10px;
+}
+.twin-cmt-avatar-wrap {
+  flex-shrink: 0;
+  display: inline-flex;
+  margin-top: 2px;
+}
+.twin-cmt-avatar {
+  width: 34px;
+  height: 34px;
+}
+.twin-cmt-composer-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.twin-cmt-pill {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 38px;
+  padding: 3px 8px 3px 14px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.twin-cmt-pill:focus-within {
+  border-color: var(--border-strong);
+  background: var(--surface-2);
+}
+.twin-cmt-input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.35;
+  padding: 5px 4px 5px 0;
+}
+.twin-cmt-input::placeholder {
+  color: var(--text-3);
+}
+.twin-cmt-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+.twin-cmt-tool-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text-3);
+  cursor: pointer;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+.twin-cmt-tool-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+.twin-cmt-tool-btn:active {
+  transform: scale(0.92);
+}
+.twin-cmt-send-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: none;
+  place-items: center;
+  color: var(--primary);
+  background: transparent;
+  transition: background 0.14s ease, transform 0.12s ease, opacity 0.14s ease;
+}
+.twin-cmt-pill.has-content .twin-cmt-send-btn {
+  display: grid;
+}
+.twin-cmt-send-btn:hover {
+  background: var(--primary-soft);
+}
+.twin-cmt-send-btn:active {
+  transform: scale(0.92);
+}
+.twin-cmt-send-btn:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+.twin-cmt-attach-preview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+}
+.twin-cmt-attach-thumb {
+  position: relative;
+  display: inline-flex;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+.twin-cmt-attach-thumb img,
+.twin-cmt-attach-thumb video {
+  display: block;
+  width: 78px;
+  height: 78px;
+  object-fit: cover;
+}
+.twin-cmt-attach-badge {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.twin-cmt-attach-rm {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 11px;
+  display: grid;
+  place-items: center;
+}
+.twin-cmt-attach-rm:hover {
+  background: rgba(0, 0, 0, 0.9);
+}
 
 /* =====================================================
    INSTAGRAM PROFILE HERO (DESKTOP & MOBILE OPTIMIZED)
@@ -3133,13 +3550,15 @@ label.twin-setting-row { cursor: pointer; }
     gap: 4px;
   }
   .twin-nav-link.twin-nav-tab {
-    min-width: 68px;
+    min-width: 72px;
     padding: 0 12px;
     height: 38px;
     font-size: 14.5px;
   }
   .twin-nav-link.active::after {
     bottom: -7px;
+    left: 10px;
+    right: 10px;
   }
   .twin-search-wrap:not(.expanded) {
     display: none;
@@ -3663,6 +4082,16 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
   justify-content: space-between;
   z-index: 4;
   pointer-events: none;
+}
+.twin-reel-utility-btns {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
 }
 .twin-reel-top-btn {
   pointer-events: auto;
@@ -4630,48 +5059,27 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
   font-size: 14px;
 }
 
-/* 3. Bố cục phần Chia sẻ & Lưu ở mục Tin (Story Viewer Footer) gọn đẹp */
+/* 3. Bố cục phần Cảm xúc, Phản hồi, Chia sẻ & Lưu ở mục Tin đồng bộ thanh bài viết */
 .twin-story-footer-v2 {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 10px;
-  padding: 12px 14px;
-  border-top: 1px solid var(--border);
+  gap: 6px;
+  padding: 6px 10px;
+  border-top: 1px solid var(--border-subtle);
   background: var(--surface);
 }
-.twin-story-stats-row {
+.twin-story-footer-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-}
-.twin-story-stats-line {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--text-3);
-  font-variant-numeric: tabular-nums;
-}
-.twin-story-reply-pill {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--primary-soft);
-  color: var(--primary);
-  font-size: 11.5px;
-  font-weight: 700;
-}
-.twin-story-footer-actions {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 4px;
 }
 .twin-story-react-wrap {
   position: relative;
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+  display: flex;
 }
 .twin-story-react-wrap .twin-story-like-btn {
   width: 100%;
@@ -4687,47 +5095,74 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 1;
   flex-shrink: 0;
 }
 .twin-story-rx-active {
-  width: 18px !important;
-  height: 18px !important;
+  width: 20px !important;
+  height: 20px !important;
 }
 .twin-story-footer-actions .twin-story-like-btn,
 .twin-story-act-pill {
+  flex: 1;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  height: 38px;
-  padding: 0 10px;
-  border-radius: 11px;
-  background: var(--surface-2);
-  border: 1px solid var(--border-subtle);
-  color: var(--text);
-  font-size: 12.5px;
-  font-weight: 600;
+  gap: 7px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  border: none;
+  color: var(--text-3);
+  font-size: 14px;
+  font-weight: 500;
   white-space: nowrap;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+.twin-story-footer-actions .twin-story-like-btn svg,
+.twin-story-act-pill svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.twin-story-footer-actions .twin-story-like-btn:hover,
+.twin-story-act-pill:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.twin-story-footer-actions .twin-story-like-btn:hover svg,
+.twin-story-act-pill:hover svg {
+  transform: scale(1.08);
+}
+.twin-story-footer-actions .twin-story-like-btn:active,
+.twin-story-act-pill:active {
+  transform: scale(0.92);
+}
+.twin-story-footer-actions .twin-story-like-btn.liked,
+.twin-story-footer-actions .twin-story-like-btn.reacted {
+  background: transparent;
+  color: var(--primary);
+}
+.twin-story-footer-actions .twin-story-like-btn.liked .twin-action-count,
+.twin-story-footer-actions .twin-story-like-btn.reacted .twin-action-count,
+.twin-story-act-pill.saved .twin-action-count {
+  font-weight: 600;
+}
+.twin-story-footer-actions .twin-story-like-btn.liked svg {
+  fill: none;
+  stroke: currentColor;
 }
 .twin-story-footer-actions .twin-story-like-btn.pop .twin-story-react-ico {
   animation: heartPop 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.twin-story-act-pill:hover {
-  background: var(--surface-hover);
-  border-color: var(--border-strong);
+.twin-story-act-pill.saved {
+  background: transparent;
   color: var(--primary);
 }
-.twin-story-act-pill:active {
-  transform: scale(0.95);
-}
-.twin-story-act-pill.saved {
-  background: rgba(245, 158, 11, 0.16);
-  border-color: rgba(245, 158, 11, 0.38);
-  color: #d97706;
-}
 [data-theme="dark"] .twin-story-act-pill.saved {
-  color: #fbbf24;
+  color: var(--primary);
 }
 .twin-story-act-pill.saved svg {
   fill: currentColor;
@@ -5052,15 +5487,15 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
 
   /* Mobile Story Viewer Footer */
   .twin-story-footer-v2 {
-    padding: 10px 12px;
-    gap: 8px;
+    padding: 6px 8px;
+    gap: 4px;
   }
   .twin-story-footer-actions .twin-story-like-btn,
   .twin-story-act-pill {
-    height: 36px;
-    font-size: 12px;
-    gap: 4px;
-    padding: 0 6px;
+    min-height: 38px;
+    font-size: 13px;
+    gap: 5px;
+    padding: 6px;
   }
 }
 
@@ -5242,11 +5677,14 @@ body.page-messages {
 }
 [data-theme="dark"] .twin-action-btn,
 [data-theme="dark"] .twin-btn-ghost {
-  color: var(--text-2);
+  color: var(--text-3);
 }
 [data-theme="dark"] .twin-action-btn:hover,
 [data-theme="dark"] .twin-btn-ghost:hover {
   color: var(--text);
+}
+[data-theme="dark"] .twin-action-btn.reacted {
+  color: var(--primary);
 }
 
 
@@ -6302,6 +6740,39 @@ body.page-messages {
   background: rgba(0, 149, 246, 0.85);
 }
 
+/* Mobile & Tablet: move 1x / clean-mode / mute buttons below the progress bar */
+@media (max-width: 1023px) {
+  .twin-reel-controls-row {
+    padding-right: 122px;
+  }
+  .twin-reel-utility-btns {
+    top: auto;
+    bottom: 4px;
+    right: 10px;
+    z-index: 9;
+    height: 30px;
+    gap: 6px;
+  }
+  .twin-reel-utility-btns .twin-reel-top-btn {
+    width: 30px;
+    height: 30px;
+    background: transparent;
+    color: #ffffff;
+  }
+  .twin-reel-utility-btns .twin-reel-top-btn:hover {
+    background: rgba(255, 255, 255, 0.14);
+  }
+  .twin-reel-utility-btns .twin-reel-speed-btn {
+    min-width: 32px;
+    padding: 0 6px;
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .twin-reel-frame.clean-mode .twin-reel-utility-btns .btn-reel-clean {
+    background: rgba(0, 149, 246, 0.85);
+  }
+}
+
 
 /* ==========================================================================
    V9 PATCH: 3/4 CENTER FEED ON WIDE DESKTOP, REDESIGNED FRIENDS/GROUPS/HELP,
@@ -6503,8 +6974,8 @@ body.page-messages {
 
 /* 6. Tối ưu Icon & Bố cục cho Desktop và Mobile */
 .twin-nav-link svg {
-  width: 21px;
-  height: 21px;
+  width: 19px;
+  height: 19px;
 }
 .twin-mobile-tab svg {
   width: 20px;
@@ -6780,9 +7251,12 @@ body.page-messages {
     padding: 7px 6px;
   }
   .twin-action-btn {
-    font-size: 12.5px;
+    font-size: 13px;
     padding: 6px 6px;
-    gap: 4px;
+    gap: 5px;
+  }
+  .twin-action-count {
+    font-size: 13px;
   }
 }
 

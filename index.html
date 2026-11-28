@@ -36,7 +36,7 @@
         </div>
         <div class="twin-side-group">
           <a href="./reels.html" class="twin-side-item">
-            <span class="twin-side-icon ios-rose"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/><path d="M8.5 3 11 9"/><path d="M14.5 3 17 9"/><polygon points="10.2 12.2 15.5 15.2 10.2 18.2 10.2 12.2" fill="currentColor" stroke="none"/></svg></span>
+            <span class="twin-side-icon ios-rose"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg></span>
             <span>Video</span>
           </a>
           <a href="./friends.html" class="twin-side-item">
@@ -340,35 +340,54 @@
       </div>
       <div id="story-modal-caption" style="padding:12px 14px 4px;font-size:14px;display:none;"></div>
       <div class="twin-story-footer twin-story-footer-v2">
-        <div class="twin-story-stats-row">
-          <div id="story-modal-like-summary" class="twin-post-meta twin-story-stats-line">Chưa có cảm xúc · 0 chia sẻ · 0 lượt lưu</div>
-          <button type="button" id="story-replies-toggle" class="twin-story-reply-pill" style="display:none;">0 phản hồi</button>
-        </div>
         <div class="twin-story-footer-actions">
           <div class="twin-react-wrap twin-story-react-wrap" id="story-react-wrap">
             <div class="twin-react-picker twin-story-react-picker" id="story-react-picker"></div>
             <button type="button" id="story-modal-like-btn" class="twin-story-like-btn" title="Thả cảm xúc tin này" aria-label="Thả cảm xúc">
               <span id="story-modal-like-ico" class="twin-story-react-ico">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
-                </svg>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>
               </span>
-              <span id="story-modal-like-label">Thích</span>
+              <span id="story-modal-like-count" class="twin-action-count">0</span>
             </button>
           </div>
+          <button type="button" id="story-replies-toggle" class="twin-story-act-pill" style="display:none;" title="Xem phản hồi" aria-label="Xem phản hồi">
+            <span class="twin-action-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 0-3.4 6.8l3.2 1-1.1-3.3A8.45 8.45 0 0 0 20.5 12Z"/></svg></span>
+            <span id="story-modal-replies-count" class="twin-action-count">0</span>
+          </button>
           <button type="button" id="story-modal-share-btn" class="twin-story-act-pill" title="Chia sẻ tin" aria-label="Chia sẻ tin">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg>
-            <span>Chia sẻ</span>
+            <span class="twin-action-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.5 21 11l-8 6.5v-4.2C7.8 13.3 4.8 15 3 19c.6-6.2 4.2-10 10-10.3V4.5Z"/></svg></span>
+            <span id="story-modal-share-count" class="twin-action-count">0</span>
           </button>
           <button type="button" id="story-modal-save-btn" class="twin-story-act-pill" title="Lưu tin" aria-label="Lưu tin">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>
-            <span>Lưu</span>
+            <span class="twin-action-ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg></span>
+            <span id="story-modal-save-count" class="twin-action-count">0</span>
           </button>
         </div>
       </div>
-      <form id="story-reply-form" class="twin-story-reply-form" style="display:none;">
-        <input id="story-reply-input" class="twin-input" type="text" maxlength="400" placeholder="Trả lời tin ngắn này..." />
-        <button type="submit" id="story-reply-send" class="twin-btn twin-btn-primary twin-btn-sm">Gửi</button>
+      <form id="story-reply-form" class="twin-story-reply-form twin-comment-form" style="display:none;">
+        <a href="./profile.html" class="twin-cmt-avatar-wrap" title="Trang cá nhân">
+          <img id="story-reply-avatar" class="twin-avatar twin-cmt-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23dbeafe'/%3E%3C/svg%3E" alt="" />
+        </a>
+        <div class="twin-cmt-composer-main">
+          <div id="story-replying-bar" class="twin-cmt-replying-bar" style="display:none;"></div>
+          <div id="story-reply-pill" class="twin-cmt-pill">
+            <input id="story-reply-input" class="twin-cmt-input" type="text" maxlength="400" placeholder="Bình luận về tin này..." />
+            <div class="twin-cmt-tools">
+              <label class="twin-cmt-tool-btn" title="Đính kèm ảnh" aria-label="Đính kèm ảnh">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/></svg>
+                <input id="story-reply-photo-input" type="file" accept="image/*" hidden />
+              </label>
+              <label class="twin-cmt-tool-btn" title="Đính kèm video" aria-label="Đính kèm video">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/></svg>
+                <input id="story-reply-video-input" type="file" accept="video/*" hidden />
+              </label>
+              <button type="submit" id="story-reply-send" class="twin-cmt-send-btn" title="Gửi phản hồi" aria-label="Gửi phản hồi">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6a.75.75 0 0 0-1.05.84l1.95 6.06 9.2 1.5-9.2 1.5-1.95 6.06a.75.75 0 0 0 1.05.84Z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div id="story-reply-attach-preview" class="twin-cmt-attach-preview" style="display:none;"></div>
+        </div>
       </form>
       <div id="story-guest-reply-hint" class="twin-guest-inline-note" style="display:none;margin:0 14px 12px;">
         Chế độ Khách không thể thả tim hoặc trả lời tin. <a href="./login.html">Đăng nhập</a>
@@ -379,7 +398,17 @@
 
   <script type="module">
     import { initTwinPage, openTwinChat, getWebPrefs, getSiteSettings } from "./assets/js/layout.js";
-    import { renderPostList, enhanceFeelingSelect, REACTIONS, renderReactionIcon } from "./assets/js/post-ui.js";
+    import {
+      renderPostList,
+      enhanceFeelingSelect,
+      REACTIONS,
+      renderReactionIcon,
+      formatCompactCount,
+      renderCommentThreadHtml,
+      bindCommentThreadEvents,
+      toggleCommentReactionInDoc,
+      expandCommentThread
+    } from "./assets/js/post-ui.js";
     import {
       db,
       collection,
@@ -868,8 +897,10 @@
     const storyReactPicker = document.getElementById("story-react-picker");
     const storyLikeBtn = document.getElementById("story-modal-like-btn");
     const storyLikeIcoEl = document.getElementById("story-modal-like-ico");
-    const storyLikeLabelEl = document.getElementById("story-modal-like-label");
-    const storyLikeSummaryEl = document.getElementById("story-modal-like-summary");
+    const storyLikeCountEl = document.getElementById("story-modal-like-count");
+    const storyShareCountEl = document.getElementById("story-modal-share-count");
+    const storySaveCountEl = document.getElementById("story-modal-save-count");
+    const storyRepliesCountEl = document.getElementById("story-modal-replies-count");
     const storyHeartBurstEl = document.getElementById("story-modal-heart-burst");
     const storyProgressEl = document.getElementById("story-modal-progress");
     const storyPrevBtn = document.getElementById("story-modal-prev");
@@ -880,7 +911,12 @@
     const storyVideoEl = document.getElementById("story-modal-video");
     const storyTextStageEl = document.getElementById("story-modal-text-stage");
     const storyReplyForm = document.getElementById("story-reply-form");
+    const storyReplyAvatarEl = document.getElementById("story-reply-avatar");
+    const storyReplyPill = document.getElementById("story-reply-pill");
     const storyReplyInput = document.getElementById("story-reply-input");
+    const storyReplyPhotoInput = document.getElementById("story-reply-photo-input");
+    const storyReplyVideoInput = document.getElementById("story-reply-video-input");
+    const storyReplyPreviewEl = document.getElementById("story-reply-attach-preview");
     const storyReplySendBtn = document.getElementById("story-reply-send");
     const storyRepliesToggle = document.getElementById("story-replies-toggle");
     const storyRepliesDrawer = document.getElementById("story-replies-drawer");
@@ -972,6 +1008,7 @@
       storyElapsedMs = 0;
       viewingStory = null;
       if (storyRepliesDrawer) storyRepliesDrawer.style.display = "none";
+      if (typeof clearStoryReplyTarget === "function") clearStoryReplyTarget();
       storyModal.classList.remove("open");
     }
 
@@ -1216,7 +1253,7 @@
       }
     };
 
-    const STORY_HEART_OUTLINE_SVG = `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+    const STORY_LIKE_OUTLINE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`;
     const STORY_LOCAL_REACTIONS_KEY = "twin_story_reactions_v1";
 
     function loadLocalStoryReactions() {
@@ -1278,10 +1315,16 @@
       if (storyLikeIcoEl) {
         storyLikeIcoEl.innerHTML = myReactionObj
           ? renderReactionIcon(myReactionObj.key, "twin-rx-active-img twin-story-rx-active")
-          : STORY_HEART_OUTLINE_SVG;
+          : STORY_LIKE_OUTLINE_SVG;
       }
-      if (storyLikeLabelEl) {
-        storyLikeLabelEl.textContent = myReactionObj ? myReactionObj.label : "Thích";
+      if (storyLikeCountEl) {
+        storyLikeCountEl.textContent = formatCompactCount(count);
+      }
+      if (storyShareCountEl) {
+        storyShareCountEl.textContent = formatCompactCount(sharesCount);
+      }
+      if (storySaveCountEl) {
+        storySaveCountEl.textContent = formatCompactCount(savedBy.length);
       }
 
       if (storySaveBtn) {
@@ -1289,16 +1332,6 @@
         storySaveBtn.setAttribute("aria-pressed", saved ? "true" : "false");
         storySaveBtn.title = saved ? "Bỏ lưu tin" : "Lưu tin";
       }
-
-      const uniqueBadges = [...new Set(reactionValues)]
-        .slice(0, 3)
-        .map((k) => renderReactionIcon(k, "twin-rx-badge"))
-        .join("");
-      const reactSummaryHtml =
-        count > 0
-          ? `<span class="twin-rx-stack">${uniqueBadges}</span><span>${count} cảm xúc</span>`
-          : `<span>Chưa có cảm xúc</span>`;
-      storyLikeSummaryEl.innerHTML = `${reactSummaryHtml} <span aria-hidden="true">·</span> <span>${sharesCount} chia sẻ</span> <span aria-hidden="true">·</span> <span>${savedBy.length} lượt lưu</span>`;
     }
 
     function playStoryHeartEffect(key = "love") {
@@ -1408,7 +1441,7 @@
       }
       if (!viewingStory) return;
       const currentKey = getStoryReactionsMap(viewingStory)[me?.uid] || null;
-      setStoryReaction(currentKey || "love");
+      setStoryReaction(currentKey || "like");
     };
 
     if (storyReactPicker) {
@@ -1502,15 +1535,59 @@
       };
     }
 
+    const storyReplyingBar = document.getElementById("story-replying-bar");
+    let storyReplyTarget = null;
+
+    function clearStoryReplyTarget() {
+      storyReplyTarget = null;
+      if (storyReplyingBar) {
+        storyReplyingBar.innerHTML = "";
+        storyReplyingBar.style.display = "none";
+      }
+      if (storyReplyInput && me && !isGuestUser(me)) {
+        storyReplyInput.placeholder = `Bình luận dưới tên ${me.name || "bạn"}`;
+      }
+    }
+
+    function setStoryReplyTarget(target) {
+      if (!target || !target.rootKey) {
+        clearStoryReplyTarget();
+        return;
+      }
+      storyReplyTarget = {
+        rootKey: String(target.rootKey),
+        authorUid: String(target.authorUid || ""),
+        authorName: String(target.authorName || "Thành viên")
+      };
+      if (storyReplyingBar) {
+        storyReplyingBar.innerHTML = `
+          <span>Đang trả lời <strong>${escapeHtml(storyReplyTarget.authorName)}</strong></span>
+          <button type="button" class="twin-cmt-replying-cancel" title="Hủy trả lời" aria-label="Hủy trả lời">✕</button>
+        `;
+        storyReplyingBar.style.display = "flex";
+        storyReplyingBar.querySelector(".twin-cmt-replying-cancel")?.addEventListener("click", clearStoryReplyTarget);
+      }
+      if (storyReplyForm) storyReplyForm.style.display = "flex";
+      if (storyReplyInput) {
+        storyReplyInput.placeholder = `Trả lời ${storyReplyTarget.authorName}...`;
+        storyReplyInput.focus();
+      }
+    }
+
     function renderStoryRepliesUi(s) {
       if (!s) return;
       const guest = isGuestUser(me);
-      const isOwn = Boolean(!guest && me && s.authorUid === me.uid);
-      const canSeeReplies = Boolean(!guest && me && (isOwn || isUserAdmin(me)));
+      const canSeeReplies = Boolean(!guest && me);
       const replies = Array.isArray(s.replies) ? s.replies : [];
 
       if (storyReplyForm) {
-        storyReplyForm.style.display = !guest && me && !isOwn ? "flex" : "none";
+        storyReplyForm.style.display = !guest && me ? "flex" : "none";
+        if (!guest && me) {
+          if (storyReplyAvatarEl) storyReplyAvatarEl.src = me.avatar || DEFAULT_AVATAR;
+          if (storyReplyInput && !storyReplyTarget) {
+            storyReplyInput.placeholder = `Bình luận dưới tên ${me.name || "bạn"}`;
+          }
+        }
       }
       if (storyGuestReplyHint) {
         storyGuestReplyHint.style.display = guest ? "block" : "none";
@@ -1518,34 +1595,49 @@
       if (storyRepliesToggle) {
         if (canSeeReplies && replies.length > 0) {
           storyRepliesToggle.style.display = "inline-flex";
-          storyRepliesToggle.textContent = `${replies.length} phản hồi`;
+          storyRepliesToggle.title = `${replies.length} bình luận`;
+          storyRepliesToggle.setAttribute("aria-label", `${replies.length} bình luận`);
+          if (storyRepliesCountEl) storyRepliesCountEl.textContent = formatCompactCount(replies.length);
         } else {
           storyRepliesToggle.style.display = "none";
           if (storyRepliesDrawer) storyRepliesDrawer.style.display = "none";
         }
       }
       if (storyRepliesDrawer && canSeeReplies) {
-        const sorted = [...replies].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        storyRepliesDrawer.innerHTML = sorted.length
-          ? sorted
-              .map(
-                (r) => `
-              <div class="twin-story-reply-item">
-                <a href="./profile.html?uid=${encodeURIComponent(r.authorUid || "")}" class="twin-avatar-link" title="Xem trang cá nhân">
-                  <img class="twin-avatar twin-avatar-sm" src="${escapeHtml(r.authorAvatar || DEFAULT_AVATAR)}" alt="" />
-                </a>
-                <div style="min-width:0;flex:1;">
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
-                    <a href="./profile.html?uid=${encodeURIComponent(r.authorUid || "")}" class="twin-name-with-badge" style="font-weight:700;font-size:13px;"><span>${escapeHtml(r.authorName || "Thành viên")}</span>${renderAdminIconHtml(r.authorUid)}</a>
-                    <span class="twin-post-meta" style="font-size:11px;">${escapeHtml(formatTime(r.createdAt || Date.now()))}</span>
-                  </div>
-                  <div style="font-size:13.5px;margin-top:2px;word-break:break-word;">${escapeHtml(r.text || "")}</div>
-                </div>
-                ${r.authorUid && r.authorUid !== me.uid ? `<a href="./messages.html?uid=${encodeURIComponent(r.authorUid)}" class="twin-btn twin-btn-secondary twin-btn-sm" style="flex-shrink:0;">Nhắn tin</a>` : ""}
-              </div>`
-              )
-              .join("")
-          : '<div class="twin-post-meta" style="padding:6px 2px;">Chưa có phản hồi nào.</div>';
+        if (!replies.length) {
+          storyRepliesDrawer.innerHTML = '<div class="twin-post-meta" style="padding:6px 2px;">Chưa có bình luận nào.</div>';
+        } else {
+          storyRepliesDrawer.innerHTML = renderCommentThreadHtml(replies, me, { newestFirst: true });
+          const storyShareUrl = new URL("./index.html", window.location.href);
+          storyShareUrl.search = `?story=${encodeURIComponent(s.id)}`;
+          bindCommentThreadEvents(storyRepliesDrawer, {
+            currentUser: me,
+            shareUrl: storyShareUrl.href,
+            onReact: async (commentKey, reactionKey) => {
+              if (!viewingStory) return;
+              try {
+                const updated = await toggleCommentReactionInDoc({
+                  collectionName: "stories",
+                  docId: viewingStory.id,
+                  fieldName: "replies",
+                  commentKey,
+                  reactionKey,
+                  currentUser: me,
+                  notifyLink: `./index.html?story=${encodeURIComponent(viewingStory.id)}`
+                });
+                if (updated) {
+                  viewingStory = { ...viewingStory, replies: updated };
+                  renderStoryRepliesUi(viewingStory);
+                }
+              } catch (err) {
+                showToast(friendlyError(err));
+              }
+            },
+            onReply: (target) => {
+              setStoryReplyTarget(target);
+            }
+          });
+        }
       }
     }
 
@@ -1589,28 +1681,148 @@
       });
     }
 
+    let storyReplyFile = null;
+    let storyReplyKind = "";
+    let storyReplyObjUrl = "";
+
+    const syncStoryReplyState = () => {
+      const ready = Boolean((storyReplyInput?.value || "").trim() || storyReplyFile);
+      storyReplyPill?.classList.toggle("has-content", ready);
+    };
+
+    const clearStoryReplyAttachment = () => {
+      if (storyReplyObjUrl) {
+        URL.revokeObjectURL(storyReplyObjUrl);
+        storyReplyObjUrl = "";
+      }
+      storyReplyFile = null;
+      storyReplyKind = "";
+      if (storyReplyPhotoInput) storyReplyPhotoInput.value = "";
+      if (storyReplyVideoInput) storyReplyVideoInput.value = "";
+      if (storyReplyPreviewEl) {
+        storyReplyPreviewEl.innerHTML = "";
+        storyReplyPreviewEl.style.display = "none";
+      }
+      syncStoryReplyState();
+    };
+
+    const selectStoryReplyFile = (file, kind) => {
+      if (!file) return;
+      if (kind === "video") {
+        const cfg = getSiteSettings();
+        if (!cfg.allowVideoPosts && !isUserAdmin(me)) {
+          showToast("Quản trị viên hiện đã tạm tắt tải video.");
+          return;
+        }
+        const maxMb = cfg.maxVideoSizeMb || 100;
+        if (file.size > maxMb * 1024 * 1024) {
+          showToast(`Video quá lớn (giới hạn ${maxMb}MB).`);
+          return;
+        }
+      }
+      clearStoryReplyAttachment();
+      storyReplyFile = file;
+      storyReplyKind = kind;
+      storyReplyObjUrl = URL.createObjectURL(file);
+      storyPausedByReply = true;
+      if (storyTimerRaf !== null) {
+        cancelAnimationFrame(storyTimerRaf);
+        storyTimerRaf = null;
+      }
+      if (isVideoStory(viewingStory)) try { storyVideoEl.pause(); } catch {}
+      updateStoryPauseButton();
+      if (storyReplyPreviewEl) {
+        storyReplyPreviewEl.innerHTML = `
+          <div class="twin-cmt-attach-thumb">
+            ${
+              kind === "video"
+                ? `<video src="${storyReplyObjUrl}" muted playsinline></video><span class="twin-cmt-attach-badge">Video</span>`
+                : `<img src="${storyReplyObjUrl}" alt="Ảnh đính kèm" />`
+            }
+            <button type="button" class="twin-cmt-attach-rm" title="Gỡ tệp" aria-label="Gỡ tệp">✕</button>
+          </div>
+        `;
+        storyReplyPreviewEl.style.display = "flex";
+        storyReplyPreviewEl.querySelector(".twin-cmt-attach-rm")?.addEventListener("click", clearStoryReplyAttachment);
+      }
+      syncStoryReplyState();
+    };
+
+    storyReplyInput?.addEventListener("input", syncStoryReplyState);
+    storyReplyPhotoInput?.addEventListener("change", () => {
+      const f = storyReplyPhotoInput.files?.[0];
+      if (f) selectStoryReplyFile(f, "image");
+    });
+    storyReplyVideoInput?.addEventListener("change", () => {
+      const f = storyReplyVideoInput.files?.[0];
+      if (f) selectStoryReplyFile(f, "video");
+    });
+
     if (storyReplyForm) {
       storyReplyForm.onsubmit = async (e) => {
         e.preventDefault();
         if (!viewingStory) return;
         if (!requireMemberAction(me, "trả lời tin ngắn")) return;
         const text = storyReplyInput.value.trim();
-        if (!text) return;
+        if (!text && !storyReplyFile) return;
         storyReplySendBtn.disabled = true;
+        storyReplyInput.disabled = true;
         const targetStory = viewingStory;
         const previewText = (targetStory.text || targetStory.caption || "").trim().slice(0, 80);
-        const replyItem = {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-          authorUid: me.uid,
-          authorName: me.name,
-          authorAvatar: me.avatar || DEFAULT_AVATAR,
-          text,
-          createdAt: Date.now()
-        };
+        const fileToUpload = storyReplyFile;
+        const kindToUpload = storyReplyKind;
+        const activeReply = storyReplyTarget ? { ...storyReplyTarget } : null;
+        let imageUrl = "";
+        let videoUrl = "";
+        let videoPoster = "";
         try {
-          if (targetStory.authorUid && targetStory.authorUid !== me.uid) {
+          if (fileToUpload && kindToUpload === "image") {
+            imageUrl = await uploadToCloudinary(fileToUpload);
+          } else if (fileToUpload && kindToUpload === "video") {
+            const cfg = getSiteSettings();
+            const uploaded = await uploadVideoToCloudinary(fileToUpload, null, {
+              maxSizeMb: cfg.maxVideoSizeMb || 100
+            });
+            videoUrl = uploaded.url;
+            videoPoster = uploaded.poster || getVideoPosterUrl(uploaded.url);
+          }
+          const replyItem = {
+            id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            authorUid: me.uid,
+            authorName: me.name,
+            authorAvatar: me.avatar || DEFAULT_AVATAR,
+            text,
+            createdAt: Date.now()
+          };
+          if (activeReply) {
+            replyItem.parentId = activeReply.rootKey;
+            if (activeReply.authorUid) replyItem.replyToUid = activeReply.authorUid;
+            if (activeReply.authorName) replyItem.replyToName = activeReply.authorName;
+            expandCommentThread(activeReply.rootKey);
+          }
+          if (imageUrl) replyItem.imageUrl = imageUrl;
+          if (videoUrl) {
+            replyItem.videoUrl = videoUrl;
+            if (videoPoster) replyItem.videoPoster = videoPoster;
+          }
+          const notifDesc = text ? `"${text.slice(0, 45)}"` : videoUrl ? "[Video]" : "[Ảnh]";
+          const notifiedUids = new Set([me.uid]);
+          if (activeReply?.authorUid && !notifiedUids.has(activeReply.authorUid)) {
+            notifiedUids.add(activeReply.authorUid);
+            pushNotification(activeReply.authorUid, {
+              fromUid: me.uid,
+              fromName: me.name,
+              fromAvatar: me.avatar || DEFAULT_AVATAR,
+              type: "comment",
+              storyId: targetStory.id,
+              text: `đã trả lời bình luận của bạn: ${notifDesc}`,
+              link: `./index.html?story=${encodeURIComponent(targetStory.id)}`
+            }).catch(() => {});
+          }
+          if (targetStory.authorUid && !notifiedUids.has(targetStory.authorUid)) {
+            notifiedUids.add(targetStory.authorUid);
             const chatId = getChatId(me.uid, targetStory.authorUid);
-            await addDoc(collection(db, "messages", chatId, "items"), {
+            const msgPayload = {
               senderUid: me.uid,
               text,
               storyReply: {
@@ -1619,27 +1831,42 @@
                 previewText
               },
               createdAt: serverTimestamp()
-            });
+            };
+            if (imageUrl) msgPayload.imageUrl = imageUrl;
+            if (videoUrl) {
+              msgPayload.videoUrl = videoUrl;
+              if (videoPoster) msgPayload.videoPoster = videoPoster;
+            }
+            await addDoc(collection(db, "messages", chatId, "items"), msgPayload);
             pushNotification(targetStory.authorUid, {
               fromUid: me.uid,
               fromName: me.name,
               fromAvatar: me.avatar || DEFAULT_AVATAR,
               type: "message",
               storyId: targetStory.id,
-              text: `đã trả lời tin ngắn của bạn: "${text.slice(0, 45)}"`,
+              text: `đã trả lời tin ngắn của bạn: ${notifDesc}`,
               link: `./messages.html?uid=${encodeURIComponent(me.uid)}`
             }).catch(() => {});
           }
           await updateDoc(doc(db, "stories", targetStory.id), {
             replies: arrayUnion(replyItem)
           }).catch(() => {});
+          if (viewingStory && viewingStory.id === targetStory.id) {
+            const nextReplies = [...(Array.isArray(viewingStory.replies) ? viewingStory.replies : []), replyItem];
+            viewingStory = { ...viewingStory, replies: nextReplies };
+            renderStoryRepliesUi(viewingStory);
+          }
           storyReplyInput.value = "";
+          clearStoryReplyAttachment();
+          clearStoryReplyTarget();
           storyReplyInput.blur();
-          showToast("Đã gửi phản hồi tin ngắn!");
+          showToast(activeReply ? "Đã gửi câu trả lời!" : "Đã gửi bình luận tin ngắn!");
         } catch (err) {
           showToast(friendlyError(err));
         } finally {
+          storyReplyInput.disabled = false;
           storyReplySendBtn.disabled = false;
+          syncStoryReplyState();
         }
       };
     }
@@ -1648,6 +1875,7 @@
       stopStoryTimer();
       stopStoryVideoPlayback();
       storyPausedByReply = false;
+      clearStoryReplyTarget();
       viewingStory = s;
       if (s?.id) markStoryViewed(s.id);
       const capEl = document.getElementById("story-modal-caption");

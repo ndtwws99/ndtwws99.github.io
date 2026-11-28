@@ -4,6 +4,7 @@
 import {
   db,
   doc,
+  getDoc,
   collection,
   addDoc,
   updateDoc,
@@ -39,6 +40,13 @@ import { getSiteSettings } from "./layout.js";
 const svgUri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
 
 export const REACTIONS = [
+  {
+    key: "like",
+    emoji: "👍",
+    label: "Thích",
+    color: "#1877f2",
+    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="52%" stop-color="#1877f2"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="14" rx="14" ry="7" fill="#fff" opacity=".24"/><rect x="17" y="29" width="7" height="17" rx="2.5" fill="#fff"/><path d="M27 29.5c2.2-2.6 4.4-7.6 5.2-11.2.4-1.7 1.8-2.8 3.4-2.5 2 .4 3.2 2.2 2.9 4.5l-.8 5.7h7.2c2.5 0 4.2 2.2 3.7 4.6l-2.3 11.2c-.5 2.4-2.5 4.2-5 4.2H27V29.5z" fill="#fff"/></svg>`)
+  },
   {
     key: "love",
     emoji: "❤️",
@@ -262,15 +270,30 @@ export function renderReactionIcon(key, className = "twin-rx-icon") {
   return `<img class="${className}" src="${r.icon}" alt="${r.label}" draggable="false" />`;
 }
 
+export function formatCompactCount(value) {
+  const n = Math.max(0, Number(value) || 0);
+  if (n >= 1_000_000) {
+    return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, "").replace(".", ",")}M`;
+  }
+  if (n >= 1_000) {
+    return `${(n / 1_000).toFixed(1).replace(/\.0$/, "").replace(".", ",")}K`;
+  }
+  return String(n);
+}
+
 const SVG = {
-  like: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
-  comment: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5c4.9 0 8.8 3.5 8.8 7.9 0 4.4-3.9 7.9-8.8 7.9-1.3 0-2.6-.3-3.7-.8L4 20l1.1-3.7a7.3 7.3 0 0 1-1.9-4.9c0-4.4 3.9-7.9 8.8-7.9Z"/></svg>`,
-  share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 7.5 4.5-4.5 4.5 4.5"/><path d="M5 13.5V18a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4.5"/></svg>`,
-  save: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
-  saveFilled: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
+  like: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
+  cmtLike: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
+  comment: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 0-3.4 6.8l3.2 1-1.1-3.3A8.45 8.45 0 0 0 20.5 12Z"/></svg>`,
+  share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.5 21 11l-8 6.5v-4.2C7.8 13.3 4.8 15 3 19c.6-6.2 4.2-10 10-10.3V4.5Z"/></svg>`,
+  save: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
+  saveFilled: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
   pin: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.5V22"/><path d="M9 10.5 6 14v1.5h12V14l-3-3.5V6l1.5-2h-9L9 6v4.5Z"/></svg>`,
   edit: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/><path d="m14 6 4 4"/></svg>`,
-  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16"/><path d="M18.5 6.5 17.6 19a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5.5 6.5"/><path d="M9 6.5v-2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`
+  trash: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16"/><path d="M18.5 6.5 17.6 19a2 2 0 0 1-2 1.8H8.4a2 2 0 0 1-2-1.8L5.5 6.5"/><path d="M9 6.5v-2a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>`,
+  cmtPhoto: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3.2"/></svg>`,
+  cmtVideo: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/></svg>`,
+  cmtSend: `<svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.4 20.4 21 12 3.4 3.6a.75.75 0 0 0-1.05.84l1.95 6.06 9.2 1.5-9.2 1.5-1.95 6.06a.75.75 0 0 0 1.05.84Z"/></svg>`
 };
 
 async function safe(fn) {
@@ -287,10 +310,323 @@ function bindPickerCloser() {
   if (pickerCloserBound) return;
   pickerCloserBound = true;
   document.addEventListener("click", (e) => {
-    document.querySelectorAll(".twin-react-wrap.open").forEach((w) => {
+    document.querySelectorAll(".twin-react-wrap.open, .twin-cmt-react-wrap.open").forEach((w) => {
       if (!w.contains(e.target)) w.classList.remove("open");
     });
   });
+}
+
+function getCommentStableKey(c, idx) {
+  return c && c.id ? String(c.id) : `__idx_${idx}`;
+}
+
+function formatCommentExactTime(ts) {
+  const ms = toMillis(ts);
+  if (!ms) return "";
+  try {
+    return new Date(ms).toLocaleString("vi-VN", {
+      hour: "2-digit",
+      minute: "2-digit",
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric"
+    });
+  } catch {
+    return "";
+  }
+}
+
+const expandedReplyThreads = new Set();
+
+export function expandCommentThread(rootKey) {
+  if (rootKey) expandedReplyThreads.add(String(rootKey));
+}
+
+function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey = "" } = {}) {
+  const { item: c, key } = entry;
+  const guest = isGuestUser(currentUser);
+  const rxMap = c?.reactions && typeof c.reactions === "object" ? c.reactions : {};
+  const rxValues = Object.values(rxMap).filter(Boolean);
+  const myKey = !guest && currentUser?.uid ? rxMap[currentUser.uid] || null : null;
+  const myReactionObj = REACTIONS.find((r) => r.key === myKey) || null;
+  const topRxKeys = [];
+  if (rxValues.length) {
+    const counts = new Map();
+    rxValues.forEach((k) => counts.set(k, (counts.get(k) || 0) + 1));
+    [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .forEach(([k]) => topRxKeys.push(k));
+  }
+  const timeText = formatTime(c.createdAt || Date.now());
+  const exactTime = formatCommentExactTime(c.createdAt);
+  const avatarCls = isReply ? "twin-avatar twin-avatar-xs" : "twin-avatar twin-avatar-sm";
+  const effectiveRootKey = rootKey || key;
+  const replyMentionHtml =
+    isReply && c.replyToName
+      ? `<a href="./profile.html?uid=${encodeURIComponent(c.replyToUid || "")}" class="twin-cmt-mention">${escapeHtml(c.replyToName)}</a> `
+      : "";
+
+  return `
+    <div class="twin-comment-item${isReply ? " is-reply" : ""}" data-cmt-key="${escapeHtml(key)}">
+      <a href="./profile.html?uid=${encodeURIComponent(c.authorUid || "")}" class="twin-avatar-link" title="Xem trang cá nhân">
+        <img class="${avatarCls}" src="${escapeHtml(c.authorAvatar || DEFAULT_AVATAR)}" alt="" />
+      </a>
+      <div class="twin-comment-body-col">
+        <div class="twin-cmt-head">
+          <a href="./profile.html?uid=${encodeURIComponent(c.authorUid || "")}" class="twin-cmt-author-link">${escapeHtml(c.authorName || "Thành viên")}${renderAdminIconHtml(c.authorUid)}</a>
+          <span class="twin-cmt-dot" aria-hidden="true">·</span>
+          <span class="twin-comment-time"${exactTime ? ` title="${escapeHtml(exactTime)}"` : ""}>${escapeHtml(timeText)}</span>
+        </div>
+        ${
+          c.text || replyMentionHtml
+            ? `<div class="twin-cmt-text">${replyMentionHtml}${c.text ? renderRichTextHtml(c.text) : ""}</div>`
+            : ""
+        }
+        ${
+          c.imageUrl
+            ? `<img class="twin-comment-media-img" src="${escapeHtml(c.imageUrl)}" data-author="${escapeHtml(c.authorName || "")}" alt="Ảnh bình luận" loading="lazy" />`
+            : ""
+        }
+        ${
+          c.videoUrl
+            ? `<video class="twin-comment-media-video" src="${escapeHtml(c.videoUrl)}" ${c.videoPoster || getVideoPosterUrl(c.videoUrl) ? `poster="${escapeHtml(c.videoPoster || getVideoPosterUrl(c.videoUrl))}"` : ""} controls playsinline preload="metadata"></video>`
+            : ""
+        }
+        <div class="twin-comment-meta-bar">
+          <div class="twin-cmt-react-wrap" data-cmt-key="${escapeHtml(key)}">
+            <div class="twin-react-picker twin-cmt-react-picker">
+              ${REACTIONS.map(
+                (r) =>
+                  `<button type="button" class="twin-react-emoji btn-cmt-react-pick" data-cmt-key="${escapeHtml(key)}" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`
+              ).join("")}
+            </div>
+            <button type="button" class="twin-cmt-meta-btn twin-cmt-like-btn btn-cmt-react${myReactionObj ? " reacted" : ""}" data-cmt-key="${escapeHtml(key)}" data-my-react="${myKey || ""}" title="${myReactionObj ? myReactionObj.label : "Thích"}" aria-label="${myReactionObj ? myReactionObj.label : "Thích"}"${myReactionObj ? ` style="color:${myReactionObj.color}"` : ""}>
+              <span class="twin-cmt-like-ico">${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-cmt-rx-active") : SVG.cmtLike}</span>
+              ${rxValues.length ? `<span class="twin-cmt-like-count">${formatCompactCount(rxValues.length)}</span>` : ""}
+            </button>
+          </div>
+          <button type="button" class="twin-cmt-meta-btn btn-cmt-reply" data-root-key="${escapeHtml(effectiveRootKey)}" data-reply-uid="${escapeHtml(c.authorUid || "")}" data-reply-name="${escapeHtml(c.authorName || "Thành viên")}">Trả lời</button>
+          <button type="button" class="twin-cmt-meta-btn btn-cmt-share" data-cmt-key="${escapeHtml(key)}">Chia sẻ</button>
+          ${
+            topRxKeys.length > 1
+              ? `<span class="twin-cmt-rx-summary" title="${rxValues.length} cảm xúc">${topRxKeys.map((k) => renderReactionIcon(k, "twin-cmt-rx-mini")).join("")}</span>`
+              : ""
+          }
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+export function renderCommentThreadHtml(comments = [], currentUser = null, { newestFirst = false } = {}) {
+  bindPickerCloser();
+  const list = Array.isArray(comments) ? comments : [];
+  if (!list.length) return "";
+
+  const entries = list.map((item, idx) => ({ item, idx, key: getCommentStableKey(item, idx) }));
+  const keySet = new Set(entries.map((e) => e.key));
+  const roots = [];
+  const childrenByRoot = new Map();
+
+  entries.forEach((entry) => {
+    const pid = entry.item?.parentId ? String(entry.item.parentId) : "";
+    if (pid && keySet.has(pid) && pid !== entry.key) {
+      if (!childrenByRoot.has(pid)) childrenByRoot.set(pid, []);
+      childrenByRoot.get(pid).push(entry);
+    } else {
+      roots.push(entry);
+    }
+  });
+
+  if (newestFirst) {
+    roots.sort((a, b) => (toMillis(b.item?.createdAt) || 0) - (toMillis(a.item?.createdAt) || 0));
+  } else {
+    roots.sort((a, b) => (toMillis(a.item?.createdAt) || 0) - (toMillis(b.item?.createdAt) || 0));
+  }
+
+  return roots
+    .map((root) => {
+      const replies = (childrenByRoot.get(root.key) || []).sort(
+        (a, b) => (toMillis(a.item?.createdAt) || 0) - (toMillis(b.item?.createdAt) || 0)
+      );
+      const isExpanded = expandedReplyThreads.has(root.key);
+      const hiddenCount = !isExpanded && replies.length > 1 ? replies.length - 1 : 0;
+      return `
+        <div class="twin-comment-thread" data-thread-root="${escapeHtml(root.key)}">
+          ${renderSingleCommentHtml(root, currentUser, { isReply: false, rootKey: root.key })}
+          ${
+            replies.length
+              ? `<div class="twin-comment-replies">
+                  ${replies
+                    .map((rep, i) => {
+                      const hideCls = hiddenCount > 0 && i > 0 ? " is-hidden-reply" : "";
+                      return `<div class="twin-cmt-reply-slot${hideCls}">${renderSingleCommentHtml(rep, currentUser, { isReply: true, rootKey: root.key })}</div>`;
+                    })
+                    .join("")}
+                  ${
+                    hiddenCount > 0
+                      ? `<button type="button" class="twin-cmt-more-replies" data-root-key="${escapeHtml(root.key)}">
+                          <span class="twin-cmt-branch-curve" aria-hidden="true"></span>
+                          <span>Xem ${hiddenCount} câu trả lời</span>
+                        </button>`
+                      : ""
+                  }
+                </div>`
+              : ""
+          }
+        </div>
+      `;
+    })
+    .join("");
+}
+
+export function bindCommentThreadEvents(listEl, { currentUser, onReact, onReply, onShare, shareUrl = "" } = {}) {
+  if (!listEl) return;
+  bindPickerCloser();
+
+  listEl.querySelectorAll(".twin-comment-media-img").forEach((imgEl) => {
+    imgEl.addEventListener("click", () => {
+      const author = imgEl.dataset.author ? `Ảnh bình luận của ${imgEl.dataset.author}` : "Ảnh bình luận";
+      openMediaLightbox([{ type: "image", url: imgEl.src, caption: "" }], 0, author);
+    });
+  });
+
+  listEl.querySelectorAll(".twin-cmt-more-replies").forEach((moreBtn) => {
+    moreBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const rk = moreBtn.dataset.rootKey || "";
+      if (rk) expandedReplyThreads.add(rk);
+      const box = moreBtn.closest(".twin-comment-replies");
+      box?.querySelectorAll(".twin-cmt-reply-slot.is-hidden-reply").forEach((slot) => {
+        slot.classList.remove("is-hidden-reply");
+      });
+      moreBtn.remove();
+    });
+  });
+
+  listEl.querySelectorAll(".twin-cmt-react-wrap").forEach((wrap) => {
+    const btn = wrap.querySelector(".btn-cmt-react");
+    if (!btn) return;
+    let pressTimer = null;
+    let longPressed = false;
+    btn.addEventListener(
+      "touchstart",
+      () => {
+        longPressed = false;
+        pressTimer = setTimeout(() => {
+          longPressed = true;
+          document.querySelectorAll(".twin-cmt-react-wrap.open").forEach((other) => {
+            if (other !== wrap) other.classList.remove("open");
+          });
+          wrap.classList.add("open");
+        }, 380);
+      },
+      { passive: true }
+    );
+    ["touchend", "touchmove", "touchcancel"].forEach((ev) =>
+      btn.addEventListener(ev, () => clearTimeout(pressTimer), { passive: true })
+    );
+    btn.addEventListener("contextmenu", (e) => {
+      if (longPressed) e.preventDefault();
+    });
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (longPressed) {
+        longPressed = false;
+        return;
+      }
+      if (!requireMemberAction(currentUser, "thả cảm xúc bình luận")) return;
+      const myReact = btn.dataset.myReact || "";
+      onReact?.(btn.dataset.cmtKey, myReact || "like");
+    });
+    wrap.querySelectorAll(".btn-cmt-react-pick").forEach((pickBtn) => {
+      pickBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        wrap.classList.remove("open");
+        if (!requireMemberAction(currentUser, "thả cảm xúc bình luận")) return;
+        onReact?.(pickBtn.dataset.cmtKey, pickBtn.dataset.react || "like");
+      });
+    });
+  });
+
+  listEl.querySelectorAll(".btn-cmt-reply").forEach((replyBtn) => {
+    replyBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!requireMemberAction(currentUser, "trả lời bình luận")) return;
+      onReply?.({
+        rootKey: replyBtn.dataset.rootKey || "",
+        authorUid: replyBtn.dataset.replyUid || "",
+        authorName: replyBtn.dataset.replyName || "Thành viên"
+      });
+    });
+  });
+
+  listEl.querySelectorAll(".btn-cmt-share").forEach((shareBtn) => {
+    shareBtn.addEventListener("click", async (e) => {
+      e.stopPropagation();
+      const key = shareBtn.dataset.cmtKey || "";
+      if (onShare) {
+        onShare(key);
+        return;
+      }
+      const url = shareUrl || window.location.href;
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Đã sao chép liên kết bình luận!");
+      } catch {
+        window.prompt("Sao chép liên kết bình luận:", url);
+      }
+    });
+  });
+}
+
+export async function toggleCommentReactionInDoc({
+  collectionName,
+  docId,
+  fieldName = "comments",
+  commentKey,
+  reactionKey = "like",
+  currentUser,
+  notifyLink = "./index.html"
+}) {
+  if (!requireMemberAction(currentUser, "thả cảm xúc bình luận")) return null;
+  if (!collectionName || !docId || !commentKey) return null;
+  const ref = doc(db, collectionName, docId);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return null;
+  const data = snap.data() || {};
+  const list = Array.isArray(data[fieldName]) ? data[fieldName] : [];
+  let targetIndex = list.findIndex((c, idx) => getCommentStableKey(c, idx) === commentKey);
+  if (targetIndex < 0) return null;
+
+  const target = { ...list[targetIndex] };
+  if (!target.id) target.id = commentKey;
+  const prevReactions = target.reactions && typeof target.reactions === "object" ? { ...target.reactions } : {};
+  const removing = prevReactions[currentUser.uid] === reactionKey;
+  if (removing) {
+    delete prevReactions[currentUser.uid];
+  } else {
+    prevReactions[currentUser.uid] = reactionKey;
+  }
+  target.reactions = prevReactions;
+
+  const nextList = list.map((c, idx) => (idx === targetIndex ? target : c));
+  await updateDoc(ref, { [fieldName]: nextList });
+
+  if (!removing && target.authorUid && target.authorUid !== currentUser.uid) {
+    const reactObj = REACTIONS.find((r) => r.key === reactionKey) || REACTIONS[0];
+    pushNotification(target.authorUid, {
+      fromUid: currentUser.uid,
+      fromName: currentUser.name,
+      fromAvatar: currentUser.avatar || DEFAULT_AVATAR,
+      type: "reaction",
+      ...(collectionName === "posts" ? { postId: docId } : { storyId: docId }),
+      text: `đã bày tỏ cảm xúc ${reactObj.emoji} về bình luận của bạn.`,
+      link: notifyLink
+    }).catch(() => {});
+  }
+  return nextList;
 }
 
 // ==========================================================================
@@ -978,11 +1314,6 @@ export function renderPostCard(post, currentUser) {
   let isSaved = Boolean(!guest && currentUser && (currentUser.savedPosts || []).includes(post.id));
   const isPinned = Boolean(post.pinned);
 
-  const uniqueReactionBadges = [...new Set(reactionValues)]
-    .slice(0, 3)
-    .map((k) => renderReactionIcon(k, "twin-rx-badge"))
-    .join("");
-
   const displayName = post.pageName ? post.pageName : post.authorName;
   const displayAvatar = post.pageAvatar || post.authorAvatar || DEFAULT_AVATAR;
 
@@ -1102,54 +1433,59 @@ export function renderPostCard(post, currentUser) {
         : ""
     }
 
-    <div class="twin-post-stats">
-      <div class="twin-stats-reacts">${reactionValues.length > 0 ? `<span class="twin-rx-stack">${uniqueReactionBadges}</span><span>${reactionValues.length}</span>` : "Chưa có cảm xúc"}</div>
-      <div class="twin-stats-metrics">
-        <span>${comments.length} bình luận</span>
-        <span aria-hidden="true">·</span>
-        <span class="post-shares-count">${Number(post.sharesCount) || 0} chia sẻ</span>
-        <span aria-hidden="true">·</span>
-        <span class="post-saves-count">${Array.isArray(post.savedBy) ? post.savedBy.length : 0} lượt lưu</span>
-      </div>
-    </div>
-
-    <div class="twin-post-actions twin-post-actions-icons">
+    <div class="twin-post-actions twin-post-actions-inline">
       <div class="twin-react-wrap">
         <div class="twin-react-picker">
           ${REACTIONS.map((r) => `<button type="button" class="twin-react-emoji" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`).join("")}
         </div>
-        <button type="button" class="twin-action-btn btn-main-react ${myReactionObj ? "reacted" : ""}" style="width:100%;" title="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}" aria-label="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}">
-          ${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-rx-active-img") : SVG.like}
+        <button type="button" class="twin-action-btn btn-main-react ${myReactionObj ? "reacted" : ""}"${myReactionObj ? ` style="color:${myReactionObj.color}"` : ""} title="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}" aria-label="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}">
+          <span class="twin-action-ico">${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-rx-active-img") : SVG.like}</span>
+          <span class="twin-action-count post-reacts-count">${formatCompactCount(reactionValues.length)}</span>
         </button>
       </div>
-      <button type="button" class="twin-action-btn btn-toggle-cmt" title="Bình luận" aria-label="Bình luận">${SVG.comment}</button>
-      <button type="button" class="twin-action-btn btn-share-post" title="Chia sẻ" aria-label="Chia sẻ">${SVG.share}</button>
-      <button type="button" class="twin-action-btn btn-save-post ${isSaved ? "reacted" : ""}" title="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}" aria-label="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}">${isSaved ? SVG.saveFilled : SVG.save}</button>
+      <button type="button" class="twin-action-btn btn-toggle-cmt" title="Bình luận" aria-label="Bình luận">
+        <span class="twin-action-ico">${SVG.comment}</span>
+        <span class="twin-action-count post-comments-count">${formatCompactCount(comments.length)}</span>
+      </button>
+      <button type="button" class="twin-action-btn btn-share-post" title="Chia sẻ" aria-label="Chia sẻ">
+        <span class="twin-action-ico">${SVG.share}</span>
+        <span class="twin-action-count post-shares-count">${formatCompactCount(Number(post.sharesCount) || 0)}</span>
+      </button>
+      <button type="button" class="twin-action-btn btn-save-post ${isSaved ? "reacted" : ""}" title="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}" aria-label="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}">
+        <span class="twin-action-ico post-save-ico">${isSaved ? SVG.saveFilled : SVG.save}</span>
+        <span class="twin-action-count post-saves-count">${formatCompactCount(Array.isArray(post.savedBy) ? post.savedBy.length : 0)}</span>
+      </button>
     </div>
 
     <div class="twin-comments" style="display:${comments.length ? "block" : "none"}">
       <div class="twin-comments-list">
-        ${comments
-          .map(
-            (c) => `
-          <div class="twin-comment-item">
-            <a href="./profile.html?uid=${encodeURIComponent(c.authorUid || "")}" class="twin-avatar-link" title="Xem trang cá nhân">
-              <img class="twin-avatar twin-avatar-sm" src="${escapeHtml(c.authorAvatar || DEFAULT_AVATAR)}" alt="" />
-            </a>
-            <div class="twin-comment-bubble">
-              <a href="./profile.html?uid=${encodeURIComponent(c.authorUid || "")}" style="font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:4px;">${escapeHtml(c.authorName)}${renderAdminIconHtml(c.authorUid)}</a>
-              <div>${renderRichTextHtml(c.text)}</div>
-            </div>
-          </div>`
-          )
-          .join("")}
+        ${renderCommentThreadHtml(comments, currentUser)}
       </div>
       ${
         guest
           ? `<div class="twin-guest-inline-note">Chế độ Khách chỉ xem bình luận. <a href="./login.html">Đăng nhập</a> để bình luận.</div>`
           : `<form class="twin-comment-form">
-              <input class="twin-input" type="text" placeholder="Viết bình luận..." required maxlength="1000" style="padding:8px 14px;" />
-              <button class="twin-btn twin-btn-primary twin-btn-sm" type="submit">Gửi</button>
+              <a href="./profile.html" class="twin-cmt-avatar-wrap" title="Trang cá nhân">
+                <img class="twin-avatar twin-cmt-avatar" src="${escapeHtml(currentUser?.avatar || DEFAULT_AVATAR)}" alt="" />
+              </a>
+              <div class="twin-cmt-composer-main">
+                <div class="twin-cmt-replying-bar" style="display:none;"></div>
+                <div class="twin-cmt-pill">
+                  <input class="twin-cmt-input" type="text" placeholder="Bình luận dưới tên ${escapeHtml(currentUser?.name || "bạn")}" maxlength="1000" />
+                  <div class="twin-cmt-tools">
+                    <label class="twin-cmt-tool-btn" title="Đính kèm ảnh" aria-label="Đính kèm ảnh">
+                      ${SVG.cmtPhoto}
+                      <input class="cmt-photo-input" type="file" accept="image/*" hidden />
+                    </label>
+                    <label class="twin-cmt-tool-btn" title="Đính kèm video" aria-label="Đính kèm video">
+                      ${SVG.cmtVideo}
+                      <input class="cmt-video-input" type="file" accept="video/*" hidden />
+                    </label>
+                    <button class="twin-cmt-send-btn" type="submit" title="Gửi bình luận" aria-label="Gửi bình luận">${SVG.cmtSend}</button>
+                  </div>
+                </div>
+                <div class="twin-cmt-attach-preview" style="display:none;"></div>
+              </div>
             </form>`
       }
     </div>
@@ -1264,7 +1600,7 @@ export function renderPostCard(post, currentUser) {
   mainBtn.addEventListener("contextmenu", (e) => { if (longPressed) e.preventDefault(); });
   mainBtn.onclick = () => {
     if (longPressed) { longPressed = false; return; }
-    setReaction(myReactionKey || "love");
+    setReaction(myReactionKey || "like");
   };
   card.querySelectorAll(".twin-react-emoji").forEach((btn) => {
     btn.onclick = () => {
@@ -1276,64 +1612,273 @@ export function renderPostCard(post, currentUser) {
   card.querySelector(".btn-toggle-cmt").onclick = () => {
     const box = card.querySelector(".twin-comments");
     box.style.display = box.style.display === "none" ? "block" : "none";
-    if (box.style.display !== "none") box.querySelector("input")?.focus();
+    if (box.style.display !== "none") box.querySelector(".twin-cmt-input")?.focus();
   };
+
+  let setPostReplyTarget = null;
+  let getPostReplyTarget = () => null;
+  const cmtListEl = card.querySelector(".twin-comments-list");
+  const cmtShareBase = new URL("./index.html", window.location.href);
+  cmtShareBase.search = "?comment=1";
+  cmtShareBase.hash = `post-${post.id}`;
+  bindCommentThreadEvents(cmtListEl, {
+    currentUser,
+    shareUrl: cmtShareBase.href,
+    onReact: (commentKey, reactionKey) => {
+      safe(() =>
+        toggleCommentReactionInDoc({
+          collectionName: "posts",
+          docId: post.id,
+          fieldName: "comments",
+          commentKey,
+          reactionKey,
+          currentUser,
+          notifyLink: `./index.html?comment=1#post-${post.id}`
+        })
+      );
+    },
+    onReply: (target) => {
+      const box = card.querySelector(".twin-comments");
+      if (box) box.style.display = "block";
+      setPostReplyTarget?.(target);
+    }
+  });
 
   const cmtForm = card.querySelector(".twin-comment-form");
-  if (cmtForm) cmtForm.onsubmit = async (e) => {
-    e.preventDefault();
-    if (!requireMemberAction(currentUser, "bình luận")) return;
-    const input = e.target.querySelector("input");
-    const text = input.value.trim();
-    if (!text) return;
-    input.value = "";
-    const newCmt = {
-      id: Date.now().toString(),
-      authorUid: currentUser.uid,
-      authorName: currentUser.name,
-      authorAvatar: currentUser.avatar || DEFAULT_AVATAR,
-      text,
-      createdAt: Date.now()
+  if (cmtForm) {
+    const cmtPill = cmtForm.querySelector(".twin-cmt-pill");
+    const cmtInput = cmtForm.querySelector(".twin-cmt-input");
+    const cmtPhotoInput = cmtForm.querySelector(".cmt-photo-input");
+    const cmtVideoInput = cmtForm.querySelector(".cmt-video-input");
+    const cmtSendBtn = cmtForm.querySelector(".twin-cmt-send-btn");
+    const cmtPreviewEl = cmtForm.querySelector(".twin-cmt-attach-preview");
+    const cmtReplyingBar = cmtForm.querySelector(".twin-cmt-replying-bar");
+    const defaultPlaceholder = `Bình luận dưới tên ${currentUser?.name || "bạn"}`;
+
+    let pendingCmtFile = null;
+    let pendingCmtKind = "";
+    let pendingCmtObjUrl = "";
+    let cmtBusy = false;
+    let replyTarget = null;
+
+    const clearReplyTarget = () => {
+      replyTarget = null;
+      if (cmtReplyingBar) {
+        cmtReplyingBar.innerHTML = "";
+        cmtReplyingBar.style.display = "none";
+      }
+      if (cmtInput) cmtInput.placeholder = defaultPlaceholder;
     };
-    try {
-      await updateDoc(doc(db, "posts", post.id), { comments: arrayUnion(newCmt) });
-    } catch (err) {
-      console.error(err);
-      input.value = text;
-      showToast(friendlyError(err));
-      return;
-    }
-    const commentLink = `./index.html?comment=1#post-${post.id}`;
-    if (post.authorUid && post.authorUid !== currentUser.uid) {
-      pushNotification(post.authorUid, {
-        fromUid: currentUser.uid,
-        fromName: currentUser.name,
-        fromAvatar: currentUser.avatar || DEFAULT_AVATAR,
-        type: "comment",
-        postId: post.id,
-        text: `đã bình luận bài viết của bạn: "${text.slice(0, 45)}"`,
-        link: commentLink
-      }).catch((err) => console.warn("Comment notification:", err));
-    }
 
-    const otherCommenters = [...new Set(
-      comments
-        .map((c) => c.authorUid)
-        .filter((uid) => uid && uid !== currentUser.uid && uid !== post.authorUid)
-    )].slice(-8);
+    setPostReplyTarget = (target, { focus = true } = {}) => {
+      if (!target || !target.rootKey) {
+        clearReplyTarget();
+        return;
+      }
+      replyTarget = {
+        rootKey: String(target.rootKey),
+        authorUid: String(target.authorUid || ""),
+        authorName: String(target.authorName || "Thành viên")
+      };
+      if (cmtReplyingBar) {
+        cmtReplyingBar.innerHTML = `
+          <span>Đang trả lời <strong>${escapeHtml(replyTarget.authorName)}</strong></span>
+          <button type="button" class="twin-cmt-replying-cancel" title="Hủy trả lời" aria-label="Hủy trả lời">✕</button>
+        `;
+        cmtReplyingBar.style.display = "flex";
+        cmtReplyingBar.querySelector(".twin-cmt-replying-cancel")?.addEventListener("click", clearReplyTarget);
+      }
+      if (cmtInput) {
+        cmtInput.placeholder = `Trả lời ${replyTarget.authorName}...`;
+        if (focus) cmtInput.focus();
+      }
+    };
+    getPostReplyTarget = () => replyTarget;
+    card._setReplyTarget = setPostReplyTarget;
+    card._getReplyTarget = getPostReplyTarget;
 
-    otherCommenters.forEach((uid) => {
-      pushNotification(uid, {
-        fromUid: currentUser.uid,
-        fromName: currentUser.name,
-        fromAvatar: currentUser.avatar || DEFAULT_AVATAR,
-        type: "comment",
-        postId: post.id,
-        text: `cũng đã bình luận: "${text.slice(0, 40)}"`,
-        link: commentLink
-      }).catch((err) => console.warn("Thread comment notification:", err));
+    const syncCmtState = () => {
+      const ready = Boolean(cmtInput.value.trim() || pendingCmtFile);
+      cmtPill?.classList.toggle("has-content", ready);
+    };
+
+    const clearCmtAttachment = () => {
+      if (pendingCmtObjUrl) {
+        URL.revokeObjectURL(pendingCmtObjUrl);
+        pendingCmtObjUrl = "";
+      }
+      pendingCmtFile = null;
+      pendingCmtKind = "";
+      if (cmtPhotoInput) cmtPhotoInput.value = "";
+      if (cmtVideoInput) cmtVideoInput.value = "";
+      if (cmtPreviewEl) {
+        cmtPreviewEl.innerHTML = "";
+        cmtPreviewEl.style.display = "none";
+      }
+      syncCmtState();
+    };
+
+    const selectCmtFile = (file, kind) => {
+      if (!file) return;
+      if (kind === "video") {
+        const cfg = getSiteSettings();
+        if (!cfg.allowVideoPosts && !isUserAdmin(currentUser)) {
+          showToast("Quản trị viên hiện đã tạm tắt tải video.");
+          return;
+        }
+        const maxMb = cfg.maxVideoSizeMb || 100;
+        if (file.size > maxMb * 1024 * 1024) {
+          showToast(`Video quá lớn (giới hạn ${maxMb}MB).`);
+          return;
+        }
+      }
+      clearCmtAttachment();
+      pendingCmtFile = file;
+      pendingCmtKind = kind;
+      pendingCmtObjUrl = URL.createObjectURL(file);
+      if (cmtPreviewEl) {
+        cmtPreviewEl.innerHTML = `
+          <div class="twin-cmt-attach-thumb">
+            ${
+              kind === "video"
+                ? `<video src="${pendingCmtObjUrl}" muted playsinline></video><span class="twin-cmt-attach-badge">Video</span>`
+                : `<img src="${pendingCmtObjUrl}" alt="Ảnh đính kèm" />`
+            }
+            <button type="button" class="twin-cmt-attach-rm" title="Gỡ tệp" aria-label="Gỡ tệp">✕</button>
+          </div>
+        `;
+        cmtPreviewEl.style.display = "flex";
+        cmtPreviewEl.querySelector(".twin-cmt-attach-rm")?.addEventListener("click", clearCmtAttachment);
+      }
+      syncCmtState();
+      cmtInput.focus();
+    };
+
+    cmtInput.addEventListener("input", syncCmtState);
+    cmtPhotoInput?.addEventListener("change", () => {
+      const f = cmtPhotoInput.files?.[0];
+      if (f) selectCmtFile(f, "image");
     });
-  };
+    cmtVideoInput?.addEventListener("change", () => {
+      const f = cmtVideoInput.files?.[0];
+      if (f) selectCmtFile(f, "video");
+    });
+
+    cmtForm.onsubmit = async (e) => {
+      e.preventDefault();
+      if (cmtBusy) return;
+      if (!requireMemberAction(currentUser, "bình luận")) return;
+      const text = cmtInput.value.trim();
+      if (!text && !pendingCmtFile) return;
+
+      cmtBusy = true;
+      if (cmtSendBtn) cmtSendBtn.disabled = true;
+      cmtInput.disabled = true;
+
+      let imageUrl = "";
+      let videoUrl = "";
+      let videoPoster = "";
+      const fileToUpload = pendingCmtFile;
+      const kindToUpload = pendingCmtKind;
+      const activeReply = replyTarget ? { ...replyTarget } : null;
+
+      try {
+        if (fileToUpload && kindToUpload === "image") {
+          imageUrl = await uploadToCloudinary(fileToUpload);
+        } else if (fileToUpload && kindToUpload === "video") {
+          const cfg = getSiteSettings();
+          const uploaded = await uploadVideoToCloudinary(fileToUpload, null, {
+            maxSizeMb: cfg.maxVideoSizeMb || 100
+          });
+          videoUrl = uploaded.url;
+          videoPoster = uploaded.poster || getVideoPosterUrl(uploaded.url);
+        }
+
+        const newCmt = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          authorUid: currentUser.uid,
+          authorName: currentUser.name,
+          authorAvatar: currentUser.avatar || DEFAULT_AVATAR,
+          text,
+          createdAt: Date.now()
+        };
+        if (activeReply) {
+          newCmt.parentId = activeReply.rootKey;
+          if (activeReply.authorUid) newCmt.replyToUid = activeReply.authorUid;
+          if (activeReply.authorName) newCmt.replyToName = activeReply.authorName;
+          expandCommentThread(activeReply.rootKey);
+        }
+        if (imageUrl) newCmt.imageUrl = imageUrl;
+        if (videoUrl) {
+          newCmt.videoUrl = videoUrl;
+          if (videoPoster) newCmt.videoPoster = videoPoster;
+        }
+
+        await updateDoc(doc(db, "posts", post.id), { comments: arrayUnion(newCmt) });
+        cmtInput.value = "";
+        clearCmtAttachment();
+        clearReplyTarget();
+
+        const commentLink = `./index.html?comment=1#post-${post.id}`;
+        const notifDesc = text
+          ? `"${text.slice(0, 45)}"`
+          : videoUrl
+            ? "[Video]"
+            : "[Ảnh]";
+        const notifiedUids = new Set([currentUser.uid]);
+        if (activeReply?.authorUid && !notifiedUids.has(activeReply.authorUid)) {
+          notifiedUids.add(activeReply.authorUid);
+          pushNotification(activeReply.authorUid, {
+            fromUid: currentUser.uid,
+            fromName: currentUser.name,
+            fromAvatar: currentUser.avatar || DEFAULT_AVATAR,
+            type: "comment",
+            postId: post.id,
+            text: `đã trả lời bình luận của bạn: ${notifDesc}`,
+            link: commentLink
+          }).catch((err) => console.warn("Reply notification:", err));
+        }
+        if (post.authorUid && !notifiedUids.has(post.authorUid)) {
+          notifiedUids.add(post.authorUid);
+          pushNotification(post.authorUid, {
+            fromUid: currentUser.uid,
+            fromName: currentUser.name,
+            fromAvatar: currentUser.avatar || DEFAULT_AVATAR,
+            type: "comment",
+            postId: post.id,
+            text: `đã bình luận bài viết của bạn: ${notifDesc}`,
+            link: commentLink
+          }).catch((err) => console.warn("Comment notification:", err));
+        }
+
+        const otherCommenters = [...new Set(
+          comments
+            .map((c) => c.authorUid)
+            .filter((uid) => uid && !notifiedUids.has(uid))
+        )].slice(-8);
+
+        otherCommenters.forEach((uid) => {
+          pushNotification(uid, {
+            fromUid: currentUser.uid,
+            fromName: currentUser.name,
+            fromAvatar: currentUser.avatar || DEFAULT_AVATAR,
+            type: "comment",
+            postId: post.id,
+            text: `cũng đã bình luận: ${notifDesc}`,
+            link: commentLink
+          }).catch((err) => console.warn("Thread comment notification:", err));
+        });
+      } catch (err) {
+        console.error(err);
+        showToast(friendlyError(err));
+      } finally {
+        cmtBusy = false;
+        cmtInput.disabled = false;
+        if (cmtSendBtn) cmtSendBtn.disabled = false;
+        syncCmtState();
+      }
+    };
+  }
 
   let localSharesCount = Number(post.sharesCount) || 0;
   let localSavesCount = Array.isArray(post.savedBy) ? post.savedBy.length : 0;
@@ -1352,22 +1897,23 @@ export function renderPostCard(post, currentUser) {
     }
     if (!guest && currentUser?.uid) {
       localSharesCount += 1;
-      if (sharesCountEl) sharesCountEl.textContent = `${localSharesCount} chia sẻ`;
+      if (sharesCountEl) sharesCountEl.textContent = formatCompactCount(localSharesCount);
       updateDoc(doc(db, "posts", post.id), { sharesCount: increment(1) }).catch(() => {});
     }
   };
 
   const saveBtn = card.querySelector(".btn-save-post");
+  const saveIcoEl = card.querySelector(".post-save-ico");
   saveBtn.onclick = async () => {
     if (!requireMemberAction(currentUser, "lưu bài viết")) return;
     const wasSaved = isSaved;
     const paint = () => {
       saveBtn.classList.toggle("reacted", isSaved);
-      saveBtn.innerHTML = isSaved ? SVG.saveFilled : SVG.save;
+      if (saveIcoEl) saveIcoEl.innerHTML = isSaved ? SVG.saveFilled : SVG.save;
       const tip = isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết";
       saveBtn.title = tip;
       saveBtn.setAttribute("aria-label", tip);
-      if (savesCountEl) savesCountEl.textContent = `${Math.max(0, localSavesCount)} lượt lưu`;
+      if (savesCountEl) savesCountEl.textContent = formatCompactCount(Math.max(0, localSavesCount));
     };
     isSaved = !wasSaved;
     localSavesCount = Math.max(0, localSavesCount + (isSaved ? 1 : -1));
@@ -1440,7 +1986,9 @@ function postSignature(p, currentUser) {
     p.feeling, p.groupName, p.pageName, p.authorName, p.authorAvatar,
     Boolean(p.pinned), p.pinnedAt || 0, p.editedAt || 0,
     Number(p.sharesCount) || 0, Array.isArray(p.savedBy) ? p.savedBy.length : 0,
-    p.reactions || {}, (p.comments || []).map((c) => c.id), toMillis(p.createdAt), saved, canManage
+    p.reactions || {},
+    (p.comments || []).map((c) => [c.id || "", c.parentId || "", c.reactions || {}, toMillis(c.createdAt)]),
+    toMillis(p.createdAt), saved, canManage
   ]);
 }
 
@@ -1467,11 +2015,16 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
       card.dataset.postId = p.id;
       if (entry) {
         const oldBox = entry.card.querySelector(".twin-comments");
-        const oldInput = entry.card.querySelector(".twin-comment-form input");
+        const oldInput = entry.card.querySelector(".twin-comment-form .twin-cmt-input");
+        const oldReplyTarget = entry.card._getReplyTarget?.() || null;
         const newBox = card.querySelector(".twin-comments");
-        const newInput = card.querySelector(".twin-comment-form input");
+        const newInput = card.querySelector(".twin-comment-form .twin-cmt-input");
         if (oldBox && newBox && oldBox.style.display !== "none") newBox.style.display = "block";
-        if (oldInput && newInput && oldInput.value) newInput.value = oldInput.value;
+        if (oldReplyTarget) card._setReplyTarget?.(oldReplyTarget, { focus: false });
+        if (oldInput && newInput && oldInput.value) {
+          newInput.value = oldInput.value;
+          newInput.closest(".twin-cmt-pill")?.classList.add("has-content");
+        }
         const hadFocus = oldInput && document.activeElement === oldInput;
         if (entry.card.parentNode === container) container.replaceChild(card, entry.card);
         if (hadFocus && newInput) newInput.focus();
