@@ -202,7 +202,13 @@ export const ICONS = {
   eye: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"/><circle cx="12" cy="12" r="2.8"/></svg>`,
   lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10.2V7.8a3.5 3.5 0 0 1 7 0v2.4"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/></svg>`,
   gemini: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.6 4.4 3.4 7.8 7.8 8.8l2 .5-2 .5c-4.4 1-7.2 4.4-7.8 8.8l-.2 1-.2-1c-.6-4.4-3.4-7.8-7.8-8.8l-2-.5 2-.5c4.4-1 7.2-4.4 7.8-8.8l.2-1 .2 1Z"/></svg>`,
-  help: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>`
+  help: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>`,
+  menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/></svg>`,
+  plus: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  user: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
+  chevronDown: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
+  edit: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>`,
+  story: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`
 };
 
 let currentUserData = null;
@@ -300,6 +306,10 @@ export function applyWebPrefs(prefs = getWebPrefs()) {
   } else {
     const label = document.getElementById("twin-theme-label");
     if (label) label.textContent = isDark ? "Chế độ Sáng" : "Chế độ Tối";
+  }
+  const drawerThemeBtn = document.getElementById("twin-drawer-theme");
+  if (drawerThemeBtn) {
+    drawerThemeBtn.innerHTML = `${isDark ? ICONS.sun : ICONS.moon}<span>${isDark ? "Chế độ Sáng" : "Chế độ Tối"}</span>`;
   }
 }
 
@@ -484,6 +494,231 @@ function subscribeGlobalSearchDirectory() {
   }
 }
 
+function closeLeftDrawer() {
+  document.getElementById("twin-left-drawer-backdrop")?.classList.remove("open");
+}
+
+function openLeftDrawer() {
+  document.getElementById("twin-notif-dropdown")?.classList.remove("open");
+  document.getElementById("twin-account-dropdown")?.classList.remove("open");
+  document.getElementById("twin-search-dropdown")?.classList.remove("open");
+  document.getElementById("twin-create-sheet-backdrop")?.classList.remove("open");
+  document.getElementById("twin-left-drawer-backdrop")?.classList.add("open");
+}
+
+function closeCreateSheet() {
+  document.getElementById("twin-create-sheet-backdrop")?.classList.remove("open");
+}
+
+function openCreateSheet() {
+  if (currentUserData && isGuestUser(currentUserData)) {
+    requireMemberAction(currentUserData, "đăng bài viết, video hoặc tin mới");
+    return;
+  }
+  document.getElementById("twin-notif-dropdown")?.classList.remove("open");
+  document.getElementById("twin-account-dropdown")?.classList.remove("open");
+  document.getElementById("twin-search-dropdown")?.classList.remove("open");
+  closeLeftDrawer();
+  document.getElementById("twin-create-sheet-backdrop")?.classList.add("open");
+}
+
+function triggerCreateAction(kind) {
+  closeCreateSheet();
+  if (currentUserData && isGuestUser(currentUserData)) {
+    requireMemberAction(currentUserData, "đăng nội dung mới");
+    return;
+  }
+  const page = getCurrentPageKey();
+  if (kind === "post") {
+    if (page === "home") {
+      window.dispatchEvent(new CustomEvent("twin-open-composer"));
+    } else {
+      window.location.href = "./index.html?compose=post";
+    }
+    return;
+  }
+  if (kind === "video") {
+    if (page === "reels") {
+      window.dispatchEvent(new CustomEvent("twin-open-upload-video"));
+    } else {
+      window.location.href = "./reels.html?upload=1";
+    }
+    return;
+  }
+  if (kind === "story") {
+    if (page === "home") {
+      window.dispatchEvent(new CustomEvent("twin-open-story-create"));
+    } else {
+      window.location.href = "./index.html?compose=story";
+    }
+  }
+}
+
+function renderLeftDrawerContent(user) {
+  const drawer = document.getElementById("twin-left-drawer");
+  if (!drawer) return;
+  const page = getCurrentPageKey();
+  const isDark = getWebPrefs().theme === "dark";
+  const guest = !user || isGuestUser(user);
+  const admin = !guest && isUserAdmin(user);
+
+  const profileHtml = guest
+    ? `
+      <div class="twin-drawer-profile">
+        <img class="twin-avatar twin-avatar-md" src="${escapeHtml(DEFAULT_AVATAR)}" alt="Khách" />
+        <div style="min-width:0;flex:1;">
+          <div style="font-weight:700;font-size:15px;">Chế độ Khách</div>
+          <div class="twin-post-meta">Chỉ xem · Giới hạn quyền</div>
+        </div>
+      </div>
+      <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm" style="width:100%;margin:6px 0 10px;">Đăng nhập / Tạo tài khoản</a>
+    `
+    : `
+      <a href="./profile.html" class="twin-drawer-profile">
+        <img class="twin-avatar twin-avatar-md" src="${escapeHtml(user.avatar || DEFAULT_AVATAR)}" alt="" />
+        <div style="min-width:0;flex:1;">
+          <div style="display:flex;align-items:center;gap:5px;">
+            <span style="font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(user.name)}</span>
+            ${renderAdminIconHtml(user)}
+          </div>
+          <div class="twin-post-meta">Xem trang cá nhân</div>
+        </div>
+      </a>
+    `;
+
+  drawer.innerHTML = `
+    <div class="twin-drawer-head">
+      <a href="./index.html" class="twin-logo" aria-label="Trang chủ Twin">
+        <span class="twin-logo-circle">T</span>
+        <span class="twin-drawer-brand">${escapeHtml(siteSettings.siteName || "Twin")}</span>
+      </a>
+      <button type="button" id="twin-drawer-close" class="twin-icon-btn" style="width:34px;height:34px;" aria-label="Đóng menu">✕</button>
+    </div>
+    <div class="twin-drawer-body">
+      ${profileHtml}
+      <div class="twin-drawer-section-label">Điều hướng</div>
+      <a href="./index.html" class="twin-dropdown-item ${page === "home" ? "active" : ""}">${ICONS.home}<span>Nhật ký</span></a>
+      <a href="./reels.html" class="twin-dropdown-item ${page === "reels" ? "active" : ""}">${ICONS.reels}<span>Reels</span></a>
+      <a href="./friends.html" class="twin-dropdown-item ${page === "friends" ? "active" : ""}">${ICONS.friends}<span>Bạn bè</span></a>
+      <a href="./groups.html" class="twin-dropdown-item ${page === "groups" ? "active" : ""}">${ICONS.groups}<span>Nhóm</span></a>
+      ${!guest ? `<a href="./messages.html" class="twin-dropdown-item ${page === "messages" ? "active" : ""}">${ICONS.chat}<span style="flex:1;">Tin nhắn</span><span class="twin-notif-tab-badge" id="twin-drawer-chat-badge" style="display:none">0</span></a>` : ""}
+      ${!guest ? `<a href="./saved.html" class="twin-dropdown-item ${page === "saved" ? "active" : ""}">${ICONS.bookmark}<span>Bài viết đã lưu</span></a>` : ""}
+      <a href="./help.html" class="twin-dropdown-item ${page === "help" ? "active" : ""}">${ICONS.help}<span>Trợ giúp &amp; Hướng dẫn</span></a>
+      <hr style="border:none;border-top:1px solid var(--border);margin:8px 0;" />
+      <div class="twin-drawer-section-label">Tiện ích &amp; Tài khoản</div>
+      ${!guest ? `<button type="button" class="twin-dropdown-item" id="twin-drawer-gemini" style="color:var(--primary);">${ICONS.gemini}<span>Trợ lý AI Gemini</span></button>` : ""}
+      ${!guest ? `<button type="button" class="twin-dropdown-item" id="twin-drawer-settings">${ICONS.settings}<span>Cài đặt tài khoản</span></button>` : ""}
+      ${admin ? `<button type="button" class="twin-dropdown-item" id="twin-drawer-admin" style="color:var(--primary);">${ICONS.shield}<span>Quản trị Admin</span></button>` : ""}
+      <button type="button" class="twin-dropdown-item" id="twin-drawer-theme">${isDark ? ICONS.sun : ICONS.moon}<span>${isDark ? "Chế độ Sáng" : "Chế độ Tối"}</span></button>
+      ${!guest ? `<button type="button" class="twin-dropdown-item" id="twin-drawer-reset-pass">${ICONS.key}<span>Đặt / Đổi mật khẩu</span></button>` : ""}
+      ${
+        user
+          ? `<button type="button" class="twin-dropdown-item" id="twin-drawer-logout" style="color:var(--danger)">${ICONS.logout}<span>${guest ? "Thoát chế độ Khách" : "Đăng xuất"}</span></button>`
+          : ""
+      }
+    </div>
+  `;
+
+  drawer.querySelector("#twin-drawer-close")?.addEventListener("click", closeLeftDrawer);
+  drawer.querySelector("#twin-drawer-theme")?.addEventListener("click", () => {
+    toggleTheme();
+  });
+  drawer.querySelector("#twin-drawer-gemini")?.addEventListener("click", () => {
+    closeLeftDrawer();
+    openGeminiAssistantModal();
+  });
+  drawer.querySelector("#twin-drawer-settings")?.addEventListener("click", () => {
+    closeLeftDrawer();
+    openAccountSettingsModal("effects");
+  });
+  drawer.querySelector("#twin-drawer-admin")?.addEventListener("click", () => {
+    closeLeftDrawer();
+    openAccountSettingsModal("admin");
+  });
+  drawer.querySelector("#twin-drawer-reset-pass")?.addEventListener("click", () => {
+    closeLeftDrawer();
+    openAccountSettingsModal("privacy", { focusPassword: true });
+  });
+  drawer.querySelector("#twin-drawer-logout")?.addEventListener("click", async () => {
+    closeLeftDrawer();
+    if (guest) {
+      writeCachedMe(null);
+      await exitGuestSession();
+      window.location.href = "./login.html";
+      return;
+    }
+    stopPresenceHeartbeat(true);
+    writeCachedMe(null);
+    try {
+      await signOut(auth);
+    } catch (err) {
+      console.error(err);
+    }
+    window.location.href = "./login.html";
+  });
+  updateAllBadges();
+}
+
+function ensureOverlayShells() {
+  if (!document.getElementById("twin-left-drawer-backdrop")) {
+    const backdrop = document.createElement("div");
+    backdrop.id = "twin-left-drawer-backdrop";
+    backdrop.className = "twin-left-drawer-backdrop";
+    backdrop.innerHTML = `<aside id="twin-left-drawer" class="twin-left-drawer" role="dialog" aria-modal="true" aria-label="Menu trái"></aside>`;
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeLeftDrawer();
+    });
+    document.body.appendChild(backdrop);
+    renderLeftDrawerContent(currentUserData);
+  }
+
+  if (!document.getElementById("twin-create-sheet-backdrop")) {
+    const sheetBackdrop = document.createElement("div");
+    sheetBackdrop.id = "twin-create-sheet-backdrop";
+    sheetBackdrop.className = "twin-create-sheet-backdrop";
+    sheetBackdrop.innerHTML = `
+      <div class="twin-create-sheet" role="dialog" aria-modal="true" aria-label="Tạo nội dung mới">
+        <div class="twin-create-sheet-handle"></div>
+        <div class="twin-create-sheet-head">
+          <h3>Tạo mới</h3>
+          <button type="button" id="twin-create-sheet-close" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
+        </div>
+        <div class="twin-create-sheet-grid">
+          <button type="button" class="twin-create-option" data-create-kind="post">
+            <span class="twin-create-option-ico is-post">${ICONS.edit}</span>
+            <span class="twin-create-option-text">
+              <strong>Đăng bài viết</strong>
+              <small>Chia sẻ cảm nghĩ, ảnh hoặc video lên Nhật ký</small>
+            </span>
+          </button>
+          <button type="button" class="twin-create-option" data-create-kind="video">
+            <span class="twin-create-option-ico is-video">${ICONS.reels}</span>
+            <span class="twin-create-option-text">
+              <strong>Đăng Video</strong>
+              <small>Tải video lên trang Reels toàn màn hình</small>
+            </span>
+          </button>
+          <button type="button" class="twin-create-option" data-create-kind="story">
+            <span class="twin-create-option-ico is-story">${ICONS.story}</span>
+            <span class="twin-create-option-text">
+              <strong>Tạo Tin</strong>
+              <small>Đăng khoảnh khắc ảnh, chữ hoặc video 24 giờ</small>
+            </span>
+          </button>
+        </div>
+      </div>
+    `;
+    sheetBackdrop.addEventListener("click", (e) => {
+      if (e.target === sheetBackdrop) closeCreateSheet();
+    });
+    sheetBackdrop.querySelector("#twin-create-sheet-close")?.addEventListener("click", closeCreateSheet);
+    sheetBackdrop.querySelectorAll("[data-create-kind]").forEach((btn) => {
+      btn.addEventListener("click", () => triggerCreateAction(btn.dataset.createKind));
+    });
+    document.body.appendChild(sheetBackdrop);
+  }
+}
+
 export function renderAppChrome() {
   applySavedTheme();
   const page = getCurrentPageKey();
@@ -492,6 +727,9 @@ export function renderAppChrome() {
   if (headerEl) {
     headerEl.innerHTML = `
       <div class="twin-header-left">
+        <button type="button" id="twin-left-menu-btn" class="twin-icon-btn twin-left-menu-btn" title="Menu trái" aria-label="Mở menu trái">
+          ${ICONS.menu}
+        </button>
         <a href="./index.html" class="twin-logo" title="Trang chủ Twin" aria-label="Trang chủ Twin">
           <span class="twin-logo-circle" id="twin-brand-circle">T</span>
         </a>
@@ -508,24 +746,31 @@ export function renderAppChrome() {
       </div>
 
       <nav class="twin-nav-center" aria-label="Điều hướng chính">
-        <a href="./index.html" class="twin-nav-link ${page === "home" ? "active" : ""}" title="Bảng tin">${ICONS.home}</a>
-        <a href="./reels.html" class="twin-nav-link ${page === "reels" ? "active" : ""}" title="Video">${ICONS.reels}</a>
-        <a href="./friends.html" class="twin-nav-link ${page === "friends" ? "active" : ""}" title="Bạn bè">${ICONS.friends}</a>
-        <a href="./groups.html" class="twin-nav-link ${page === "groups" ? "active" : ""}" title="Nhóm">${ICONS.groups}</a>
+        <a href="./index.html" class="twin-nav-link twin-nav-tab ${page === "home" ? "active" : ""}" title="Nhật ký"><span>Nhật ký</span></a>
+        <a href="./reels.html" class="twin-nav-link twin-nav-tab ${page === "reels" ? "active" : ""}" title="Reels"><span>Reels</span></a>
       </nav>
 
       <div class="twin-header-right" id="twin-header-right">
-        <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm">Đăng nhập</a>
+        <button type="button" id="twin-mobile-search-btn" class="twin-icon-btn twin-mobile-search-btn" title="Tìm kiếm" aria-label="Tìm kiếm">
+          ${ICONS.search}
+        </button>
+        <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm twin-desktop-only-btn">Đăng nhập</a>
       </div>
     `;
   }
+
+  ensureOverlayShells();
 
   const searchWrap = document.getElementById("twin-search-wrap");
   const searchInput = document.getElementById("twin-global-search");
   const searchTrigger = document.getElementById("twin-search-trigger");
   const searchClose = document.getElementById("twin-search-close");
+  const leftMenuBtn = document.getElementById("twin-left-menu-btn");
 
   const openMobileSearch = () => {
+    closeLeftDrawer();
+    closeCreateSheet();
+    document.getElementById("twin-notif-dropdown")?.classList.remove("open");
     headerEl?.classList.add("search-expanded");
     searchWrap?.classList.add("expanded");
     setTimeout(() => searchInput?.focus(), 40);
@@ -537,11 +782,23 @@ export function renderAppChrome() {
     searchInput?.blur();
   };
 
+  window.__twinOpenMobileSearch = openMobileSearch;
+
+  leftMenuBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openLeftDrawer();
+  });
+
+  document.getElementById("twin-mobile-search-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openMobileSearch();
+  });
+
   if (searchInput && searchWrap) {
     searchWrap.addEventListener("click", (e) => e.stopPropagation());
     searchTrigger?.addEventListener("click", (e) => {
       e.stopPropagation();
-      if (window.innerWidth <= 820 && !searchWrap.classList.contains("expanded")) {
+      if (window.innerWidth <= 1023 && !searchWrap.classList.contains("expanded")) {
         openMobileSearch();
       } else {
         searchInput.focus();
@@ -557,7 +814,7 @@ export function renderAppChrome() {
       renderGlobalSearchResults(searchInput.value);
     });
     searchInput.addEventListener("focus", () => {
-      if (window.innerWidth <= 820) openMobileSearch();
+      if (window.innerWidth <= 1023) openMobileSearch();
       if (searchInput.value.trim()) renderGlobalSearchResults(searchInput.value);
     });
     searchInput.addEventListener("keydown", (e) => {
@@ -577,14 +834,45 @@ export function renderAppChrome() {
     mobileBar = document.createElement("nav");
     mobileBar.id = "twin-mobile-bar";
     mobileBar.className = "twin-mobile-bar";
+    mobileBar.setAttribute("aria-label", "Thanh điều hướng dưới");
     mobileBar.innerHTML = `
-      <a href="./index.html" class="twin-mobile-tab ${page === "home" ? "active" : ""}">${ICONS.home}<span>Bảng tin</span></a>
-      <a href="./reels.html" class="twin-mobile-tab ${page === "reels" ? "active" : ""}">${ICONS.reels}<span>Video</span></a>
-      <a href="./friends.html" class="twin-mobile-tab ${page === "friends" ? "active" : ""}">${ICONS.friends}<span>Bạn bè</span></a>
-      <a href="./groups.html" class="twin-mobile-tab ${page === "groups" ? "active" : ""}">${ICONS.groups}<span>Nhóm</span></a>
-      <a href="./profile.html" class="twin-mobile-tab ${page === "profile" ? "active" : ""}">${ICONS.settings}<span>Cá nhân</span></a>
+      <a href="./index.html" class="twin-mobile-tab ${page === "home" ? "active" : ""}" title="Trang chủ">${ICONS.home}<span>Trang chủ</span></a>
+      <a href="./friends.html" class="twin-mobile-tab ${page === "friends" ? "active" : ""}" title="Bạn bè">${ICONS.friends}<span>Bạn bè</span></a>
+      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create" title="Đăng bài / Video / Tin" aria-label="Đăng bài, video hoặc tin">
+        <span class="twin-mobile-create-pill">${ICONS.plus}</span>
+        <span>Đăng</span>
+      </button>
+      <button type="button" id="twin-mobile-notif-btn" class="twin-mobile-tab ${page === "messages" ? "active" : ""}" title="Thông báo &amp; Tin nhắn" aria-label="Thông báo và Tin nhắn">
+        ${ICONS.bell}
+        <span class="twin-badge twin-mobile-badge" id="twin-mobile-notif-badge" style="display:none">0</span>
+        <span>Thông báo</span>
+      </button>
+      <a href="./profile.html" id="twin-mobile-profile-tab" class="twin-mobile-tab ${page === "profile" ? "active" : ""}" title="Trang cá nhân">
+        <span id="twin-mobile-profile-ico" class="twin-mobile-profile-ico">${ICONS.user}</span>
+        <span>Trang cá nhân</span>
+      </a>
     `;
     document.body.appendChild(mobileBar);
+
+    document.getElementById("twin-mobile-create-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openCreateSheet();
+    });
+    document.getElementById("twin-mobile-notif-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLeftDrawer();
+      closeCreateSheet();
+      document.getElementById("twin-search-dropdown")?.classList.remove("open");
+      if (!currentUserData || isGuestUser(currentUserData)) {
+        requireMemberAction(currentUserData, "xem thông báo và tin nhắn");
+        return;
+      }
+      const notifDrop = document.getElementById("twin-notif-dropdown");
+      if (notifDrop) {
+        const isOpen = notifDrop.classList.toggle("open");
+        document.getElementById("twin-mobile-notif-btn")?.classList.toggle("notif-open", isOpen);
+      }
+    });
   }
 }
 
@@ -630,17 +918,19 @@ function updateAllBadges() {
   const totalUnread = latestNotifItems.filter((n) => !n.read).length;
   const msgUnread = latestNotifItems.filter((n) => !n.read && isMessageNotif(n)).length;
 
-  const notifBadge = document.getElementById("twin-notif-badge");
-  if (notifBadge) {
-    notifBadge.style.display = totalUnread > 0 ? "grid" : "none";
-    notifBadge.textContent = totalUnread > 9 ? "9+" : String(totalUnread);
-  }
+  ["twin-notif-badge", "twin-mobile-notif-badge"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = totalUnread > 0 ? "grid" : "none";
+    el.textContent = totalUnread > 9 ? "9+" : String(totalUnread);
+  });
 
-  const tabMsgBadge = document.getElementById("twin-notif-tab-msg-badge");
-  if (tabMsgBadge) {
-    tabMsgBadge.style.display = msgUnread > 0 ? "inline-flex" : "none";
-    tabMsgBadge.textContent = msgUnread > 9 ? "9+" : String(msgUnread);
-  }
+  ["twin-notif-tab-msg-badge", "twin-drawer-chat-badge"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.style.display = msgUnread > 0 ? "inline-flex" : "none";
+    el.textContent = msgUnread > 9 ? "9+" : String(msgUnread);
+  });
 
   ["twin-chat-badge", "twin-nav-chat-badge", "twin-mobile-chat-badge"].forEach((id) => {
     const el = document.getElementById(id);
@@ -872,18 +1162,38 @@ function renderGuestBanner() {
 function renderLoggedInHeaderRight(user) {
   const wrap = document.getElementById("twin-header-right");
   if (!wrap) return;
-  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isDark = getWebPrefs().theme === "dark";
   const guest = isGuestUser(user);
   const admin = !guest && isUserAdmin(user);
 
   renderGuestBanner(guest);
+  ensureOverlayShells();
+  renderLeftDrawerContent(user);
+
+  const mobileProfileIco = document.getElementById("twin-mobile-profile-ico");
+  if (mobileProfileIco) {
+    if (!guest && user?.avatar) {
+      mobileProfileIco.innerHTML = `<img class="twin-mobile-profile-avatar" src="${escapeHtml(user.avatar)}" alt="" />`;
+    } else {
+      mobileProfileIco.innerHTML = ICONS.user;
+    }
+  }
+
+  const mobileSearchBtnHtml = `
+    <button type="button" id="twin-mobile-search-btn" class="twin-icon-btn twin-mobile-search-btn" title="Tìm kiếm" aria-label="Tìm kiếm">
+      ${ICONS.search}
+    </button>
+  `;
 
   if (guest) {
+    document.getElementById("twin-notif-dropdown")?.remove();
     wrap.innerHTML = `
-      <span class="twin-guest-chip" title="Chế độ Khách (hạn chế quyền)">Khách</span>
-      <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm" style="padding:7px 14px;">Đăng nhập</a>
-      <button class="twin-icon-btn twin-account-btn" id="twin-account-btn" title="Tùy chọn Khách" aria-label="Tùy chọn Khách">
+      ${mobileSearchBtnHtml}
+      <span class="twin-guest-chip twin-desktop-only-el" title="Chế độ Khách (hạn chế quyền)">Khách</span>
+      <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm twin-desktop-only-btn" style="padding:7px 14px;">Đăng nhập</a>
+      <button class="twin-icon-btn twin-account-btn twin-desktop-only-el" id="twin-account-btn" title="Tùy chọn Khách" aria-label="Tùy chọn Khách">
         <img class="twin-avatar" src="${escapeHtml(DEFAULT_AVATAR)}" alt="Khách" />
+        <span class="twin-account-chevron" aria-hidden="true">${ICONS.chevronDown}</span>
       </button>
 
       <div class="twin-dropdown" id="twin-account-dropdown" style="width:264px;">
@@ -904,6 +1214,11 @@ function renderLoggedInHeaderRight(user) {
       </div>
     `;
 
+    document.getElementById("twin-mobile-search-btn")?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.__twinOpenMobileSearch?.();
+    });
+
     const accBtn = document.getElementById("twin-account-btn");
     const accDrop = document.getElementById("twin-account-dropdown");
     accBtn.onclick = (e) => {
@@ -915,6 +1230,7 @@ function renderLoggedInHeaderRight(user) {
       globalListenersBound = true;
       document.addEventListener("click", () => {
         document.getElementById("twin-notif-dropdown")?.classList.remove("open");
+        document.getElementById("twin-mobile-notif-btn")?.classList.remove("notif-open");
         document.getElementById("twin-account-dropdown")?.classList.remove("open");
         document.getElementById("twin-search-dropdown")?.classList.remove("open");
         document.getElementById("twin-header")?.classList.remove("search-expanded");
@@ -926,9 +1242,14 @@ function renderLoggedInHeaderRight(user) {
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           document.querySelectorAll(".twin-modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+          document.getElementById("twin-notif-dropdown")?.classList.remove("open");
+          document.getElementById("twin-mobile-notif-btn")?.classList.remove("notif-open");
+          document.getElementById("twin-account-dropdown")?.classList.remove("open");
           document.getElementById("twin-search-dropdown")?.classList.remove("open");
           document.getElementById("twin-header")?.classList.remove("search-expanded");
           document.getElementById("twin-search-wrap")?.classList.remove("expanded");
+          closeLeftDrawer();
+          closeCreateSheet();
         }
       });
     }
@@ -942,32 +1263,15 @@ function renderLoggedInHeaderRight(user) {
   }
 
   wrap.innerHTML = `
-    <button class="twin-icon-btn ${getCurrentPageKey() === "messages" ? "active" : ""}" id="twin-notif-btn" title="Thông báo &amp; Tin nhắn" aria-label="Thông báo và Tin nhắn">
+    ${mobileSearchBtnHtml}
+    <button class="twin-icon-btn twin-desktop-only-el ${getCurrentPageKey() === "messages" ? "active" : ""}" id="twin-notif-btn" title="Thông báo &amp; Tin nhắn" aria-label="Thông báo và Tin nhắn">
       ${ICONS.bell}
       <span class="twin-badge" id="twin-notif-badge" style="display:none">0</span>
     </button>
-    <button class="twin-icon-btn twin-account-btn" id="twin-account-btn" title="Tài khoản" aria-label="Tài khoản">
+    <button class="twin-icon-btn twin-account-btn twin-desktop-only-el" id="twin-account-btn" title="Tài khoản &amp; Menu" aria-label="Tài khoản và Menu">
       <img class="twin-avatar" src="${escapeHtml(user.avatar || DEFAULT_AVATAR)}" alt="Avatar" />
+      <span class="twin-account-chevron" aria-hidden="true">${ICONS.chevronDown}</span>
     </button>
-
-    <div class="twin-dropdown" id="twin-notif-dropdown">
-      <div class="twin-dropdown-title">
-        <span>Thông báo</span>
-        <button id="twin-mark-all-read" style="font-size:12px;color:var(--primary);font-weight:600;">Đã đọc tất cả</button>
-      </div>
-      <div class="twin-notif-tabs-bar" id="twin-notif-tabs-bar">
-        <div class="twin-notif-tabs" role="tablist">
-          <button type="button" class="twin-notif-tab ${activeNotifTab === "all" ? "active" : ""}" data-notif-tab="all" role="tab">Tất cả</button>
-          <button type="button" class="twin-notif-tab ${activeNotifTab === "messages" ? "active" : ""}" data-notif-tab="messages" role="tab">
-            <span>Tin nhắn</span>
-            <span id="twin-notif-tab-msg-badge" class="twin-notif-tab-badge" style="display:none">0</span>
-          </button>
-        </div>
-        <a href="./messages.html" class="twin-notif-open-inbox" title="Mở trang Tin nhắn">Mở hộp thư</a>
-      </div>
-      <div id="twin-notif-perm-bar" class="twin-notif-perm-bar" style="display:none;"></div>
-      <div id="twin-notif-list"><p class="twin-post-meta" style="padding:8px">Chưa có thông báo nào.</p></div>
-    </div>
 
     <div class="twin-dropdown" id="twin-account-dropdown" style="width:276px;">
       <a href="./profile.html" class="twin-dropdown-item">
@@ -994,8 +1298,40 @@ function renderLoggedInHeaderRight(user) {
     </div>
   `;
 
+  let notifDrop = document.getElementById("twin-notif-dropdown");
+  const wasNotifOpen = Boolean(notifDrop?.classList.contains("open"));
+  if (!notifDrop) {
+    notifDrop = document.createElement("div");
+    notifDrop.id = "twin-notif-dropdown";
+    notifDrop.className = "twin-dropdown twin-notif-popover";
+    document.body.appendChild(notifDrop);
+  }
+  notifDrop.className = `twin-dropdown twin-notif-popover${wasNotifOpen ? " open" : ""}`;
+  notifDrop.innerHTML = `
+    <div class="twin-dropdown-title">
+      <span>Thông báo</span>
+      <button id="twin-mark-all-read" style="font-size:12px;color:var(--primary);font-weight:600;">Đã đọc tất cả</button>
+    </div>
+    <div class="twin-notif-tabs-bar" id="twin-notif-tabs-bar">
+      <div class="twin-notif-tabs" role="tablist">
+        <button type="button" class="twin-notif-tab ${activeNotifTab === "all" ? "active" : ""}" data-notif-tab="all" role="tab">Tất cả</button>
+        <button type="button" class="twin-notif-tab ${activeNotifTab === "messages" ? "active" : ""}" data-notif-tab="messages" role="tab">
+          <span>Tin nhắn</span>
+          <span id="twin-notif-tab-msg-badge" class="twin-notif-tab-badge" style="display:none">0</span>
+        </button>
+      </div>
+      <a href="./messages.html" class="twin-notif-open-inbox" title="Mở trang Tin nhắn">Mở hộp thư</a>
+    </div>
+    <div id="twin-notif-perm-bar" class="twin-notif-perm-bar" style="display:none;"></div>
+    <div id="twin-notif-list"><p class="twin-post-meta" style="padding:8px">Chưa có thông báo nào.</p></div>
+  `;
+
+  document.getElementById("twin-mobile-search-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    window.__twinOpenMobileSearch?.();
+  });
+
   const notifBtn = document.getElementById("twin-notif-btn");
-  const notifDrop = document.getElementById("twin-notif-dropdown");
   const accBtn = document.getElementById("twin-account-btn");
   const accDrop = document.getElementById("twin-account-dropdown");
 
@@ -1003,10 +1339,11 @@ function renderLoggedInHeaderRight(user) {
     e.stopPropagation();
     accDrop.classList.remove("open");
     document.getElementById("twin-search-dropdown")?.classList.remove("open");
-    notifDrop.classList.toggle("open");
+    const isOpen = notifDrop.classList.toggle("open");
+    document.getElementById("twin-mobile-notif-btn")?.classList.toggle("notif-open", isOpen);
   };
 
-  notifDrop.addEventListener("click", (e) => e.stopPropagation());
+  notifDrop.onclick = (e) => e.stopPropagation();
 
   notifDrop.querySelectorAll("[data-notif-tab]").forEach((btn) => {
     btn.addEventListener("click", (e) => {
@@ -1028,6 +1365,7 @@ function renderLoggedInHeaderRight(user) {
   accBtn.onclick = (e) => {
     e.stopPropagation();
     notifDrop.classList.remove("open");
+    document.getElementById("twin-mobile-notif-btn")?.classList.remove("notif-open");
     document.getElementById("twin-search-dropdown")?.classList.remove("open");
     accDrop.classList.toggle("open");
   };
@@ -1036,6 +1374,7 @@ function renderLoggedInHeaderRight(user) {
     globalListenersBound = true;
     document.addEventListener("click", () => {
       document.getElementById("twin-notif-dropdown")?.classList.remove("open");
+      document.getElementById("twin-mobile-notif-btn")?.classList.remove("notif-open");
       document.getElementById("twin-account-dropdown")?.classList.remove("open");
       document.getElementById("twin-search-dropdown")?.classList.remove("open");
       document.getElementById("twin-header")?.classList.remove("search-expanded");
@@ -1047,16 +1386,20 @@ function renderLoggedInHeaderRight(user) {
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         document.querySelectorAll(".twin-modal-backdrop.open").forEach((m) => m.classList.remove("open"));
+        document.getElementById("twin-notif-dropdown")?.classList.remove("open");
+        document.getElementById("twin-mobile-notif-btn")?.classList.remove("notif-open");
+        document.getElementById("twin-account-dropdown")?.classList.remove("open");
         document.getElementById("twin-search-dropdown")?.classList.remove("open");
         document.getElementById("twin-header")?.classList.remove("search-expanded");
         document.getElementById("twin-search-wrap")?.classList.remove("expanded");
+        closeLeftDrawer();
+        closeCreateSheet();
       }
     });
   }
 
-  notifDrop.addEventListener("click", (e) => e.stopPropagation());
-
   renderNotifPermBar();
+  renderNotifList();
   updateAllBadges();
 
   document.getElementById("twin-menu-gemini").onclick = (e) => {

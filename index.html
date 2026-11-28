@@ -521,6 +521,21 @@
       }
     });
 
+    function openComposerFromAction() {
+      if (!requireMemberAction(me, "đăng bài viết")) return;
+      expandComposer(true);
+      composerCard.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function openStoryModalFromAction() {
+      if (!canPublishStoryNow()) return;
+      syncSitePolicyUI({ skipStories: true });
+      createStoryModal.classList.add("open");
+    }
+
+    window.addEventListener("twin-open-composer", openComposerFromAction);
+    window.addEventListener("twin-open-story-create", openStoryModalFromAction);
+
     function canUseHtmlPosts() {
       return getSiteSettings().allowHtmlPosts || isUserAdmin(me);
     }
@@ -2404,6 +2419,19 @@
             postId: initialPostId,
             openComments: new URLSearchParams(window.location.search).get("comment") === "1"
           };
+        }
+
+        const composeParam = new URLSearchParams(window.location.search).get("compose");
+        if (composeParam === "post" || composeParam === "story") {
+          try {
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete("compose");
+            history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+          } catch {}
+          setTimeout(() => {
+            if (composeParam === "post") openComposerFromAction();
+            else openStoryModalFromAction();
+          }, 120);
         }
 
         onSnapshot(query(collection(db, "posts"), orderBy("createdAt", "desc"), limit(200)), (snap) => {

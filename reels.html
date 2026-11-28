@@ -1241,6 +1241,10 @@
       if (e.detail?.reelId) focusVideoById(e.detail.reelId);
     });
 
+    window.addEventListener("twin-open-upload-video", () => {
+      openUploadModal();
+    });
+
     window.addEventListener("twin-site-settings-changed", () => {
       updateUploadPolicyUi();
       mergeAndRenderVideos();
@@ -1253,6 +1257,15 @@
         if (!me) return;
         const guest = isGuestUser(me);
         updateUploadPolicyUi();
+
+        if (new URLSearchParams(window.location.search).get("upload") === "1") {
+          try {
+            const cleanUrl = new URL(window.location.href);
+            cleanUrl.searchParams.delete("upload");
+            history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
+          } catch {}
+          setTimeout(() => openUploadModal(), 120);
+        }
 
         onSnapshot(query(collection(db, "stories"), orderBy("createdAt", "desc"), limit(80)), (snap) => {
           rawVideoStories = [];
