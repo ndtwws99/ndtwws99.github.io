@@ -557,6 +557,85 @@ svg { display: block; flex-shrink: 0; }
   font-size: 11.5px;
   margin-top: 2px;
 }
+.twin-notif-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 4px 8px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.twin-notif-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.twin-notif-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-3);
+  background: transparent;
+  transition: background 0.14s ease, color 0.14s ease;
+}
+.twin-notif-tab:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.twin-notif-tab.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.twin-notif-tab-badge {
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--danger);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.twin-notif-open-inbox {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: 8px;
+  white-space: nowrap;
+  transition: background 0.14s ease;
+}
+.twin-notif-open-inbox:hover {
+  background: var(--primary-soft);
+}
+.twin-notif-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+}
+.twin-notif-type-badge {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  border: 2px solid var(--surface);
+}
+.twin-notif-type-badge.msg {
+  background: #22c55e;
+}
 
 /* Gemini AI Circular Button & Modal */
 .twin-gemini-btn {
@@ -3448,10 +3527,26 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
 .twin-reel-top-btn:hover { background: rgba(0, 0, 0, 0.78); }
 .twin-reel-top-btn:active { transform: scale(0.92); }
 
+.twin-reel-upload-btn {
+  pointer-events: auto;
+  cursor: pointer;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  gap: 5px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.twin-reel-upload-btn:hover {
+  filter: brightness(1.08);
+}
+.twin-reel-upload-btn:active {
+  transform: scale(0.95);
+}
+
 .twin-reel-rail {
   position: absolute;
   right: 10px;
-  bottom: 22px;
+  bottom: 52px;
   z-index: 5;
   display: flex;
   flex-direction: column;
@@ -3489,10 +3584,10 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 42px;
   z-index: 4;
-  padding: 46px 68px 18px 14px;
-  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.78) 100%);
+  padding: 40px 68px 12px 14px;
+  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 100%);
   color: #ffffff;
   pointer-events: none;
 }
@@ -5971,30 +6066,79 @@ body.page-messages {
 .twin-reel-disc.spinning {
   animation: reelDiscSpin 4.5s linear infinite;
 }
-.twin-reel-scrubber {
+.twin-reel-controls-bar {
   position: absolute;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 10px;
-  z-index: 7;
+  z-index: 8;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+.twin-reel-scrubber {
+  position: relative;
+  width: 100%;
+  height: 12px;
+  margin-top: -8px;
   cursor: pointer;
   display: flex;
   align-items: flex-end;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.38), transparent);
+  touch-action: none;
 }
-.twin-reel-scrubber-fill {
-  height: 3.5px;
-  width: 0%;
-  background: linear-gradient(90deg, #ff3040, #fb7185, #fde047);
+.twin-reel-scrubber-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
   transition: height 0.14s ease;
 }
-.twin-reel-scrubber:hover .twin-reel-scrubber-fill {
-  height: 6px;
+.twin-reel-scrubber:hover .twin-reel-scrubber-track,
+.twin-reel-scrubber.dragging .twin-reel-scrubber-track {
+  height: 5px;
+}
+.twin-reel-scrubber-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  transition: width 0.06s linear;
+}
+.twin-reel-controls-row {
+  height: 38px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+}
+.twin-reel-play-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+.twin-reel-play-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.twin-reel-play-btn:active {
+  transform: scale(0.9);
+}
+.twin-reel-clock {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.94);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  user-select: none;
 }
 /* Clean Mode: hide overlays except clean-mode button so user can toggle back */
 .twin-reel-frame.clean-mode .twin-reel-rail,
 .twin-reel-frame.clean-mode .twin-reel-meta,
+.twin-reel-frame.clean-mode .twin-reel-controls-bar,
 .twin-reel-frame.clean-mode .twin-post-video-badge,
 .twin-reel-frame.clean-mode .btn-reel-speed,
 .twin-reel-frame.clean-mode .btn-reel-mute {

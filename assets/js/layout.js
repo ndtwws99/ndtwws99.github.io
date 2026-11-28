@@ -624,14 +624,22 @@ export function onUnreadChatCountsChange(cb) {
   return () => chatUnreadListeners.delete(cb);
 }
 
+let activeNotifTab = "all";
+
 function updateAllBadges() {
-  const generalUnread = latestNotifItems.filter((n) => !n.read && !isMessageNotif(n)).length;
+  const totalUnread = latestNotifItems.filter((n) => !n.read).length;
   const msgUnread = latestNotifItems.filter((n) => !n.read && isMessageNotif(n)).length;
 
   const notifBadge = document.getElementById("twin-notif-badge");
   if (notifBadge) {
-    notifBadge.style.display = generalUnread > 0 ? "grid" : "none";
-    notifBadge.textContent = generalUnread > 9 ? "9+" : String(generalUnread);
+    notifBadge.style.display = totalUnread > 0 ? "grid" : "none";
+    notifBadge.textContent = totalUnread > 9 ? "9+" : String(totalUnread);
+  }
+
+  const tabMsgBadge = document.getElementById("twin-notif-tab-msg-badge");
+  if (tabMsgBadge) {
+    tabMsgBadge.style.display = msgUnread > 0 ? "inline-flex" : "none";
+    tabMsgBadge.textContent = msgUnread > 9 ? "9+" : String(msgUnread);
   }
 
   ["twin-chat-badge", "twin-nav-chat-badge", "twin-mobile-chat-badge"].forEach((id) => {
@@ -657,6 +665,7 @@ export async function markChatNotifsFromPeerRead(peerUid) {
   if (!targets.length) return;
   targets.forEach((n) => { n.read = true; });
   updateAllBadges();
+  renderNotifList();
   try {
     const batch = writeBatch(db);
     targets.forEach((n) => batch.update(doc(db, "notifications", n.id), { read: true }));
@@ -666,23 +675,25 @@ export async function markChatNotifsFromPeerRead(peerUid) {
   }
 }
 
-async function markAllGeneralNotificationsRead() {
-  const unreadGeneral = latestNotifItems.filter((n) => !n.read && !isMessageNotif(n));
-  if (!unreadGeneral.length) {
+async function markAllNotificationsRead() {
+  const unreadTargets = latestNotifItems.filter(
+    (n) => !n.read && (activeNotifTab === "messages" ? isMessageNotif(n) : true)
+  );
+  if (!unreadTargets.length) {
     updateAllBadges();
     return;
   }
-  unreadGeneral.forEach((n) => { n.read = true; });
+  unreadTargets.forEach((n) => { n.read = true; });
   updateAllBadges();
   if (!db) return;
   try {
     const batch = writeBatch(db);
-    unreadGeneral.forEach((n) => {
+    unreadTargets.forEach((n) => {
       batch.update(doc(db, "notifications", n.id), { read: true });
     });
     await batch.commit();
   } catch {
-    unreadGeneral.forEach((n) => {
+    unreadTargets.forEach((n) => {
       updateDoc(doc(db, "notifications", n.id), { read: true }).catch(() => {});
     });
   }
@@ -805,24 +816,32 @@ async function navigateToNotification(n, { event = null, anchorEl = null } = {})
 function renderNotifList() {
   const listEl = document.getElementById("twin-notif-list");
   if (!listEl) return;
-  const generalItems = latestNotifItems.filter((n) => !isMessageNotif(n));
-  if (!generalItems.length) {
-    listEl.innerHTML = '<p class="twin-post-meta" style="padding:8px">Chưa có thông báo nào.</p>';
+  const items =
+    activeNotifTab === "messages"
+      ? latestNotifItems.filter((n) => isMessageNotif(n))
+      : latestNotifItems;
+  if (!items.length) {
+    const emptyText = activeNotifTab === "messages" ? "Chưa có tin nhắn nào." : "Chưa có thông báo nào.";
+    listEl.innerHTML = `<p class="twin-post-meta" style="padding:10px 8px">${emptyText}</p>`;
     return;
   }
-  listEl.innerHTML = generalItems
-    .slice(0, 18)
-    .map(
-      (n) => `
+  listEl.innerHTML = items
+    .slice(0, 24)
+    .map((n) => {
+      const isMsg = isMessageNotif(n);
+      return `
     <a href="${escapeHtml(resolveNotifLink(n))}" data-nid="${escapeHtml(n.id)}" class="twin-dropdown-item twin-notif-item ${n.read ? "twin-notif-read" : "twin-notif-unread"}">
-      <img class="twin-avatar twin-avatar-sm twin-notif-avatar" data-uid="${escapeHtml(n.fromUid || "")}" src="${escapeHtml(n.fromAvatar || DEFAULT_AVATAR)}" alt="" title="Xem trang cá nhân" />
+      <span class="twin-notif-avatar-wrap">
+        <img class="twin-avatar twin-avatar-sm twin-notif-avatar" data-uid="${escapeHtml(n.fromUid || "")}" src="${escapeHtml(n.fromAvatar || DEFAULT_AVATAR)}" alt="" title="Xem trang cá nhân" />
+        ${isMsg ? `<span class="twin-notif-type-badge msg" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5Z"/></svg></span>` : ""}
+      </span>
       <div style="min-width:0;flex:1;">
         <div style="font-size:13.5px;line-height:1.35;"><strong>${escapeHtml(n.fromName)}</strong>${renderAdminIconHtml(n.fromUid)} ${escapeHtml(n.text)}</div>
         <div class="twin-post-meta twin-notif-time">${escapeHtml(formatTime(n.createdAt || n.createdAtMs))}</div>
       </div>
       ${n.read ? "" : '<span class="twin-notif-dot" aria-label="Chưa đọc"></span>'}
-    </a>`
-    )
+    </a>`;
+    })
     .join("");
 
   listEl.querySelectorAll(".twin-notif-avatar[data-uid]").forEach((img) => {
@@ -923,11 +942,7 @@ function renderLoggedInHeaderRight(user) {
   }
 
   wrap.innerHTML = `
-    <a href="./messages.html" class="twin-icon-btn ${getCurrentPageKey() === "messages" ? "active" : ""}" id="twin-chat-btn" title="Tin nhắn" aria-label="Tin nhắn">
-      ${ICONS.chat}
-      <span class="twin-badge" id="twin-chat-badge" style="display:none">0</span>
-    </a>
-    <button class="twin-icon-btn" id="twin-notif-btn" title="Thông báo" aria-label="Thông báo">
+    <button class="twin-icon-btn ${getCurrentPageKey() === "messages" ? "active" : ""}" id="twin-notif-btn" title="Thông báo &amp; Tin nhắn" aria-label="Thông báo và Tin nhắn">
       ${ICONS.bell}
       <span class="twin-badge" id="twin-notif-badge" style="display:none">0</span>
     </button>
@@ -939,6 +954,16 @@ function renderLoggedInHeaderRight(user) {
       <div class="twin-dropdown-title">
         <span>Thông báo</span>
         <button id="twin-mark-all-read" style="font-size:12px;color:var(--primary);font-weight:600;">Đã đọc tất cả</button>
+      </div>
+      <div class="twin-notif-tabs-bar" id="twin-notif-tabs-bar">
+        <div class="twin-notif-tabs" role="tablist">
+          <button type="button" class="twin-notif-tab ${activeNotifTab === "all" ? "active" : ""}" data-notif-tab="all" role="tab">Tất cả</button>
+          <button type="button" class="twin-notif-tab ${activeNotifTab === "messages" ? "active" : ""}" data-notif-tab="messages" role="tab">
+            <span>Tin nhắn</span>
+            <span id="twin-notif-tab-msg-badge" class="twin-notif-tab-badge" style="display:none">0</span>
+          </button>
+        </div>
+        <a href="./messages.html" class="twin-notif-open-inbox" title="Mở trang Tin nhắn">Mở hộp thư</a>
       </div>
       <div id="twin-notif-perm-bar" class="twin-notif-perm-bar" style="display:none;"></div>
       <div id="twin-notif-list"><p class="twin-post-meta" style="padding:8px">Chưa có thông báo nào.</p></div>
@@ -981,9 +1006,22 @@ function renderLoggedInHeaderRight(user) {
     notifDrop.classList.toggle("open");
   };
 
+  notifDrop.addEventListener("click", (e) => e.stopPropagation());
+
+  notifDrop.querySelectorAll("[data-notif-tab]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      activeNotifTab = btn.dataset.notifTab || "all";
+      notifDrop.querySelectorAll("[data-notif-tab]").forEach((b) => {
+        b.classList.toggle("active", b.dataset.notifTab === activeNotifTab);
+      });
+      renderNotifList();
+    });
+  });
+
   document.getElementById("twin-mark-all-read").onclick = (e) => {
     e.stopPropagation();
-    markAllGeneralNotificationsRead();
+    markAllNotificationsRead();
     renderNotifList();
   };
 
@@ -1830,9 +1868,7 @@ function renderNotifPermBar() {
 
 function showLiveNotificationPopup(n) {
   playNotifChime();
-  const targetBtn = isMessageNotif(n)
-    ? document.getElementById("twin-nav-chat-badge")?.parentElement
-    : document.getElementById("twin-notif-btn");
+  const targetBtn = document.getElementById("twin-notif-btn");
   if (targetBtn) {
     targetBtn.classList.remove("twin-bell-ring");
     void targetBtn.offsetWidth;
