@@ -811,7 +811,91 @@ export function formatChatMessagePreview(m, myUid = "") {
   return "Chưa có tin nhắn";
 }
 
-export function createChatMessageElement(m, isMine = false, { canDelete = false, onDelete = null } = {}) {
+const rxSvgUri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
+
+export const REACTIONS = [
+  {
+    key: "love",
+    emoji: "❤️",
+    label: "Yêu thích",
+    color: "#f43f5e",
+    icon: rxSvgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="55%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#be123c"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="14" rx="14" ry="7" fill="#fff" opacity=".26"/><path d="M32 49.5c-.8 0-1.6-.3-2.2-.8C21.5 41.9 16 36.7 16 29.4c0-5.4 4.2-9.6 9.5-9.6 2.9 0 5.4 1.4 6.5 3.6 1.1-2.2 3.6-3.6 6.5-3.6 5.3 0 9.5 4.2 9.5 9.6 0 7.3-5.5 12.5-13.8 19.3-.6.5-1.4.8-2.2.8z" fill="#fff"/></svg>`)
+  },
+  {
+    key: "haha",
+    emoji: "😆",
+    label: "Haha",
+    color: "#f59e0b",
+    icon: rxSvgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="58%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".32"/><ellipse cx="16" cy="35" rx="4.5" ry="2.6" fill="#fb7185" opacity=".4"/><ellipse cx="48" cy="35" rx="4.5" ry="2.6" fill="#fb7185" opacity=".4"/><path d="M16 22l9 4-9 4" fill="none" stroke="#451a03" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 22l-9 4 9 4" fill="none" stroke="#451a03" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 35h30c0 9.2-6.7 16-15 16s-15-6.8-15-16z" fill="#451a03"/><path d="M20 35h24v3.8c0 1-.8 1.7-1.7 1.7H21.7c-1 0-1.7-.7-1.7-1.7V35z" fill="#fff"/><path d="M23.5 46.5c2.2-2.2 5.2-3.4 8.5-3.4s6.3 1.2 8.5 3.4C38.2 49.2 35.3 51 32 51s-6.2-1.8-8.5-4.5z" fill="#fb7185"/></svg>`)
+  },
+  {
+    key: "wow",
+    emoji: "😮",
+    label: "Wow",
+    color: "#f59e0b",
+    icon: rxSvgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="58%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".3"/><path d="M16 20c2.2-3.2 6.8-3.8 9.6-1.4" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M48 20c-2.2-3.2-6.8-3.8-9.6-1.4" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><ellipse cx="22.5" cy="29.5" rx="3.8" ry="4.8" fill="#451a03"/><circle cx="21.3" cy="27.8" r="1.3" fill="#fff"/><ellipse cx="41.5" cy="29.5" rx="3.8" ry="4.8" fill="#451a03"/><circle cx="40.3" cy="27.8" r="1.3" fill="#fff"/><ellipse cx="32" cy="45" rx="7.2" ry="9.2" fill="#451a03"/><ellipse cx="32" cy="49.5" rx="4.2" ry="2.8" fill="#f43f5e" opacity=".75"/></svg>`)
+  },
+  {
+    key: "sad",
+    emoji: "😢",
+    label: "Buồn",
+    color: "#eab308",
+    icon: rxSvgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="58%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".3"/><path d="M16 25c3.4-.5 6.4-2.2 8.4-4.8" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M48 25c-3.4-.5-6.4-2.2-8.4-4.8" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><circle cx="22.5" cy="32" r="4" fill="#451a03"/><circle cx="21.2" cy="30.6" r="1.3" fill="#fff"/><circle cx="41.5" cy="32" r="4" fill="#451a03"/><circle cx="40.2" cy="30.6" r="1.3" fill="#fff"/><path d="M23 47.5c2.6-3.8 15.4-3.8 18 0" fill="none" stroke="#451a03" stroke-width="3.4" stroke-linecap="round"/><path d="M46 37.5c0 0 5.5 6.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-4 5.5-10.2 5.5-10.2z" fill="url(#t)"/><ellipse cx="44.3" cy="46.2" rx="1.4" ry="2.4" fill="#fff" opacity=".65"/></svg>`)
+  },
+  {
+    key: "angry",
+    emoji: "😡",
+    label: "Phẫn nộ",
+    color: "#ef4444",
+    icon: rxSvgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="22%" r="78%"><stop offset="0%" stop-color="#fb923c"/><stop offset="52%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="25" cy="13" rx="13" ry="6" fill="#fff" opacity=".24"/><path d="M16 23l11 5.5" fill="none" stroke="#450a0a" stroke-width="3.8" stroke-linecap="round"/><path d="M48 23l-11 5.5" fill="none" stroke="#450a0a" stroke-width="3.8" stroke-linecap="round"/><circle cx="22.5" cy="33" r="3.8" fill="#450a0a"/><circle cx="21.4" cy="31.7" r="1.2" fill="#fff"/><circle cx="41.5" cy="33" r="3.8" fill="#450a0a"/><circle cx="40.4" cy="31.7" r="1.2" fill="#fff"/><path d="M22.5 47c3-3.6 16-3.6 19 0" fill="none" stroke="#450a0a" stroke-width="3.6" stroke-linecap="round"/></svg>`)
+  }
+];
+
+export function renderReactionIcon(key, className = "twin-rx-icon") {
+  const r = REACTIONS.find((x) => x.key === key) || REACTIONS[0];
+  return `<img class="${className}" src="${r.icon}" alt="${r.label}" draggable="false" />`;
+}
+
+let msgReactCloserBound = false;
+function bindMsgReactCloser() {
+  if (msgReactCloserBound) return;
+  msgReactCloserBound = true;
+  document.addEventListener("click", (e) => {
+    document.querySelectorAll(".twin-msg-react-wrap.open, .twin-reel-react-wrap.open").forEach((w) => {
+      if (!w.contains(e.target)) w.classList.remove("open");
+    });
+  });
+}
+
+export async function toggleChatMessageReaction({
+  chatId,
+  msgId,
+  currentReactions = null,
+  reactionKey = "love",
+  currentUser = null
+}) {
+  if (!requireMemberAction(currentUser, "thả cảm xúc tin nhắn")) return;
+  if (!chatId || !msgId) return;
+  const rxMap = currentReactions && typeof currentReactions === "object" ? currentReactions : {};
+  const existingKey = rxMap[currentUser.uid] === "like" ? "love" : rxMap[currentUser.uid];
+  const removing = existingKey === reactionKey;
+  try {
+    await updateDoc(doc(db, "messages", chatId, "items", msgId), {
+      [`reactions.${currentUser.uid}`]: removing ? deleteField() : reactionKey
+    });
+  } catch (err) {
+    showToast(friendlyError(err));
+  }
+}
+
+const MSG_LIKE_OUTLINE_SVG = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
+
+export function createChatMessageElement(
+  m,
+  isMine = false,
+  { canDelete = false, onDelete = null, currentUser = null, onReact = null } = {}
+) {
+  bindMsgReactCloser();
   const div = document.createElement("div");
   div.className = `twin-msg ${isMine ? "me" : "them"}`;
 
@@ -910,12 +994,84 @@ export function createChatMessageElement(m, isMine = false, { canDelete = false,
     div.appendChild(fileCard);
   }
 
+  const rxMap = m.reactions && typeof m.reactions === "object" ? m.reactions : {};
+  const rxValues = Object.values(rxMap).filter(Boolean);
+  const rawMyKey = currentUser?.uid && !isGuestUser(currentUser) ? rxMap[currentUser.uid] || null : null;
+  const myKey = rawMyKey === "like" ? "love" : rawMyKey;
+  const myReactionObj = myKey ? REACTIONS.find((r) => r.key === myKey) || REACTIONS[0] : null;
+
   const footEl = document.createElement("div");
   footEl.className = "twin-msg-foot";
   const timeEl = document.createElement("span");
   timeEl.className = "twin-msg-time";
   timeEl.textContent = formatTime(m.createdAt);
   footEl.appendChild(timeEl);
+
+  let reactWrap = null;
+  if (typeof onReact === "function") {
+    reactWrap = document.createElement("div");
+    reactWrap.className = "twin-msg-react-wrap";
+    reactWrap.innerHTML = `
+      <div class="twin-react-picker twin-msg-react-picker">
+        ${REACTIONS.map(
+          (r) =>
+            `<button type="button" class="twin-react-emoji btn-msg-react-pick" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`
+        ).join("")}
+      </div>
+      <button type="button" class="twin-msg-react-btn${myReactionObj ? " reacted" : ""}" title="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}" aria-label="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}">
+        ${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-msg-rx-active") : MSG_LIKE_OUTLINE_SVG}
+      </button>
+    `;
+    const reactBtn = reactWrap.querySelector(".twin-msg-react-btn");
+    let pressTimer = null;
+    let longPressed = false;
+    const isTouchPrimary = () =>
+      typeof window !== "undefined" &&
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(hover: none)").matches;
+
+    reactBtn.addEventListener(
+      "touchstart",
+      () => {
+        longPressed = false;
+        pressTimer = setTimeout(() => {
+          longPressed = true;
+          document.querySelectorAll(".twin-msg-react-wrap.open").forEach((other) => {
+            if (other !== reactWrap) other.classList.remove("open");
+          });
+          reactWrap.classList.add("open");
+        }, 320);
+      },
+      { passive: true }
+    );
+    ["touchend", "touchmove", "touchcancel"].forEach((ev) =>
+      reactBtn.addEventListener(ev, () => clearTimeout(pressTimer), { passive: true })
+    );
+    reactBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (longPressed) {
+        longPressed = false;
+        return;
+      }
+      if (isTouchPrimary()) {
+        const opening = !reactWrap.classList.contains("open");
+        document.querySelectorAll(".twin-msg-react-wrap.open").forEach((other) => {
+          if (other !== reactWrap) other.classList.remove("open");
+        });
+        reactWrap.classList.toggle("open", opening);
+        return;
+      }
+      onReact(myKey || "love");
+    });
+    reactWrap.querySelectorAll(".btn-msg-react-pick").forEach((pickBtn) => {
+      pickBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        reactWrap.classList.remove("open");
+        onReact(pickBtn.dataset.react || "love");
+      });
+    });
+    footEl.appendChild(reactWrap);
+  }
 
   if (canDelete && typeof onDelete === "function") {
     const delBtn = document.createElement("button");
@@ -931,6 +1087,37 @@ export function createChatMessageElement(m, isMine = false, { canDelete = false,
     footEl.appendChild(delBtn);
   }
   div.appendChild(footEl);
+
+  if (rxValues.length) {
+    div.classList.add("has-reactions");
+    const counts = new Map();
+    rxValues.forEach((k) => counts.set(k, (counts.get(k) || 0) + 1));
+    const topKeys = [...counts.entries()]
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3)
+      .map(([k]) => k);
+    const pill = document.createElement("button");
+    pill.type = "button";
+    pill.className = "twin-msg-rx-pill";
+    pill.title = `${rxValues.length} cảm xúc`;
+    pill.innerHTML = `${topKeys.map((k) => renderReactionIcon(k, "twin-msg-rx-mini")).join("")}${
+      rxValues.length > 1 ? `<span class="twin-msg-rx-count">${rxValues.length}</span>` : ""
+    }`;
+    pill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (reactWrap) {
+        const opening = !reactWrap.classList.contains("open");
+        document.querySelectorAll(".twin-msg-react-wrap.open").forEach((other) => {
+          if (other !== reactWrap) other.classList.remove("open");
+        });
+        reactWrap.classList.toggle("open", opening);
+      } else if (typeof onReact === "function") {
+        onReact(myKey || topKeys[0] || "love");
+      }
+    });
+    div.appendChild(pill);
+  }
+
   return div;
 }
 
@@ -1086,6 +1273,7 @@ export async function ensureUserDoc(user, extra = {}) {
       savedPosts: [],
       isOnline: true,
       lastActiveAt: Date.now(),
+      lastActiveServerAt: serverTimestamp(),
       createdAt: serverTimestamp()
     };
     await setDoc(ref, profile);
@@ -1093,7 +1281,14 @@ export async function ensureUserDoc(user, extra = {}) {
     return profile;
   }
   const data = snap.data();
-  const patch = {};
+  const nowMs = Date.now();
+  const patch = {
+    isOnline: true,
+    lastActiveAt: nowMs,
+    lastActiveServerAt: serverTimestamp()
+  };
+  data.isOnline = true;
+  data.lastActiveAt = nowMs;
   if (user.email && data.email !== user.email) {
     data.email = user.email;
     patch.email = user.email;
@@ -1102,9 +1297,7 @@ export async function ensureUserDoc(user, extra = {}) {
     data.role = "admin";
     patch.role = "admin";
   }
-  if (Object.keys(patch).length) {
-    updateDoc(ref, patch).catch(() => {});
-  }
+  updateDoc(ref, patch).catch(() => {});
   registerAdminUser(data);
   return data;
 }
@@ -1135,25 +1328,73 @@ export function getChatId(uid1, uid2) {
 }
 
 // ==========================================================================
-// Real-time Online Presence & Last Active
+// Real-time Online Presence & Last Active (Server-Clock Calibrated)
 // ==========================================================================
-export const ONLINE_WINDOW_MS = 2 * 60 * 1000;
+export const ONLINE_WINDOW_MS = 3 * 60 * 1000;
+
+let serverClockOffsetMs = 0;
+let serverClockCalibrated = false;
+
+export function calibrateServerClockFromDoc(docData, hasPendingWrites = false) {
+  if (!docData || hasPendingWrites) return;
+  const serverMs = toMillis(docData.lastActiveServerAt);
+  const clientMs = typeof docData.lastActiveAt === "number" ? docData.lastActiveAt : 0;
+  if (!serverMs || !clientMs) return;
+  const nextOffset = serverMs - clientMs;
+  if (!Number.isFinite(nextOffset)) return;
+  const changed = !serverClockCalibrated || Math.abs(nextOffset - serverClockOffsetMs) > 2000;
+  serverClockOffsetMs = nextOffset;
+  serverClockCalibrated = true;
+  if (changed && typeof window !== "undefined") {
+    window.dispatchEvent(new Event("twin:presence-sync"));
+  }
+}
 
 export function getUserPresence(user) {
   if (!user) return { online: false, hidden: true, label: "", agoText: "", shortLabel: "", lastActiveMs: 0 };
   if (user.showActivity === false) {
     return { online: false, hidden: true, label: "", agoText: "", shortLabel: "", lastActiveMs: 0 };
   }
-  const lastActiveMs =
+
+  // The currently signed-in account viewing itself is always online (unless activity is hidden)
+  const signedInUid = auth?.currentUser && !auth.currentUser.isAnonymous ? auth.currentUser.uid : "";
+  if (signedInUid && user.uid && user.uid === signedInUid) {
+    return {
+      online: true,
+      hidden: false,
+      label: "",
+      agoText: "",
+      shortLabel: "",
+      lastActiveMs: Date.now()
+    };
+  }
+
+  const serverMs = toMillis(user.lastActiveServerAt);
+  const clientMs =
     typeof user.lastActiveAt === "number"
       ? user.lastActiveAt
       : toMillis(user.lastActiveAt);
 
+  let lastActiveMs = 0;
+  let diffMs = 0;
+  if (serverMs > 0 && serverClockCalibrated) {
+    lastActiveMs = serverMs;
+    diffMs = Math.max(0, Date.now() + serverClockOffsetMs - serverMs);
+  } else if (serverMs > 0) {
+    lastActiveMs = serverMs;
+    diffMs = Math.max(0, Date.now() - serverMs);
+  } else if (clientMs > 0) {
+    lastActiveMs = clientMs;
+    diffMs = Math.max(0, Date.now() - clientMs);
+  }
+
   if (!lastActiveMs) {
+    if (user.isOnline === true) {
+      return { online: true, hidden: false, label: "", agoText: "", shortLabel: "", lastActiveMs: Date.now() };
+    }
     return { online: false, hidden: false, label: "", agoText: "", shortLabel: "", lastActiveMs: 0 };
   }
 
-  const diffMs = Math.max(0, Date.now() - lastActiveMs);
   if (user.isOnline !== false && diffMs <= ONLINE_WINDOW_MS) {
     return {
       online: true,

@@ -197,6 +197,7 @@
       formatFileSize,
       formatChatMessagePreview,
       createChatMessageElement,
+      toggleChatMessageReaction,
       pushNotification,
       isUserAdmin,
       isGuestUser,
@@ -895,6 +896,15 @@
           const canDel = isMine || isUserAdmin(me);
           const el = createChatMessageElement(m, isMine, {
             canDelete: canDel,
+            currentUser: me,
+            onReact: (reactionKey) =>
+              toggleChatMessageReaction({
+                chatId,
+                msgId,
+                currentReactions: m.reactions,
+                reactionKey,
+                currentUser: me
+              }),
             onDelete: async (btnEl) => {
               const ok = await twinConfirm({
                 title: "Xóa tin nhắn",
@@ -1037,6 +1047,11 @@
             if (found) selectGroupChat(found);
           }
         }, () => {});
+
+        window.addEventListener("twin:presence-sync", () => {
+          if (allUsers.length) renderConversations(document.getElementById("msg-search-user").value);
+          if (activeConv?.type === "dm") renderActiveTopbar();
+        });
 
         setInterval(() => {
           if (allUsers.length) renderConversations(document.getElementById("msg-search-user").value);

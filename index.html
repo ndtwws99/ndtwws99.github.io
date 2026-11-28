@@ -407,6 +407,7 @@
       renderCommentThreadHtml,
       bindCommentThreadEvents,
       toggleCommentReactionInDoc,
+      deleteCommentInDoc,
       expandCommentThread
     } from "./assets/js/post-ui.js";
     import {
@@ -1253,7 +1254,7 @@
       }
     };
 
-    const STORY_LIKE_OUTLINE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`;
+    const STORY_LIKE_OUTLINE_SVG = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`;
     const STORY_LOCAL_REACTIONS_KEY = "twin_story_reactions_v1";
 
     function loadLocalStoryReactions() {
@@ -1279,11 +1280,14 @@
       const likes = Array.isArray(s?.likes) ? s.likes : [];
       const localForStory = s?.id ? loadLocalStoryReactions()[s.id] || {} : {};
       likes.forEach((uid) => {
-        if (uid) merged[uid] = localForStory[uid] || "love";
+        if (uid) {
+          const lk = localForStory[uid];
+          merged[uid] = lk && lk !== "like" ? lk : "love";
+        }
       });
       if (s?.reactions && typeof s.reactions === "object") {
         Object.entries(s.reactions).forEach(([uid, key]) => {
-          if (uid && key) merged[uid] = key;
+          if (uid && key) merged[uid] = key === "like" ? "love" : key;
         });
       }
       return merged;
@@ -1441,7 +1445,7 @@
       }
       if (!viewingStory) return;
       const currentKey = getStoryReactionsMap(viewingStory)[me?.uid] || null;
-      setStoryReaction(currentKey || "like");
+      setStoryReaction(currentKey || "love");
     };
 
     if (storyReactPicker) {
@@ -1607,7 +1611,7 @@
         if (!replies.length) {
           storyRepliesDrawer.innerHTML = '<div class="twin-post-meta" style="padding:6px 2px;">Chưa có bình luận nào.</div>';
         } else {
-          storyRepliesDrawer.innerHTML = renderCommentThreadHtml(replies, me, { newestFirst: true });
+          storyRepliesDrawer.innerHTML = renderCommentThreadHtml(replies, me, { newestFirst: true, ownerUid: s.authorUid });
           const storyShareUrl = new URL("./index.html", window.location.href);
           storyShareUrl.search = `?story=${encodeURIComponent(s.id)}`;
           bindCommentThreadEvents(storyRepliesDrawer, {
@@ -1635,6 +1639,25 @@
             },
             onReply: (target) => {
               setStoryReplyTarget(target);
+            },
+            onDelete: async (commentKey) => {
+              if (!viewingStory) return;
+              try {
+                const updated = await deleteCommentInDoc({
+                  collectionName: "stories",
+                  docId: viewingStory.id,
+                  fieldName: "replies",
+                  commentKey,
+                  currentUser: me,
+                  ownerUid: viewingStory.authorUid
+                });
+                if (updated) {
+                  viewingStory = { ...viewingStory, replies: updated };
+                  renderStoryRepliesUi(viewingStory);
+                }
+              } catch (err) {
+                showToast(friendlyError(err));
+              }
             }
           });
         }
@@ -2723,6 +2746,10 @@
           snap.forEach((d) => contactsList.push(d.data()));
           renderContactsList();
         }, (err) => console.warn("Contacts:", err));
+
+        window.addEventListener("twin:presence-sync", () => {
+          if (contactsList.length) renderContactsList();
+        });
 
         setInterval(() => {
           if (contactsList.length) renderContactsList();

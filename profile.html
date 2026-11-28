@@ -26,49 +26,79 @@
   <header id="twin-header" class="twin-header"></header>
 
   <main class="twin-main" style="max-width:980px;">
-    <section class="twin-profile-hero">
-      <div class="twin-cover-wrap">
-        <img id="pf-cover" class="twin-cover-img" alt="Ảnh bìa" style="display:none;" />
-        <div class="twin-cover-actions">
-          <label id="pf-cover-btn" class="twin-cover-glass-btn" style="display:none;">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7.5 7H4.5A2.5 2.5 0 0 0 2 9.5v8A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 19.5 7h-3l-2-3Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
-            <span>Đổi ảnh bìa</span>
-            <input id="pf-cover-input" type="file" accept="image/*" hidden />
-          </label>
-          <button type="button" id="pf-cover-remove-btn" class="twin-cover-glass-btn" style="display:none;" title="Gỡ ảnh bìa">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
-            <span>Gỡ bìa</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="twin-profile-bar">
-        <div class="twin-profile-id">
-          <div class="twin-profile-avatar-wrap">
-            <button type="button" id="pf-avatar-view-trigger" class="twin-profile-avatar-ring twin-profile-avatar-btn" title="Xem ảnh đại diện" aria-label="Xem ảnh đại diện">
-              <img id="pf-avatar" class="twin-avatar twin-avatar-xl" alt="Avatar" />
-            </button>
-            <label id="pf-avatar-btn" class="twin-icon-btn twin-profile-cam-btn" style="display:none;" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7.5 7H4.5A2.5 2.5 0 0 0 2 9.5v8A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 19.5 7h-3l-2-3Z"/><circle cx="12" cy="13.2" r="3.2"/></svg>
-              <input id="pf-avatar-input" type="file" accept="image/*" hidden />
-            </label>
-          </div>
-          <div class="twin-profile-meta-block">
-            <h1 id="pf-name" class="twin-profile-name">Đang tải...</h1>
-            <div id="pf-presence" class="twin-presence-line" style="display:none;"></div>
-            <div class="twin-profile-stats" id="pf-stats">
-              <div class="twin-profile-stat">
-                <strong id="pf-posts-count">0</strong>
-                <span>Bài viết</span>
-              </div>
-              <div class="twin-profile-stat">
-                <strong id="pf-friends-count">0</strong>
-                <span>Bạn bè</span>
-              </div>
+    <section class="twin-profile-hero twin-profile-hero-centered" id="pf-hero">
+      <div class="twin-cover-stage">
+        <div class="twin-cover-wrap" id="pf-cover-wrap">
+          <img id="pf-cover" class="twin-cover-img" alt="Ảnh bìa" style="display:none;" draggable="false" />
+          <div id="pf-cover-repos-bar" class="twin-cover-repos-bar" style="display:none;">
+            <div class="twin-cover-repos-hint">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+              <span>Kéo ảnh để chọn vị trí hiển thị</span>
+            </div>
+            <div class="twin-cover-repos-btns">
+              <button type="button" id="pf-cover-repos-reset" class="twin-cover-repos-btn ghost" title="Đặt về giữa">Giữa</button>
+              <button type="button" id="pf-cover-repos-cancel" class="twin-cover-repos-btn ghost">Hủy</button>
+              <button type="button" id="pf-cover-repos-save" class="twin-cover-repos-btn primary">Lưu vị trí</button>
             </div>
           </div>
         </div>
-        <div id="pf-actions" class="twin-profile-actions"></div>
+
+        <div class="twin-cover-cam-wrap" id="pf-cover-cam-wrap" style="display:none;">
+          <button type="button" id="pf-cover-menu-btn" class="twin-cover-cam-btn" title="Tùy chọn ảnh bìa" aria-label="Tùy chọn ảnh bìa" aria-haspopup="true" aria-expanded="false">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M9.2 4.5a2 2 0 0 0-1.66.89L6.47 7H4.5A2.5 2.5 0 0 0 2 9.5v8A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 19.5 7h-1.97l-1.07-1.61a2 2 0 0 0-1.66-.89H9.2ZM12 9.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/>
+            </svg>
+          </button>
+          <input id="pf-cover-input" type="file" accept="image/*" hidden />
+          <div id="pf-cover-menu" class="twin-cover-menu" role="menu">
+            <button type="button" class="twin-cover-menu-item" id="pf-cover-upload-act" role="menuitem">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Tải ảnh bìa lên</span>
+            </button>
+            <button type="button" class="twin-cover-menu-item" id="pf-cover-repos-act" role="menuitem" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 9 2 12 5 15"/><polyline points="9 5 12 2 15 5"/><polyline points="15 19 12 22 9 19"/><polyline points="19 9 22 12 19 15"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="12" y1="2" x2="12" y2="22"/></svg>
+              <span>Chọn vị trí hiển thị</span>
+            </button>
+            <button type="button" class="twin-cover-menu-item" id="pf-cover-view-act" role="menuitem" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              <span>Xem ảnh bìa</span>
+            </button>
+            <button type="button" class="twin-cover-menu-item danger" id="pf-cover-remove-btn" role="menuitem" style="display:none;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Gỡ ảnh bìa</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="twin-profile-center-body">
+        <div class="twin-profile-avatar-stage">
+          <button type="button" id="pf-note-bubble" class="twin-profile-note-bubble" style="display:none;" aria-label="Chia sẻ suy nghĩ">
+            <span id="pf-note-text" class="twin-profile-note-text">Chia sẻ suy nghĩ...</span>
+            <span class="twin-note-dot-lg" aria-hidden="true"></span>
+            <span class="twin-note-dot-sm" aria-hidden="true"></span>
+          </button>
+
+          <div class="twin-profile-avatar-wrap twin-profile-avatar-center">
+            <button type="button" id="pf-avatar-view-trigger" class="twin-profile-avatar-frame twin-profile-avatar-btn" title="Xem ảnh đại diện" aria-label="Xem ảnh đại diện">
+              <img id="pf-avatar" class="twin-avatar twin-profile-avatar-img" alt="Avatar" />
+            </button>
+            <span id="pf-presence-dot" class="twin-pf-presence-dot" style="display:none;"></span>
+            <label id="pf-avatar-btn" class="twin-icon-btn twin-profile-cam-btn" style="display:none;" title="Đổi ảnh đại diện" aria-label="Đổi ảnh đại diện">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.2 4.5a2 2 0 0 0-1.66.89L6.47 7H4.5A2.5 2.5 0 0 0 2 9.5v8A2.5 2.5 0 0 0 4.5 20h15a2.5 2.5 0 0 0 2.5-2.5v-8A2.5 2.5 0 0 0 19.5 7h-1.97l-1.07-1.61a2 2 0 0 0-1.66-.89H9.2ZM12 9.5a4 4 0 1 1 0 8 4 4 0 0 1 0-8Zm0 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"/></svg>
+              <input id="pf-avatar-input" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+        </div>
+
+        <h1 id="pf-name" class="twin-profile-name twin-profile-name-centered">Đang tải...</h1>
+        <div id="pf-presence" class="twin-presence-line twin-presence-centered" style="display:none;"></div>
+        <div class="twin-profile-stats twin-profile-stats-centered" id="pf-stats">
+          <span class="twin-profile-stat-inline"><strong id="pf-posts-count">0</strong> bài viết</span>
+          <span class="twin-profile-stat-sep" aria-hidden="true">·</span>
+          <span class="twin-profile-stat-inline"><strong id="pf-friends-count">0</strong> bạn bè</span>
+        </div>
+        <div id="pf-actions" class="twin-profile-actions twin-profile-actions-centered"></div>
       </div>
     </section>
 
@@ -121,6 +151,32 @@
       <div class="twin-avatar-lightbox-stage">
         <img id="pf-lightbox-img" src="" alt="Ảnh đại diện phóng lớn" />
       </div>
+    </div>
+  </div>
+
+  <!-- Modal ghi chú / suy nghĩ nổi trên ảnh đại diện -->
+  <div class="twin-modal-backdrop" id="pf-note-modal" role="dialog" aria-modal="true" aria-label="Chia sẻ suy nghĩ">
+    <div class="twin-modal" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-size:18px;font-weight:800;">Chia sẻ suy nghĩ</h2>
+        <button type="button" id="pf-note-close" class="twin-icon-btn" style="width:34px;height:34px;" aria-label="Đóng">✕</button>
+      </div>
+      <form id="pf-note-form" style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <input id="pf-note-input" class="twin-input" type="text" maxlength="60" placeholder="Bạn đang nghĩ gì?..." autocomplete="off" />
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:12px;color:var(--text-3);">
+            <span>Hiển thị nổi ngay trên ảnh đại diện của bạn</span>
+            <span id="pf-note-count" style="font-variant-numeric:tabular-nums;">0/60</span>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
+          <button type="button" id="pf-note-clear" class="twin-btn twin-btn-secondary twin-btn-sm" style="display:none;color:var(--danger);">Xóa suy nghĩ</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" id="pf-note-cancel" class="twin-btn twin-btn-secondary twin-btn-sm">Hủy</button>
+            <button type="submit" id="pf-note-save" class="twin-btn twin-btn-primary twin-btn-sm">Chia sẻ</button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -417,58 +473,155 @@
 
         const renderPresenceLine = (pData) => {
           const el = document.getElementById("pf-presence");
-          if (!el) return;
+          const dotEl = document.getElementById("pf-presence-dot");
           const pres = getUserPresence(pData);
           if (pres.hidden) {
-            el.style.display = "none";
+            if (el) el.style.display = "none";
+            if (dotEl) dotEl.style.display = "none";
             return;
           }
-          el.style.display = "inline-flex";
-          el.className = `twin-presence-line ${pres.online ? "online" : ""}`;
           const dotTitle = pres.online ? "Đang trực tuyến" : (pres.agoText ? `Truy cập ${pres.agoText}` : "Ngoại tuyến");
-          el.innerHTML = `<span class="twin-status-dot ${pres.online ? "online" : "offline"}" title="${escapeHtml(dotTitle)}" aria-label="${escapeHtml(dotTitle)}"></span>${pres.agoText ? `<span>${escapeHtml(pres.agoText)}</span>` : ""}`;
+          if (dotEl) {
+            dotEl.style.display = "block";
+            dotEl.className = `twin-pf-presence-dot ${pres.online ? "is-online" : "is-offline"}${isMe ? " on-left" : ""}`;
+            dotEl.title = dotTitle;
+            dotEl.setAttribute("aria-label", dotTitle);
+          }
+          if (el) {
+            if (pres.agoText) {
+              el.style.display = "inline-flex";
+              el.className = `twin-presence-line twin-presence-centered ${pres.online ? "online" : ""}`;
+              el.textContent = pres.agoText;
+            } else {
+              el.style.display = "none";
+              el.textContent = "";
+            }
+          }
         };
         renderPresenceLine(profile);
+        const heroEl = document.getElementById("pf-hero");
+        const coverWrapEl = document.getElementById("pf-cover-wrap");
+        const coverEl = document.getElementById("pf-cover");
+        const coverReposBar = document.getElementById("pf-cover-repos-bar");
+        const coverReposResetBtn = document.getElementById("pf-cover-repos-reset");
+        const coverReposCancelBtn = document.getElementById("pf-cover-repos-cancel");
+        const coverReposSaveBtn = document.getElementById("pf-cover-repos-save");
+        const coverCamWrap = document.getElementById("pf-cover-cam-wrap");
+        const coverMenuBtn = document.getElementById("pf-cover-menu-btn");
+        const coverMenu = document.getElementById("pf-cover-menu");
+        const coverUploadAct = document.getElementById("pf-cover-upload-act");
+        const coverReposAct = document.getElementById("pf-cover-repos-act");
+        const coverViewAct = document.getElementById("pf-cover-view-act");
+        const coverRemoveBtn = document.getElementById("pf-cover-remove-btn");
+        const noteBubbleEl = document.getElementById("pf-note-bubble");
+        const noteTextEl = document.getElementById("pf-note-text");
+
+        const clampPct = (v) => Math.max(0, Math.min(100, Number.isFinite(Number(v)) ? Number(v) : 50));
+        let coverPosX = clampPct(profile.coverPosX ?? 50);
+        let coverPosY = clampPct(profile.coverPosY ?? 50);
+        let isRepositioningCover = false;
+        let prevCoverPosX = coverPosX;
+        let prevCoverPosY = coverPosY;
+
+        const applyCoverPosition = (x, y) => {
+          coverPosX = clampPct(x);
+          coverPosY = clampPct(y);
+          if (coverEl) {
+            coverEl.style.objectPosition = `${coverPosX.toFixed(1)}% ${coverPosY.toFixed(1)}%`;
+          }
+        };
+
+        const syncCoverMenuState = () => {
+          const hasCover = Boolean(profile.cover);
+          if (coverReposAct) coverReposAct.style.display = hasCover ? "flex" : "none";
+          if (coverViewAct) coverViewAct.style.display = hasCover ? "flex" : "none";
+          if (coverRemoveBtn) coverRemoveBtn.style.display = hasCover ? "flex" : "none";
+          if (coverWrapEl) coverWrapEl.classList.toggle("has-cover", hasCover);
+        };
+
+        const renderNoteBubble = () => {
+          if (!noteBubbleEl || !noteTextEl) return;
+          const noteVal = String(profile.note || "").trim();
+          if (isMe) {
+            noteBubbleEl.style.display = "inline-flex";
+            noteBubbleEl.classList.toggle("is-placeholder", !noteVal);
+            noteBubbleEl.classList.add("is-editable");
+            noteTextEl.textContent = noteVal || "Chia sẻ suy nghĩ...";
+            noteBubbleEl.title = noteVal ? "Nhấn để chỉnh sửa suy nghĩ" : "Chia sẻ suy nghĩ của bạn";
+          } else if (noteVal) {
+            noteBubbleEl.style.display = "inline-flex";
+            noteBubbleEl.classList.remove("is-placeholder", "is-editable");
+            noteTextEl.textContent = noteVal;
+            noteBubbleEl.title = noteVal;
+          } else {
+            noteBubbleEl.style.display = "none";
+          }
+        };
+
         onSnapshot(doc(db, "users", targetUid), (liveSnap) => {
           if (!liveSnap.exists()) return;
           const liveData = liveSnap.data();
           profile.isOnline = liveData.isOnline;
           profile.lastActiveAt = liveData.lastActiveAt;
+          profile.lastActiveServerAt = liveData.lastActiveServerAt;
           profile.showActivity = liveData.showActivity;
+          if (typeof liveData.note === "string" && liveData.note !== profile.note) {
+            profile.note = liveData.note;
+            renderNoteBubble();
+          }
           if (typeof liveData.cover === "string" && liveData.cover !== profile.cover) {
             profile.cover = liveData.cover;
-            const c = document.getElementById("pf-cover");
-            const rm = document.getElementById("pf-cover-remove-btn");
             if (liveData.cover) {
-              if (c) { c.src = liveData.cover; c.style.display = "block"; }
-              if (rm && isMe) rm.style.display = "inline-flex";
+              coverEl.src = liveData.cover;
+              coverEl.style.display = "block";
             } else {
-              if (c) { c.removeAttribute("src"); c.style.display = "none"; }
-              if (rm) rm.style.display = "none";
+              coverEl.removeAttribute("src");
+              coverEl.style.display = "none";
             }
+            syncCoverMenuState();
+          }
+          if (!isRepositioningCover && (liveData.coverPosX !== undefined || liveData.coverPosY !== undefined)) {
+            profile.coverPosX = liveData.coverPosX;
+            profile.coverPosY = liveData.coverPosY;
+            applyCoverPosition(liveData.coverPosX ?? 50, liveData.coverPosY ?? 50);
           }
           renderPresenceLine(profile);
         }, () => {});
+        window.addEventListener("twin:presence-sync", () => renderPresenceLine(profile));
         setInterval(() => renderPresenceLine(profile), 30 * 1000);
 
         const avatarEl = document.getElementById("pf-avatar");
         avatarEl.src = profile.avatar || DEFAULT_AVATAR;
         if (profile.cover) {
-          const c = document.getElementById("pf-cover");
-          c.src = profile.cover;
-          c.style.display = "block";
+          coverEl.src = profile.cover;
+          coverEl.style.display = "block";
         }
+        applyCoverPosition(coverPosX, coverPosY);
+        syncCoverMenuState();
+        renderNoteBubble();
         renderProfileDetails(profile, isMe, isUserAdmin(me));
 
-        // Avatar photo lightbox viewer (inside profile page)
+        // Avatar & Cover lightbox viewer (inside profile page)
         const avatarLightbox = document.getElementById("pf-avatar-lightbox");
         const lightboxImg = document.getElementById("pf-lightbox-img");
         const lightboxTitle = document.getElementById("pf-lightbox-title");
         const lightboxChangeBtn = document.getElementById("pf-lightbox-change");
+        let lightboxMode = "avatar";
 
         const openAvatarViewer = () => {
+          lightboxMode = "avatar";
           lightboxImg.src = profile.avatar || avatarEl.src || DEFAULT_AVATAR;
           lightboxTitle.innerHTML = `<span>${escapeHtml(profile.name || "Ảnh đại diện")}</span>${renderAdminIconHtml(profile)}`;
+          lightboxChangeBtn.textContent = "Đổi ảnh đại diện";
+          lightboxChangeBtn.style.display = isMe ? "inline-flex" : "none";
+          avatarLightbox.classList.add("open");
+        };
+        const openCoverViewer = () => {
+          if (!profile.cover) return;
+          lightboxMode = "cover";
+          lightboxImg.src = profile.cover;
+          lightboxTitle.innerHTML = `<span>Ảnh bìa · ${escapeHtml(profile.name || "Thành viên Twin")}</span>`;
+          lightboxChangeBtn.textContent = "Đổi ảnh bìa";
           lightboxChangeBtn.style.display = isMe ? "inline-flex" : "none";
           avatarLightbox.classList.add("open");
         };
@@ -476,11 +629,23 @@
 
         document.getElementById("pf-avatar-view-trigger").onclick = openAvatarViewer;
         document.getElementById("pf-lightbox-close").onclick = closeAvatarViewer;
+        avatarLightbox.addEventListener("click", (e) => {
+          if (e.target === avatarLightbox) closeAvatarViewer();
+        });
         lightboxChangeBtn.onclick = () => {
           closeAvatarViewer();
-          document.getElementById("pf-avatar-input")?.click();
+          if (lightboxMode === "cover") {
+            document.getElementById("pf-cover-input")?.click();
+          } else {
+            document.getElementById("pf-avatar-input")?.click();
+          }
         };
         document.getElementById("pf-avatar-btn").addEventListener("click", (e) => e.stopPropagation());
+
+        coverEl.addEventListener("click", () => {
+          if (isRepositioningCover || !profile.cover) return;
+          openCoverViewer();
+        });
 
         const actions = document.getElementById("pf-actions");
         let profileComposer = null;
@@ -491,15 +656,211 @@
             onAvatarClick: openAvatarViewer
           });
 
-          document.getElementById("pf-cover-btn").style.display = "inline-flex";
-          const coverRemoveBtn = document.getElementById("pf-cover-remove-btn");
-          coverRemoveBtn.style.display = profile.cover ? "inline-flex" : "none";
+          if (coverCamWrap) coverCamWrap.style.display = "block";
           document.getElementById("pf-avatar-btn").style.display = "grid";
 
+          // Cover dropdown menu
+          const closeCoverMenu = () => {
+            coverMenu?.classList.remove("open");
+            coverMenuBtn?.setAttribute("aria-expanded", "false");
+          };
+          coverMenuBtn?.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const willOpen = !coverMenu.classList.contains("open");
+            coverMenu.classList.toggle("open", willOpen);
+            coverMenuBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+          });
+          document.addEventListener("click", (e) => {
+            if (coverMenu?.classList.contains("open") && !coverCamWrap?.contains(e.target)) {
+              closeCoverMenu();
+            }
+          });
+          document.addEventListener("keydown", (e) => {
+            if (e.key === "Escape") {
+              closeCoverMenu();
+              if (isRepositioningCover) exitCoverRepositionMode(true);
+            }
+          });
+
+          // Cover drag-to-reposition mode
+          let dragActive = false;
+          let dragStartX = 0;
+          let dragStartY = 0;
+          let dragOriginPosX = 50;
+          let dragOriginPosY = 50;
+          let activePointerId = null;
+
+          const enterCoverRepositionMode = () => {
+            if (!profile.cover) return;
+            closeCoverMenu();
+            isRepositioningCover = true;
+            prevCoverPosX = coverPosX;
+            prevCoverPosY = coverPosY;
+            heroEl?.classList.add("is-repositioning-cover");
+            coverWrapEl?.classList.add("is-repositioning");
+            if (coverReposBar) coverReposBar.style.display = "flex";
+            if (coverCamWrap) coverCamWrap.style.display = "none";
+          };
+
+          const exitCoverRepositionMode = (revert = false) => {
+            isRepositioningCover = false;
+            dragActive = false;
+            activePointerId = null;
+            if (revert) {
+              applyCoverPosition(prevCoverPosX, prevCoverPosY);
+            }
+            heroEl?.classList.remove("is-repositioning-cover");
+            coverWrapEl?.classList.remove("is-repositioning", "is-dragging");
+            if (coverReposBar) coverReposBar.style.display = "none";
+            if (coverCamWrap) coverCamWrap.style.display = "block";
+          };
+
+          coverWrapEl?.addEventListener("pointerdown", (e) => {
+            if (!isRepositioningCover) return;
+            if (e.target.closest("#pf-cover-repos-bar")) return;
+            e.preventDefault();
+            dragActive = true;
+            activePointerId = e.pointerId;
+            dragStartX = e.clientX;
+            dragStartY = e.clientY;
+            dragOriginPosX = coverPosX;
+            dragOriginPosY = coverPosY;
+            coverWrapEl.classList.add("is-dragging");
+            try { coverWrapEl.setPointerCapture(e.pointerId); } catch {}
+          });
+
+          coverWrapEl?.addEventListener("pointermove", (e) => {
+            if (!isRepositioningCover || !dragActive || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+            const rect = coverWrapEl.getBoundingClientRect();
+            const natW = coverEl.naturalWidth || 0;
+            const natH = coverEl.naturalHeight || 0;
+            if (!natW || !natH || !rect.width || !rect.height) return;
+            const scale = Math.max(rect.width / natW, rect.height / natH);
+            const renderedW = natW * scale;
+            const renderedH = natH * scale;
+            const overflowX = Math.max(0, renderedW - rect.width);
+            const overflowY = Math.max(0, renderedH - rect.height);
+            const dx = e.clientX - dragStartX;
+            const dy = e.clientY - dragStartY;
+            const nextX = overflowX > 1 ? dragOriginPosX - (dx / overflowX) * 100 : 50;
+            const nextY = overflowY > 1 ? dragOriginPosY - (dy / overflowY) * 100 : 50;
+            applyCoverPosition(nextX, nextY);
+          });
+
+          const endCoverDrag = (e) => {
+            if (!dragActive) return;
+            dragActive = false;
+            coverWrapEl?.classList.remove("is-dragging");
+            if (activePointerId !== null) {
+              try { coverWrapEl?.releasePointerCapture(activePointerId); } catch {}
+            }
+            activePointerId = null;
+          };
+          coverWrapEl?.addEventListener("pointerup", endCoverDrag);
+          coverWrapEl?.addEventListener("pointercancel", endCoverDrag);
+
+          coverReposResetBtn?.addEventListener("click", () => {
+            applyCoverPosition(50, 50);
+          });
+          coverReposCancelBtn?.addEventListener("click", () => {
+            exitCoverRepositionMode(true);
+          });
+          coverReposSaveBtn?.addEventListener("click", async () => {
+            const x = Math.round(coverPosX * 10) / 10;
+            const y = Math.round(coverPosY * 10) / 10;
+            coverReposSaveBtn.disabled = true;
+            coverReposSaveBtn.textContent = "Đang lưu...";
+            try {
+              await updateDoc(doc(db, "users", me.uid), { coverPosX: x, coverPosY: y });
+              profile.coverPosX = x;
+              profile.coverPosY = y;
+              exitCoverRepositionMode(false);
+              showToast("Đã lưu vị trí hiển thị ảnh bìa!");
+            } catch (err) {
+              showToast(friendlyError(err));
+            } finally {
+              coverReposSaveBtn.disabled = false;
+              coverReposSaveBtn.textContent = "Lưu vị trí";
+            }
+          });
+
+          coverUploadAct?.addEventListener("click", () => {
+            closeCoverMenu();
+            document.getElementById("pf-cover-input")?.click();
+          });
+          coverReposAct?.addEventListener("click", () => {
+            enterCoverRepositionMode();
+          });
+          coverViewAct?.addEventListener("click", () => {
+            closeCoverMenu();
+            openCoverViewer();
+          });
+
+          // Thought bubble modal ("Chia sẻ suy nghĩ...")
+          const noteModal = document.getElementById("pf-note-modal");
+          const noteInput = document.getElementById("pf-note-input");
+          const noteCountEl = document.getElementById("pf-note-count");
+          const noteClearBtn = document.getElementById("pf-note-clear");
+          const noteSaveBtn = document.getElementById("pf-note-save");
+          const syncNoteCounter = () => {
+            if (noteCountEl && noteInput) noteCountEl.textContent = `${noteInput.value.length}/60`;
+          };
+          const openNoteModal = () => {
+            if (!noteModal || !noteInput) return;
+            noteInput.value = profile.note || "";
+            syncNoteCounter();
+            if (noteClearBtn) noteClearBtn.style.display = profile.note ? "inline-flex" : "none";
+            noteModal.classList.add("open");
+            setTimeout(() => noteInput.focus(), 60);
+          };
+          const closeNoteModal = () => noteModal?.classList.remove("open");
+
+          noteBubbleEl?.addEventListener("click", openNoteModal);
+          noteInput?.addEventListener("input", syncNoteCounter);
+          document.getElementById("pf-note-close")?.addEventListener("click", closeNoteModal);
+          document.getElementById("pf-note-cancel")?.addEventListener("click", closeNoteModal);
+          noteModal?.addEventListener("click", (e) => {
+            if (e.target === noteModal) closeNoteModal();
+          });
+
+          noteClearBtn?.addEventListener("click", async () => {
+            noteClearBtn.disabled = true;
+            try {
+              await updateDoc(doc(db, "users", me.uid), { note: "", noteUpdatedAt: Date.now() });
+              profile.note = "";
+              renderNoteBubble();
+              closeNoteModal();
+              showToast("Đã xóa suy nghĩ.");
+            } catch (err) {
+              showToast(friendlyError(err));
+            } finally {
+              noteClearBtn.disabled = false;
+            }
+          });
+
+          document.getElementById("pf-note-form")?.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const val = noteInput.value.trim().slice(0, 60);
+            noteSaveBtn.disabled = true;
+            noteSaveBtn.textContent = "Đang lưu...";
+            try {
+              await updateDoc(doc(db, "users", me.uid), { note: val, noteUpdatedAt: Date.now() });
+              profile.note = val;
+              renderNoteBubble();
+              closeNoteModal();
+              showToast(val ? "Đã cập nhật suy nghĩ!" : "Đã xóa suy nghĩ.");
+            } catch (err) {
+              showToast(friendlyError(err));
+            } finally {
+              noteSaveBtn.disabled = false;
+              noteSaveBtn.textContent = "Chia sẻ";
+            }
+          });
+
           actions.innerHTML = `
-            <button type="button" id="pf-open-edit-btn" class="twin-btn twin-btn-secondary twin-btn-sm twin-profile-act-full">
+            <button type="button" id="pf-open-edit-btn" class="twin-btn twin-btn-secondary twin-btn-sm">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
-              <span>Chỉnh sửa hồ sơ</span>
+              <span>Chỉnh sửa trang cá nhân</span>
             </button>
           `;
 
@@ -589,13 +950,16 @@
             showToast("Đang tải ảnh bìa...");
             try {
               const url = await uploadToCloudinary(f);
-              await updateDoc(doc(db, "users", me.uid), { cover: url });
+              await updateDoc(doc(db, "users", me.uid), { cover: url, coverPosX: 50, coverPosY: 50 });
               profile.cover = url;
-              const c = document.getElementById("pf-cover");
-              c.src = url;
-              c.style.display = "block";
-              coverRemoveBtn.style.display = "inline-flex";
-              showToast("Đã cập nhật ảnh bìa!");
+              profile.coverPosX = 50;
+              profile.coverPosY = 50;
+              applyCoverPosition(50, 50);
+              coverEl.src = url;
+              coverEl.style.display = "block";
+              syncCoverMenuState();
+              enterCoverRepositionMode();
+              showToast("Kéo ảnh để chọn vị trí hiển thị rồi bấm Lưu vị trí!");
             } catch (err) {
               showToast(friendlyError(err));
             } finally {
@@ -605,6 +969,7 @@
 
           coverRemoveBtn.onclick = async () => {
             if (!profile.cover) return;
+            closeCoverMenu();
             const ok = await twinConfirm({
               title: "Gỡ ảnh bìa",
               message: "Bạn có chắc muốn gỡ ảnh bìa hiện tại khỏi trang cá nhân?",
@@ -613,12 +978,13 @@
             if (!ok) return;
             coverRemoveBtn.disabled = true;
             try {
-              await updateDoc(doc(db, "users", me.uid), { cover: "" });
+              await updateDoc(doc(db, "users", me.uid), { cover: "", coverPosX: 50, coverPosY: 50 });
               profile.cover = "";
-              const c = document.getElementById("pf-cover");
-              c.removeAttribute("src");
-              c.style.display = "none";
-              coverRemoveBtn.style.display = "none";
+              profile.coverPosX = 50;
+              profile.coverPosY = 50;
+              coverEl.removeAttribute("src");
+              coverEl.style.display = "none";
+              syncCoverMenuState();
               showToast("Đã gỡ ảnh bìa.");
             } catch (err) {
               showToast(friendlyError(err));

@@ -111,6 +111,8 @@ service cloud.firestore {
       allow read: if isAdmin() || (isMember() && request.auth.uid in chatId.split('_'));
       allow create: if isMember() && request.auth.uid in chatId.split('_')
                     && request.resource.data.senderUid == request.auth.uid;
+      allow update: if isAdmin() || (isMember() && request.auth.uid in chatId.split('_')
+                    && onlyChanges(['reactions']));
       allow delete: if isAdmin() || (isMember() && request.auth.uid in chatId.split('_')
                     && resource.data.senderUid == request.auth.uid);
     }

@@ -136,9 +136,13 @@
   <script type="module">
     import { initTwinPage, getSiteSettings } from "./assets/js/layout.js";
     import {
+      REACTIONS,
+      renderReactionIcon,
+      formatCompactCount,
       renderCommentThreadHtml,
       bindCommentThreadEvents,
       toggleCommentReactionInDoc,
+      deleteCommentInDoc,
       expandCommentThread
     } from "./assets/js/post-ui.js";
     import {
@@ -182,6 +186,7 @@
     } from "./assets/js/firebase-service.js";
 
     const ICON = {
+      like: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
       heart: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
       heartFilled: `<svg width="24" height="24" viewBox="0 0 24 24" fill="#ff3040" stroke="#ff3040" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
       reply: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-4.8A8.5 8.5 0 1 1 21 11.5Z"/></svg>`,
@@ -268,20 +273,23 @@
       };
     }
 
-    function getItemLikesInfo(item) {
+    function getItemReactionsInfo(item) {
       const raw = item.raw || {};
-      if (item.source === "post") {
-        const reactions = raw.reactions && typeof raw.reactions === "object" ? raw.reactions : {};
-        const count = Object.keys(reactions).length;
-        const liked = Boolean(me && !isGuestUser(me) && reactions[me.uid]);
-        return { count, liked };
+      const rxMap = {};
+      if (item.source === "story" && Array.isArray(raw.likes)) {
+        raw.likes.forEach((uid) => {
+          if (uid) rxMap[uid] = "love";
+        });
       }
-      const likesSet = new Set(Array.isArray(raw.likes) ? raw.likes : []);
       if (raw.reactions && typeof raw.reactions === "object") {
-        Object.keys(raw.reactions).forEach((uid) => likesSet.add(uid));
+        Object.entries(raw.reactions).forEach(([uid, key]) => {
+          if (uid && key) rxMap[uid] = key === "like" ? "love" : key;
+        });
       }
-      const liked = Boolean(me && !isGuestUser(me) && likesSet.has(me.uid));
-      return { count: likesSet.size, liked };
+      const values = Object.values(rxMap).filter(Boolean);
+      const myKey = me && !isGuestUser(me) && rxMap[me.uid] ? rxMap[me.uid] : null;
+      const myReactionObj = myKey ? REACTIONS.find((r) => r.key === myKey) || REACTIONS[0] : null;
+      return { count: values.length, myKey, myReactionObj, liked: Boolean(myReactionObj) };
     }
 
     function getItemCommentsList(item) {
@@ -715,7 +723,7 @@
       if (!list.length) {
         rrList.innerHTML = '<div class="twin-post-meta" style="text-align:center;padding:18px 8px;">Chưa có bình luận nào. Hãy là người đầu tiên bình luận!</div>';
       } else {
-        rrList.innerHTML = renderCommentThreadHtml(list, me);
+        rrList.innerHTML = renderCommentThreadHtml(list, me, { ownerUid: item.authorUid });
         const reelShareUrl = new URL("./reels.html", window.location.href);
         reelShareUrl.search = `?id=${encodeURIComponent(item.id)}`;
         bindCommentThreadEvents(rrList, {
@@ -744,6 +752,26 @@
           },
           onReply: (target) => {
             setRrReplyTarget(target);
+          },
+          onDelete: async (commentKey) => {
+            try {
+              const colName = item.source === "story" ? "stories" : "posts";
+              const fieldName = item.source === "story" ? "replies" : "comments";
+              const updated = await deleteCommentInDoc({
+                collectionName: colName,
+                docId: item.id,
+                fieldName,
+                commentKey,
+                currentUser: me,
+                ownerUid: item.authorUid
+              });
+              if (updated && item.raw) {
+                item.raw[fieldName] = updated;
+                renderReplyModalContent(item);
+              }
+            } catch (err) {
+              showToast(friendlyError(err));
+            }
           }
         });
       }
@@ -887,7 +915,7 @@
     };
 
     function syncReelDynamicState(card, item) {
-      const { count: likesCount, liked } = getItemLikesInfo(item);
+      const { count: rxCount, myKey, myReactionObj } = getItemReactionsInfo(item);
       const comments = getItemCommentsList(item);
       const savedBy = Array.isArray(item.raw?.savedBy) ? item.raw.savedBy : [];
       const sharesCount = Number(item.raw?.sharesCount) || 0;
@@ -895,9 +923,17 @@
 
       const likeBtn = card.querySelector(".btn-reel-like");
       if (likeBtn) {
-        likeBtn.classList.toggle("liked", liked);
-        likeBtn.querySelector(".twin-reel-act-icon").innerHTML = liked ? ICON.heartFilled : ICON.heart;
-        likeBtn.querySelector(".twin-reel-act-count").textContent = String(likesCount);
+        likeBtn.classList.toggle("liked", Boolean(myReactionObj));
+        likeBtn.classList.toggle("reacted", Boolean(myReactionObj));
+        likeBtn.dataset.myReact = myKey || "";
+        likeBtn.title = myReactionObj ? myReactionObj.label : "Thả cảm xúc";
+        likeBtn.setAttribute("aria-label", myReactionObj ? myReactionObj.label : "Thả cảm xúc");
+        likeBtn.querySelector(".twin-reel-act-icon").innerHTML = myReactionObj
+          ? renderReactionIcon(myReactionObj.key, "twin-reel-rx-active")
+          : ICON.heart;
+        const countEl = likeBtn.querySelector(".twin-reel-act-count");
+        countEl.textContent = formatCompactCount(rxCount);
+        countEl.style.color = myReactionObj ? myReactionObj.color : "";
       }
       const replyBtn = card.querySelector(".btn-reel-reply");
       if (replyBtn) {
@@ -946,6 +982,10 @@
           <div class="twin-reel-2x-pill" aria-hidden="true">⚡ Đang tua nhanh 2x</div>
           <div class="twin-reel-heart-layer" aria-hidden="true"></div>
 
+          <div class="twin-reel-top-bar">
+            <button type="button" class="twin-btn twin-btn-primary twin-btn-sm twin-reel-upload-btn btn-reel-upload" title="Đăng video mới">+ Đăng video</button>
+          </div>
+
           <div class="twin-reel-utility-btns">
             <button type="button" class="twin-reel-top-btn twin-reel-speed-btn btn-reel-speed" title="Tốc độ phát (1x / 1.5x / 2x)">${globalSpeed}x</button>
             <button type="button" class="twin-reel-top-btn btn-reel-clean" title="Chế độ xem sạch (Ẩn/Hiện chữ)" aria-label="Chế độ xem sạch">
@@ -955,10 +995,18 @@
           </div>
 
           <div class="twin-reel-rail">
-            <button type="button" class="twin-reel-act-btn btn-reel-like" title="Thả tim">
-              <span class="twin-reel-act-icon">${ICON.heart}</span>
-              <span class="twin-reel-act-count">0</span>
-            </button>
+            <div class="twin-reel-react-wrap">
+              <div class="twin-react-picker twin-reel-react-picker">
+                ${REACTIONS.map(
+                  (r) =>
+                    `<button type="button" class="twin-react-emoji btn-reel-react-pick" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`
+                ).join("")}
+              </div>
+              <button type="button" class="twin-reel-act-btn btn-reel-like" title="Thả cảm xúc" aria-label="Thả cảm xúc">
+                <span class="twin-reel-act-icon">${ICON.heart}</span>
+                <span class="twin-reel-act-count">0</span>
+              </button>
+            </div>
             <button type="button" class="twin-reel-act-btn btn-reel-reply" title="Bình luận">
               <span class="twin-reel-act-icon">${ICON.reply}</span>
               <span class="twin-reel-act-count">0</span>
@@ -1051,45 +1099,60 @@
         setTimeout(() => h.remove(), 750);
       };
 
-      const toggleLike = async (forceLikeOnly = false) => {
-        if (!requireMemberAction(me, "thả tim video")) return;
+      const setReelReaction = async (reactionKey = "love", { onlyAdd = false } = {}) => {
+        if (!requireMemberAction(me, "thả cảm xúc video")) return;
         const latest = findLatestItem(item.key) || item;
-        const { liked } = getItemLikesInfo(latest);
-        if (forceLikeOnly && liked) return;
+        const { myKey } = getItemReactionsInfo(latest);
+        if (onlyAdd && myKey) return;
+        const targetKey = reactionKey || "love";
+        const removing = !onlyAdd && myKey === targetKey;
+        const rxObj = REACTIONS.find((r) => r.key === targetKey) || REACTIONS[0];
         try {
           if (latest.source === "story") {
-            await updateDoc(doc(db, "stories", latest.id), {
-              likes: liked ? arrayRemove(me.uid) : arrayUnion(me.uid)
-            });
-            if (!liked && latest.authorUid && latest.authorUid !== me.uid) {
+            const storyRef = doc(db, "stories", latest.id);
+            try {
+              await updateDoc(storyRef, {
+                [`reactions.${me.uid}`]: removing ? deleteField() : targetKey,
+                likes: removing ? arrayRemove(me.uid) : arrayUnion(me.uid)
+              });
+            } catch (storyErr) {
+              if (storyErr?.code === "permission-denied") {
+                await updateDoc(storyRef, {
+                  likes: removing ? arrayRemove(me.uid) : arrayUnion(me.uid)
+                });
+              } else {
+                throw storyErr;
+              }
+            }
+            if (!removing && latest.authorUid && latest.authorUid !== me.uid) {
               pushNotification(latest.authorUid, {
                 fromUid: me.uid,
                 fromName: me.name,
                 fromAvatar: me.avatar || DEFAULT_AVATAR,
                 type: "reaction",
                 storyId: latest.id,
-                text: "đã thả tim video của bạn ❤️",
+                text: `đã bày tỏ cảm xúc ${rxObj.emoji} về video của bạn.`,
                 link: `./reels.html?id=${encodeURIComponent(latest.id)}`
               }).catch(() => {});
             }
           } else {
             await updateDoc(doc(db, "posts", latest.id), {
-              [`reactions.${me.uid}`]: liked ? deleteField() : "love"
+              [`reactions.${me.uid}`]: removing ? deleteField() : targetKey
             });
-            if (!liked && latest.authorUid && latest.authorUid !== me.uid) {
+            if (!removing && latest.authorUid && latest.authorUid !== me.uid) {
               pushNotification(latest.authorUid, {
                 fromUid: me.uid,
                 fromName: me.name,
                 fromAvatar: me.avatar || DEFAULT_AVATAR,
                 type: "reaction",
                 postId: latest.id,
-                text: "đã thả tim video của bạn ❤️",
+                text: `đã bày tỏ cảm xúc ${rxObj.emoji} về video của bạn.`,
                 link: `./reels.html?id=${encodeURIComponent(latest.id)}`
               }).catch(() => {});
             }
           }
         } catch (err) {
-          if (!forceLikeOnly) showToast(friendlyError(err));
+          if (!onlyAdd) showToast(friendlyError(err));
         }
       };
 
@@ -1218,7 +1281,7 @@
           clearTimeout(singleTapTimer);
           lastTapTime = 0;
           spawnTapHeart(e.clientX, e.clientY);
-          if (me && !isGuestUser(me)) toggleLike(true);
+          if (me && !isGuestUser(me)) setReelReaction("love", { onlyAdd: true });
           return;
         }
         lastTapTime = now;
@@ -1232,6 +1295,14 @@
           }
         }, 230);
       });
+
+      const uploadBtn = card.querySelector(".btn-reel-upload");
+      if (uploadBtn) {
+        uploadBtn.onclick = (e) => {
+          e.stopPropagation();
+          openUploadModal();
+        };
+      }
 
       card.querySelector(".btn-reel-speed").onclick = (e) => {
         e.stopPropagation();
@@ -1256,10 +1327,48 @@
         }
       };
 
-      card.querySelector(".btn-reel-like").onclick = (e) => {
-        e.stopPropagation();
-        toggleLike(false);
-      };
+      const reelReactWrap = card.querySelector(".twin-reel-react-wrap");
+      const reelLikeBtn = card.querySelector(".btn-reel-like");
+      if (reelReactWrap && reelLikeBtn) {
+        let rxPressTimer = null;
+        let rxLongPressed = false;
+        reelLikeBtn.addEventListener(
+          "touchstart",
+          () => {
+            rxLongPressed = false;
+            rxPressTimer = setTimeout(() => {
+              rxLongPressed = true;
+              document.querySelectorAll(".twin-reel-react-wrap.open").forEach((other) => {
+                if (other !== reelReactWrap) other.classList.remove("open");
+              });
+              reelReactWrap.classList.add("open");
+            }, 340);
+          },
+          { passive: true }
+        );
+        ["touchend", "touchmove", "touchcancel"].forEach((ev) =>
+          reelLikeBtn.addEventListener(ev, () => clearTimeout(rxPressTimer), { passive: true })
+        );
+        reelLikeBtn.addEventListener("contextmenu", (e) => {
+          if (rxLongPressed) e.preventDefault();
+        });
+        reelLikeBtn.onclick = (e) => {
+          e.stopPropagation();
+          if (rxLongPressed) {
+            rxLongPressed = false;
+            return;
+          }
+          const currentKey = reelLikeBtn.dataset.myReact || "";
+          setReelReaction(currentKey || "love");
+        };
+        reelReactWrap.querySelectorAll(".btn-reel-react-pick").forEach((pickBtn) => {
+          pickBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            reelReactWrap.classList.remove("open");
+            setReelReaction(pickBtn.dataset.react || "love");
+          });
+        });
+      }
 
       card.querySelector(".btn-reel-reply").onclick = (e) => {
         e.stopPropagation();

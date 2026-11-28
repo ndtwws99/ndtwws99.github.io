@@ -36,6 +36,7 @@ import {
   registerAdminUser,
   renderAdminIconHtml,
   getUserPresence,
+  calibrateServerClockFromDoc,
   renderPresenceBadgeHtml,
   ROOT_ADMIN_EMAILS,
   DEFAULT_AVATAR,
@@ -55,7 +56,8 @@ import {
   uploadChatAttachmentToCloudinary,
   normalizeSafeHttpUrl,
   formatFileSize,
-  createChatMessageElement
+  createChatMessageElement,
+  toggleChatMessageReaction
 } from "./firebase-service.js";
 
 const CACHED_ME_KEY = "twin_cached_me_v1";
@@ -648,7 +650,7 @@ function renderLeftDrawerContent(user) {
       window.location.href = "./login.html";
       return;
     }
-    stopPresenceHeartbeat(true);
+    await stopPresenceHeartbeat(true);
     writeCachedMe(null);
     try {
       await signOut(auth);
@@ -1428,7 +1430,7 @@ function renderLoggedInHeaderRight(user) {
     openAccountSettingsModal("privacy", { focusPassword: true });
   };
   document.getElementById("twin-logout-btn").onclick = async () => {
-    stopPresenceHeartbeat(true);
+    await stopPresenceHeartbeat(true);
     writeCachedMe(null);
     try {
       await signOut(auth);
@@ -2969,6 +2971,15 @@ export function openTwinChat(peer) {
       msgWrap.appendChild(
         createChatMessageElement(m, isMine, {
           canDelete: canDel,
+          currentUser: currentUserData,
+          onReact: (reactionKey) =>
+            toggleChatMessageReaction({
+              chatId,
+              msgId: d.id,
+              currentReactions: m.reactions,
+              reactionKey,
+              currentUser: currentUserData
+            }),
           onDelete: async (btnEl) => {
             const ok = await twinConfirm({
               title: "Xóa tin nhắn",
@@ -3074,24 +3085,31 @@ export function openTwinChat(peer) {
 let presenceTimer = null;
 let presenceUid = null;
 let presenceListenersBound = false;
+let lastPresencePingAt = 0;
 
 function writePresence(uid, isOnline) {
-  if (!db || !uid) return;
-  updateDoc(doc(db, "users", uid), {
+  if (!db || !uid) return Promise.resolve();
+  lastPresencePingAt = Date.now();
+  return updateDoc(doc(db, "users", uid), {
     isOnline: Boolean(isOnline),
-    lastActiveAt: Date.now()
+    lastActiveAt: Date.now(),
+    lastActiveServerAt: serverTimestamp()
   }).catch(() => {});
 }
 
-function stopPresenceHeartbeat(markOffline = false) {
+async function stopPresenceHeartbeat(markOffline = false) {
   if (presenceTimer) {
     clearInterval(presenceTimer);
     presenceTimer = null;
   }
-  if (markOffline && presenceUid) {
-    writePresence(presenceUid, false);
-  }
+  const uidToMark = presenceUid;
   presenceUid = null;
+  if (markOffline && uidToMark) {
+    await Promise.race([
+      writePresence(uidToMark, false),
+      new Promise((resolve) => setTimeout(resolve, 1500))
+    ]);
+  }
 }
 
 function startPresenceHeartbeat(uid) {
@@ -3102,23 +3120,25 @@ function startPresenceHeartbeat(uid) {
   writePresence(uid, true);
 
   presenceTimer = setInterval(() => {
-    if (presenceUid && document.visibilityState === "visible") {
+    if (presenceUid) {
       writePresence(presenceUid, true);
     }
-  }, 60 * 1000);
+  }, 30 * 1000);
 
   if (!presenceListenersBound) {
     presenceListenersBound = true;
-    document.addEventListener("visibilitychange", () => {
+    const pingIfStale = () => {
       if (!presenceUid) return;
-      if (document.visibilityState === "visible") {
+      if (Date.now() - lastPresencePingAt >= 10 * 1000) {
         writePresence(presenceUid, true);
-      } else {
-        writePresence(presenceUid, false);
       }
+    };
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") pingIfStale();
     });
-    window.addEventListener("pagehide", () => {
-      if (presenceUid) writePresence(presenceUid, false);
+    window.addEventListener("focus", pingIfStale);
+    window.addEventListener("online", () => {
+      if (presenceUid) writePresence(presenceUid, true);
     });
   }
 }
@@ -3321,7 +3341,9 @@ export function initTwinPage({ requireAuth = true, chrome = true, ensureProfile 
     let prevIsAdmin = isUserAdmin(profile);
     unsubUser = onSnapshot(doc(db, "users", fbUser.uid), (snap) => {
       if (!snap.exists()) return;
-      Object.assign(profile, snap.data());
+      const snapData = snap.data();
+      calibrateServerClockFromDoc(snapData, Boolean(snap.metadata?.hasPendingWrites));
+      Object.assign(profile, snapData);
       currentUserData = profile;
       writeCachedMe(profile);
       registerAdminUser(profile);

@@ -33,57 +33,17 @@ import {
   isUserAdmin,
   isGuestUser,
   requireMemberAction,
+  twinConfirm,
   renderAdminIconHtml,
-  getStoryPrivacyMeta
+  getStoryPrivacyMeta,
+  REACTIONS,
+  renderReactionIcon
 } from "./firebase-service.js";
 import { getSiteSettings } from "./layout.js";
 
-const svgUri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
+export { REACTIONS, renderReactionIcon };
 
-export const REACTIONS = [
-  {
-    key: "like",
-    emoji: "👍",
-    label: "Thích",
-    color: "#1877f2",
-    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="52%" stop-color="#1877f2"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="14" rx="14" ry="7" fill="#fff" opacity=".24"/><rect x="17" y="29" width="7" height="17" rx="2.5" fill="#fff"/><path d="M27 29.5c2.2-2.6 4.4-7.6 5.2-11.2.4-1.7 1.8-2.8 3.4-2.5 2 .4 3.2 2.2 2.9 4.5l-.8 5.7h7.2c2.5 0 4.2 2.2 3.7 4.6l-2.3 11.2c-.5 2.4-2.5 4.2-5 4.2H27V29.5z" fill="#fff"/></svg>`)
-  },
-  {
-    key: "love",
-    emoji: "❤️",
-    label: "Yêu thích",
-    color: "#f43f5e",
-    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="55%" stop-color="#f43f5e"/><stop offset="100%" stop-color="#be123c"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="14" rx="14" ry="7" fill="#fff" opacity=".26"/><path d="M32 49.5c-.8 0-1.6-.3-2.2-.8C21.5 41.9 16 36.7 16 29.4c0-5.4 4.2-9.6 9.5-9.6 2.9 0 5.4 1.4 6.5 3.6 1.1-2.2 3.6-3.6 6.5-3.6 5.3 0 9.5 4.2 9.5 9.6 0 7.3-5.5 12.5-13.8 19.3-.6.5-1.4.8-2.2.8z" fill="#fff"/></svg>`)
-  },
-  {
-    key: "haha",
-    emoji: "😆",
-    label: "Haha",
-    color: "#f59e0b",
-    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="58%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".32"/><ellipse cx="16" cy="35" rx="4.5" ry="2.6" fill="#fb7185" opacity=".4"/><ellipse cx="48" cy="35" rx="4.5" ry="2.6" fill="#fb7185" opacity=".4"/><path d="M16 22l9 4-9 4" fill="none" stroke="#451a03" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 22l-9 4 9 4" fill="none" stroke="#451a03" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 35h30c0 9.2-6.7 16-15 16s-15-6.8-15-16z" fill="#451a03"/><path d="M20 35h24v3.8c0 1-.8 1.7-1.7 1.7H21.7c-1 0-1.7-.7-1.7-1.7V35z" fill="#fff"/><path d="M23.5 46.5c2.2-2.2 5.2-3.4 8.5-3.4s6.3 1.2 8.5 3.4C38.2 49.2 35.3 51 32 51s-6.2-1.8-8.5-4.5z" fill="#fb7185"/></svg>`)
-  },
-  {
-    key: "wow",
-    emoji: "😮",
-    label: "Wow",
-    color: "#f59e0b",
-    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="58%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".3"/><path d="M16 20c2.2-3.2 6.8-3.8 9.6-1.4" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M48 20c-2.2-3.2-6.8-3.8-9.6-1.4" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><ellipse cx="22.5" cy="29.5" rx="3.8" ry="4.8" fill="#451a03"/><circle cx="21.3" cy="27.8" r="1.3" fill="#fff"/><ellipse cx="41.5" cy="29.5" rx="3.8" ry="4.8" fill="#451a03"/><circle cx="40.3" cy="27.8" r="1.3" fill="#fff"/><ellipse cx="32" cy="45" rx="7.2" ry="9.2" fill="#451a03"/><ellipse cx="32" cy="49.5" rx="4.2" ry="2.8" fill="#f43f5e" opacity=".75"/></svg>`)
-  },
-  {
-    key: "sad",
-    emoji: "😢",
-    label: "Buồn",
-    color: "#eab308",
-    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="35%" cy="28%" r="72%"><stop offset="0%" stop-color="#fef08a"/><stop offset="58%" stop-color="#facc15"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient><linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></linearGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="24" cy="13" rx="13" ry="6" fill="#fff" opacity=".3"/><path d="M16 25c3.4-.5 6.4-2.2 8.4-4.8" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><path d="M48 25c-3.4-.5-6.4-2.2-8.4-4.8" fill="none" stroke="#78350f" stroke-width="3" stroke-linecap="round"/><circle cx="22.5" cy="32" r="4" fill="#451a03"/><circle cx="21.2" cy="30.6" r="1.3" fill="#fff"/><circle cx="41.5" cy="32" r="4" fill="#451a03"/><circle cx="40.2" cy="30.6" r="1.3" fill="#fff"/><path d="M23 47.5c2.6-3.8 15.4-3.8 18 0" fill="none" stroke="#451a03" stroke-width="3.4" stroke-linecap="round"/><path d="M46 37.5c0 0 5.5 6.2 5.5 10.2a5.5 5.5 0 0 1-11 0c0-4 5.5-10.2 5.5-10.2z" fill="url(#t)"/><ellipse cx="44.3" cy="46.2" rx="1.4" ry="2.4" fill="#fff" opacity=".65"/></svg>`)
-  },
-  {
-    key: "angry",
-    emoji: "😡",
-    label: "Phẫn nộ",
-    color: "#ef4444",
-    icon: svgUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="22%" r="78%"><stop offset="0%" stop-color="#fb923c"/><stop offset="52%" stop-color="#ef4444"/><stop offset="100%" stop-color="#b91c1c"/></radialGradient></defs><circle cx="32" cy="32" r="30" fill="url(#g)"/><ellipse cx="25" cy="13" rx="13" ry="6" fill="#fff" opacity=".24"/><path d="M16 23l11 5.5" fill="none" stroke="#450a0a" stroke-width="3.8" stroke-linecap="round"/><path d="M48 23l-11 5.5" fill="none" stroke="#450a0a" stroke-width="3.8" stroke-linecap="round"/><circle cx="22.5" cy="33" r="3.8" fill="#450a0a"/><circle cx="21.4" cy="31.7" r="1.2" fill="#fff"/><circle cx="41.5" cy="33" r="3.8" fill="#450a0a"/><circle cx="40.4" cy="31.7" r="1.2" fill="#fff"/><path d="M22.5 47c3-3.6 16-3.6 19 0" fill="none" stroke="#450a0a" stroke-width="3.6" stroke-linecap="round"/></svg>`)
-  }
-];
+const svgUri = (svg) => `data:image/svg+xml,${encodeURIComponent(svg.trim())}`;
 
 
 // ==========================================================================
@@ -266,11 +226,6 @@ export function enhanceFeelingSelect(selectEl) {
   return { sync: syncUi };
 }
 
-export function renderReactionIcon(key, className = "twin-rx-icon") {
-  const r = REACTIONS.find((x) => x.key === key) || REACTIONS[0];
-  return `<img class="${className}" src="${r.icon}" alt="${r.label}" draggable="false" />`;
-}
-
 export function formatCompactCount(value) {
   const n = Math.max(0, Number(value) || 0);
   if (n >= 1_000_000) {
@@ -283,8 +238,8 @@ export function formatCompactCount(value) {
 }
 
 const SVG = {
-  like: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
-  cmtLike: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
+  like: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
+  cmtLike: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>`,
   comment: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 0-3.4 6.8l3.2 1-1.1-3.3A8.45 8.45 0 0 0 20.5 12Z"/></svg>`,
   share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.5 21 11l-8 6.5v-4.2C7.8 13.3 4.8 15 3 19c.6-6.2 4.2-10 10-10.3V4.5Z"/></svg>`,
   save: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
@@ -311,9 +266,11 @@ function bindPickerCloser() {
   if (pickerCloserBound) return;
   pickerCloserBound = true;
   document.addEventListener("click", (e) => {
-    document.querySelectorAll(".twin-react-wrap.open, .twin-cmt-react-wrap.open").forEach((w) => {
-      if (!w.contains(e.target)) w.classList.remove("open");
-    });
+    document
+      .querySelectorAll(".twin-react-wrap.open, .twin-cmt-react-wrap.open, .twin-reel-react-wrap.open, .twin-msg-react-wrap.open")
+      .forEach((w) => {
+        if (!w.contains(e.target)) w.classList.remove("open");
+      });
   });
 }
 
@@ -343,13 +300,21 @@ export function expandCommentThread(rootKey) {
   if (rootKey) expandedReplyThreads.add(String(rootKey));
 }
 
-function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey = "" } = {}) {
+function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey = "", ownerUid = "" } = {}) {
   const { item: c, key } = entry;
   const guest = isGuestUser(currentUser);
+  const canDelete = Boolean(
+    !guest &&
+      currentUser?.uid &&
+      (isUserAdmin(currentUser) ||
+        (c?.authorUid && c.authorUid === currentUser.uid) ||
+        (ownerUid && ownerUid === currentUser.uid))
+  );
   const rxMap = c?.reactions && typeof c.reactions === "object" ? c.reactions : {};
   const rxValues = Object.values(rxMap).filter(Boolean);
-  const myKey = !guest && currentUser?.uid ? rxMap[currentUser.uid] || null : null;
-  const myReactionObj = REACTIONS.find((r) => r.key === myKey) || null;
+  const rawMyKey = !guest && currentUser?.uid ? rxMap[currentUser.uid] || null : null;
+  const myKey = rawMyKey === "like" ? "love" : rawMyKey;
+  const myReactionObj = myKey ? REACTIONS.find((r) => r.key === myKey) || REACTIONS[0] : null;
   const topRxKeys = [];
   if (rxValues.length) {
     const counts = new Map();
@@ -409,6 +374,11 @@ function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey 
           </div>
           <button type="button" class="twin-cmt-meta-btn btn-cmt-reply" data-root-key="${escapeHtml(effectiveRootKey)}" data-reply-uid="${escapeHtml(c.authorUid || "")}" data-reply-name="${escapeHtml(c.authorName || "Thành viên")}">Trả lời</button>
           ${
+            canDelete
+              ? `<button type="button" class="twin-cmt-meta-btn twin-cmt-delete-btn btn-cmt-delete" data-cmt-key="${escapeHtml(key)}">Xóa</button>`
+              : ""
+          }
+          ${
             topRxKeys.length > 1
               ? `<span class="twin-cmt-rx-summary" title="${rxValues.length} cảm xúc">${topRxKeys.map((k) => renderReactionIcon(k, "twin-cmt-rx-mini")).join("")}</span>`
               : ""
@@ -419,7 +389,7 @@ function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey 
   `;
 }
 
-export function renderCommentThreadHtml(comments = [], currentUser = null, { newestFirst = false } = {}) {
+export function renderCommentThreadHtml(comments = [], currentUser = null, { newestFirst = false, ownerUid = "" } = {}) {
   bindPickerCloser();
   const list = Array.isArray(comments) ? comments : [];
   if (!list.length) return "";
@@ -454,14 +424,14 @@ export function renderCommentThreadHtml(comments = [], currentUser = null, { new
       const hiddenCount = !isExpanded && replies.length > 1 ? replies.length - 1 : 0;
       return `
         <div class="twin-comment-thread" data-thread-root="${escapeHtml(root.key)}">
-          ${renderSingleCommentHtml(root, currentUser, { isReply: false, rootKey: root.key })}
+          ${renderSingleCommentHtml(root, currentUser, { isReply: false, rootKey: root.key, ownerUid })}
           ${
             replies.length
               ? `<div class="twin-comment-replies">
                   ${replies
                     .map((rep, i) => {
                       const hideCls = hiddenCount > 0 && i > 0 ? " is-hidden-reply" : "";
-                      return `<div class="twin-cmt-reply-slot${hideCls}">${renderSingleCommentHtml(rep, currentUser, { isReply: true, rootKey: root.key })}</div>`;
+                      return `<div class="twin-cmt-reply-slot${hideCls}">${renderSingleCommentHtml(rep, currentUser, { isReply: true, rootKey: root.key, ownerUid })}</div>`;
                     })
                     .join("")}
                   ${
@@ -481,7 +451,7 @@ export function renderCommentThreadHtml(comments = [], currentUser = null, { new
     .join("");
 }
 
-export function bindCommentThreadEvents(listEl, { currentUser, onReact, onReply, onShare, shareUrl = "" } = {}) {
+export function bindCommentThreadEvents(listEl, { currentUser, onReact, onReply, onDelete, onShare, shareUrl = "" } = {}) {
   if (!listEl) return;
   bindPickerCloser();
 
@@ -538,14 +508,14 @@ export function bindCommentThreadEvents(listEl, { currentUser, onReact, onReply,
       }
       if (!requireMemberAction(currentUser, "thả cảm xúc bình luận")) return;
       const myReact = btn.dataset.myReact || "";
-      onReact?.(btn.dataset.cmtKey, myReact || "like");
+      onReact?.(btn.dataset.cmtKey, myReact || "love");
     });
     wrap.querySelectorAll(".btn-cmt-react-pick").forEach((pickBtn) => {
       pickBtn.addEventListener("click", (e) => {
         e.stopPropagation();
         wrap.classList.remove("open");
         if (!requireMemberAction(currentUser, "thả cảm xúc bình luận")) return;
-        onReact?.(pickBtn.dataset.cmtKey, pickBtn.dataset.react || "like");
+        onReact?.(pickBtn.dataset.cmtKey, pickBtn.dataset.react || "love");
       });
     });
   });
@@ -561,6 +531,14 @@ export function bindCommentThreadEvents(listEl, { currentUser, onReact, onReply,
       });
     });
   });
+
+  listEl.querySelectorAll(".btn-cmt-delete").forEach((delBtn) => {
+    delBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!requireMemberAction(currentUser, "xóa bình luận")) return;
+      onDelete?.(delBtn.dataset.cmtKey || "");
+    });
+  });
 }
 
 export async function toggleCommentReactionInDoc({
@@ -568,7 +546,7 @@ export async function toggleCommentReactionInDoc({
   docId,
   fieldName = "comments",
   commentKey,
-  reactionKey = "like",
+  reactionKey = "love",
   currentUser,
   notifyLink = "./index.html"
 }) {
@@ -585,7 +563,8 @@ export async function toggleCommentReactionInDoc({
   const target = { ...list[targetIndex] };
   if (!target.id) target.id = commentKey;
   const prevReactions = target.reactions && typeof target.reactions === "object" ? { ...target.reactions } : {};
-  const removing = prevReactions[currentUser.uid] === reactionKey;
+  const existingKey = prevReactions[currentUser.uid] === "like" ? "love" : prevReactions[currentUser.uid];
+  const removing = existingKey === reactionKey;
   if (removing) {
     delete prevReactions[currentUser.uid];
   } else {
@@ -608,6 +587,54 @@ export async function toggleCommentReactionInDoc({
       link: notifyLink
     }).catch(() => {});
   }
+  return nextList;
+}
+
+export async function deleteCommentInDoc({
+  collectionName,
+  docId,
+  fieldName = "comments",
+  commentKey,
+  currentUser,
+  ownerUid = ""
+}) {
+  if (!requireMemberAction(currentUser, "xóa bình luận")) return null;
+  if (!collectionName || !docId || !commentKey) return null;
+
+  const ok = await twinConfirm({
+    title: "Xóa bình luận",
+    message: "Bạn có chắc muốn xóa bình luận này? Hành động này không thể hoàn tác.",
+    confirmText: "Xóa bình luận"
+  });
+  if (!ok) return null;
+
+  const ref = doc(db, collectionName, docId);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) return null;
+  const data = snap.data() || {};
+  const list = Array.isArray(data[fieldName]) ? data[fieldName] : [];
+  const targetIndex = list.findIndex((c, idx) => getCommentStableKey(c, idx) === commentKey);
+  if (targetIndex < 0) return null;
+
+  const target = list[targetIndex];
+  const docOwner = ownerUid || data.authorUid || "";
+  const allowed =
+    isUserAdmin(currentUser) ||
+    (target?.authorUid && target.authorUid === currentUser.uid) ||
+    (docOwner && docOwner === currentUser.uid);
+  if (!allowed) {
+    showToast("Bạn không có quyền xóa bình luận này.");
+    return null;
+  }
+
+  const nextList = list.filter((c, idx) => {
+    if (idx === targetIndex) return false;
+    if (c?.parentId && String(c.parentId) === commentKey) return false;
+    return true;
+  });
+
+  await updateDoc(ref, { [fieldName]: nextList });
+  showToast("Đã xóa bình luận.");
   return nextList;
 }
 
@@ -1288,8 +1315,9 @@ export function renderPostCard(post, currentUser) {
   const reactions = post.reactions || {};
   const reactionValues = Object.values(reactions);
   const guest = isGuestUser(currentUser);
-  const myReactionKey = !guest && currentUser ? reactions[currentUser.uid] : null;
-  const myReactionObj = REACTIONS.find((r) => r.key === myReactionKey);
+  const rawMyReactionKey = !guest && currentUser ? reactions[currentUser.uid] : null;
+  const myReactionKey = rawMyReactionKey === "like" ? "love" : rawMyReactionKey;
+  const myReactionObj = myReactionKey ? REACTIONS.find((r) => r.key === myReactionKey) || REACTIONS[0] : null;
   const comments = post.comments || [];
   const isOwner = Boolean(!guest && currentUser && currentUser.uid === post.authorUid);
   const canManage = Boolean(!guest && (isOwner || isUserAdmin(currentUser)));
@@ -1441,7 +1469,7 @@ export function renderPostCard(post, currentUser) {
 
     <div class="twin-comments" style="display:${comments.length ? "block" : "none"}">
       <div class="twin-comments-list">
-        ${renderCommentThreadHtml(comments, currentUser)}
+        ${renderCommentThreadHtml(comments, currentUser, { ownerUid: post.authorUid })}
       </div>
       ${
         guest
@@ -1546,12 +1574,13 @@ export function renderPostCard(post, currentUser) {
   async function setReaction(key) {
     if (!requireMemberAction(currentUser, "thả cảm xúc")) return;
     const ref = doc(db, "posts", post.id);
-    if (reactions[currentUser.uid] === key) {
+    const currentKey = reactions[currentUser.uid] === "like" ? "love" : reactions[currentUser.uid];
+    if (currentKey === key) {
       await safe(() => updateDoc(ref, { [`reactions.${currentUser.uid}`]: deleteField() }));
     } else {
       await safe(async () => {
         await updateDoc(ref, { [`reactions.${currentUser.uid}`]: key });
-        const reactObj = REACTIONS.find((r) => r.key === key);
+        const reactObj = REACTIONS.find((r) => r.key === key) || REACTIONS[0];
         pushNotification(post.authorUid, {
           fromUid: currentUser.uid,
           fromName: currentUser.name,
@@ -1582,7 +1611,7 @@ export function renderPostCard(post, currentUser) {
   mainBtn.addEventListener("contextmenu", (e) => { if (longPressed) e.preventDefault(); });
   mainBtn.onclick = () => {
     if (longPressed) { longPressed = false; return; }
-    setReaction(myReactionKey || "like");
+    setReaction(myReactionKey || "love");
   };
   card.querySelectorAll(".twin-react-emoji").forEach((btn) => {
     btn.onclick = () => {
@@ -1623,6 +1652,18 @@ export function renderPostCard(post, currentUser) {
       const box = card.querySelector(".twin-comments");
       if (box) box.style.display = "block";
       setPostReplyTarget?.(target);
+    },
+    onDelete: (commentKey) => {
+      safe(() =>
+        deleteCommentInDoc({
+          collectionName: "posts",
+          docId: post.id,
+          fieldName: "comments",
+          commentKey,
+          currentUser,
+          ownerUid: post.authorUid
+        })
+      );
     }
   });
 
