@@ -327,11 +327,6 @@ svg { display: block; flex-shrink: 0; }
   background: var(--ig-gradient);
 }
 
-.twin-left-menu-btn,
-.twin-mobile-search-btn {
-  display: none;
-}
-
 .twin-header-right {
   display: flex;
   align-items: center;
@@ -356,6 +351,12 @@ svg { display: block; flex-shrink: 0; }
   background: var(--surface-2);
 }
 .twin-icon-btn:active { transform: scale(0.92); }
+
+/* Mobile & Tablet-only header triggers stay hidden on Desktop (>= 1024px) */
+.twin-icon-btn.twin-left-menu-btn,
+.twin-icon-btn.twin-mobile-search-btn {
+  display: none;
+}
 
 /* Balanced circular icon buttons in top-right header (Notifications, Account + Menu) */
 .twin-header-right > .twin-icon-btn,
@@ -394,8 +395,9 @@ svg { display: block; flex-shrink: 0; }
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: var(--surface-2);
-  border: 1.5px solid var(--bg);
+  background: var(--surface-elevated);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   color: var(--text);
   display: grid;
   place-items: center;
@@ -3117,8 +3119,8 @@ label.twin-setting-row { cursor: pointer; }
   }
   .twin-header-left { gap: 8px; }
   .twin-header-right { gap: 8px; }
-  .twin-left-menu-btn,
-  .twin-mobile-search-btn {
+  .twin-icon-btn.twin-left-menu-btn,
+  .twin-icon-btn.twin-mobile-search-btn {
     display: grid;
   }
   .twin-header-left > .twin-logo,
@@ -6329,6 +6331,9 @@ body.page-messages {
   .twin-grid-3 {
     grid-template-columns: 224px minmax(0, 1fr) 240px;
     gap: 20px;
+  }
+  .twin-right-col {
+    display: block;
   }
   .twin-grid-3 > section {
     width: 80%;
