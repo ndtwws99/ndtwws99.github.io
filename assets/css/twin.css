@@ -2424,6 +2424,7 @@ svg { display: block; flex-shrink: 0; }
 }
 .twin-cmt-like-btn {
   text-decoration: none !important;
+  gap: 5px;
 }
 .twin-cmt-like-btn:active {
   transform: scale(0.92);
@@ -2435,14 +2436,14 @@ svg { display: block; flex-shrink: 0; }
   line-height: 1;
 }
 .twin-cmt-rx-active {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   object-fit: contain;
   display: block;
 }
 .twin-cmt-like-count {
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -2720,7 +2721,7 @@ svg { display: block; flex-shrink: 0; }
 }
 .twin-cover-wrap {
   position: relative;
-  height: 220px;
+  height: 340px;
   background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
   border-bottom: 1px solid var(--border-subtle);
   overflow: hidden;
@@ -3676,7 +3677,7 @@ label.twin-setting-row { cursor: pointer; }
   .twin-auth-brand { align-items: center; }
 
   /* Instagram-Native Mobile Profile Layout */
-  .twin-cover-wrap { height: 148px; }
+  .twin-cover-wrap { height: 240px; }
   .twin-cover-actions { right: 10px; bottom: 10px; gap: 6px; }
   .twin-cover-glass-btn { padding: 6px 10px; font-size: 12px; }
   .twin-profile-bar {
@@ -3777,7 +3778,7 @@ label.twin-setting-row { cursor: pointer; }
   .twin-form-grid-2 { grid-template-columns: 1fr; }
   .twin-card { padding: 14px; border-radius: 12px; }
   .twin-profile-hero { border-radius: 12px; margin-bottom: 12px; }
-  .twin-cover-wrap { height: 136px; }
+  .twin-cover-wrap { height: 210px; }
   .twin-profile-bar { padding: 14px; gap: 12px; }
   .twin-avatar-xl { width: 76px; height: 76px; }
   .twin-profile-name { font-size: 18px; }

@@ -440,38 +440,21 @@ export function toMillis(ts) {
   return new Date(ts).getTime() || 0;
 }
 
-export function formatTime(ts) {
+export function formatRelativeTime(ts) {
   const ms = ts ? toMillis(ts) : Date.now();
   if (!ms) return "Vừa xong";
-  const d = new Date(ms);
-  const now = new Date();
-  const hhmm = d.toLocaleTimeString("vi-VN", {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: false
-  });
-  const isSameDay =
-    d.getFullYear() === now.getFullYear() &&
-    d.getMonth() === now.getMonth() &&
-    d.getDate() === now.getDate();
+  const diff = Math.max(0, Math.floor((Date.now() - ms) / 1000));
+  if (diff < 60) return "Vừa xong";
+  if (diff < 3600) return `${Math.floor(diff / 60)} phút trước`;
+  if (diff < 86400) return `${Math.floor(diff / 3600)} giờ trước`;
+  if (diff < 86400 * 7) return `${Math.floor(diff / 86400)} ngày trước`;
+  if (diff < 86400 * 30) return `${Math.floor(diff / (86400 * 7))} tuần trước`;
+  if (diff < 86400 * 365) return `${Math.floor(diff / (86400 * 30))} tháng trước`;
+  return `${Math.floor(diff / (86400 * 365))} năm trước`;
+}
 
-  if (isSameDay) {
-    const diff = Math.max(0, Math.floor((now.getTime() - ms) / 1000));
-    let rel = "Vừa xong";
-    if (diff >= 3600) {
-      rel = `${Math.floor(diff / 3600)} giờ trước`;
-    } else if (diff >= 60) {
-      rel = `${Math.floor(diff / 60)} phút trước`;
-    }
-    return `${rel} · ${hhmm} Hôm nay`;
-  }
-
-  const dateStr = d.toLocaleDateString("vi-VN", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric"
-  });
-  return `${hhmm} · ${dateStr}`;
+export function formatTime(ts) {
+  return formatRelativeTime(ts);
 }
 
 export async function uploadToCloudinary(file) {
@@ -1218,8 +1201,7 @@ export function getUserPresence(user) {
       lastActiveMs
     };
   }
-  const d = new Date(lastActiveMs);
-  const ago = d.toLocaleDateString("vi-VN");
+  const ago = formatRelativeTime(lastActiveMs);
   return {
     online: false,
     hidden: false,

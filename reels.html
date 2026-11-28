@@ -946,13 +946,6 @@
           <div class="twin-reel-2x-pill" aria-hidden="true">⚡ Đang tua nhanh 2x</div>
           <div class="twin-reel-heart-layer" aria-hidden="true"></div>
 
-          <div class="twin-reel-top-bar">
-            <button type="button" class="twin-post-video-badge short twin-reel-upload-btn btn-reel-upload" title="Đăng video mới" aria-label="Đăng video mới">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
-              <span>Đăng video</span>
-            </button>
-          </div>
-
           <div class="twin-reel-utility-btns">
             <button type="button" class="twin-reel-top-btn twin-reel-speed-btn btn-reel-speed" title="Tốc độ phát (1x / 1.5x / 2x)">${globalSpeed}x</button>
             <button type="button" class="twin-reel-top-btn btn-reel-clean" title="Chế độ xem sạch (Ẩn/Hiện chữ)" aria-label="Chế độ xem sạch">
@@ -1238,11 +1231,6 @@
             playIndicator.classList.add("visible");
           }
         }, 230);
-      });
-
-      card.querySelector(".btn-reel-upload")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        openUploadModal();
       });
 
       card.querySelector(".btn-reel-speed").onclick = (e) => {

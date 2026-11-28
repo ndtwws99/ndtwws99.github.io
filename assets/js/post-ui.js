@@ -26,6 +26,7 @@ import {
   escapeHtml,
   renderRichTextHtml,
   formatTime,
+  formatRelativeTime,
   toMillis,
   showToast,
   friendlyError,
@@ -283,7 +284,7 @@ export function formatCompactCount(value) {
 
 const SVG = {
   like: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
-  cmtLike: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
+  cmtLike: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>`,
   comment: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 0-3.4 6.8l3.2 1-1.1-3.3A8.45 8.45 0 0 0 20.5 12Z"/></svg>`,
   share: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4.5 21 11l-8 6.5v-4.2C7.8 13.3 4.8 15 3 19c.6-6.2 4.2-10 10-10.3V4.5Z"/></svg>`,
   save: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
@@ -358,7 +359,7 @@ function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey 
       .slice(0, 3)
       .forEach(([k]) => topRxKeys.push(k));
   }
-  const timeText = formatTime(c.createdAt || Date.now());
+  const timeText = formatRelativeTime(c.createdAt || Date.now());
   const exactTime = formatCommentExactTime(c.createdAt);
   const avatarCls = isReply ? "twin-avatar twin-avatar-xs" : "twin-avatar twin-avatar-sm";
   const effectiveRootKey = rootKey || key;
@@ -401,13 +402,12 @@ function renderSingleCommentHtml(entry, currentUser, { isReply = false, rootKey 
                   `<button type="button" class="twin-react-emoji btn-cmt-react-pick" data-cmt-key="${escapeHtml(key)}" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`
               ).join("")}
             </div>
-            <button type="button" class="twin-cmt-meta-btn twin-cmt-like-btn btn-cmt-react${myReactionObj ? " reacted" : ""}" data-cmt-key="${escapeHtml(key)}" data-my-react="${myKey || ""}" title="${myReactionObj ? myReactionObj.label : "Thích"}" aria-label="${myReactionObj ? myReactionObj.label : "Thích"}"${myReactionObj ? ` style="color:${myReactionObj.color}"` : ""}>
+            <button type="button" class="twin-cmt-meta-btn twin-cmt-like-btn btn-cmt-react${myReactionObj ? " reacted" : ""}" data-cmt-key="${escapeHtml(key)}" data-my-react="${myKey || ""}" title="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}" aria-label="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}"${myReactionObj ? ` style="color:${myReactionObj.color}"` : ""}>
               <span class="twin-cmt-like-ico">${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-cmt-rx-active") : SVG.cmtLike}</span>
-              ${rxValues.length ? `<span class="twin-cmt-like-count">${formatCompactCount(rxValues.length)}</span>` : ""}
+              <span class="twin-cmt-like-count">${formatCompactCount(rxValues.length)}</span>
             </button>
           </div>
           <button type="button" class="twin-cmt-meta-btn btn-cmt-reply" data-root-key="${escapeHtml(effectiveRootKey)}" data-reply-uid="${escapeHtml(c.authorUid || "")}" data-reply-name="${escapeHtml(c.authorName || "Thành viên")}">Trả lời</button>
-          <button type="button" class="twin-cmt-meta-btn btn-cmt-share" data-cmt-key="${escapeHtml(key)}">Chia sẻ</button>
           ${
             topRxKeys.length > 1
               ? `<span class="twin-cmt-rx-summary" title="${rxValues.length} cảm xúc">${topRxKeys.map((k) => renderReactionIcon(k, "twin-cmt-rx-mini")).join("")}</span>`
@@ -559,24 +559,6 @@ export function bindCommentThreadEvents(listEl, { currentUser, onReact, onReply,
         authorUid: replyBtn.dataset.replyUid || "",
         authorName: replyBtn.dataset.replyName || "Thành viên"
       });
-    });
-  });
-
-  listEl.querySelectorAll(".btn-cmt-share").forEach((shareBtn) => {
-    shareBtn.addEventListener("click", async (e) => {
-      e.stopPropagation();
-      const key = shareBtn.dataset.cmtKey || "";
-      if (onShare) {
-        onShare(key);
-        return;
-      }
-      const url = shareUrl || window.location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        showToast("Đã sao chép liên kết bình luận!");
-      } catch {
-        window.prompt("Sao chép liên kết bình luận:", url);
-      }
     });
   });
 }
