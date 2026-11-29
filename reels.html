@@ -429,7 +429,6 @@
 
     // ---- Upload Video Modal (Hợp nhất) ----
     const uploadModal = document.getElementById("upload-video-modal");
-    const uvPolicyHint = document.getElementById("uv-policy-hint");
     const uvFileInput = document.getElementById("uv-file-input");
     const uvFileLabel = document.getElementById("uv-file-label");
     const uvPreviewBox = document.getElementById("uv-preview-box");
@@ -578,24 +577,18 @@
     function updateUploadPolicyUi() {
       const cfg = getSiteSettings();
       const admin = isUserAdmin(me);
-      const maxSizeMb = cfg.maxVideoSizeMb || 100;
 
-      if (!uvFile) {
+      if (!uvFile && uvFileLabel) {
         uvFileLabel.textContent = "Chọn video";
       }
 
       if (cfg.readOnlyMode && !admin) {
-        uvPolicyHint.textContent = "Quản trị viên đang bật chế độ chỉ đọc. Hiện chỉ Quản trị viên mới có thể đăng video mới.";
-        uvSubmitBtn.disabled = true;
+        if (uvSubmitBtn) uvSubmitBtn.disabled = true;
         return;
       }
 
-      if (!cfg.allowVideoPosts && !admin) {
-        uvPolicyHint.textContent = "Quản trị viên hiện đã tạm tắt tính năng đăng video.";
-        uvSubmitBtn.disabled = true;
-      } else {
-        uvPolicyHint.textContent = `Video sẽ xuất hiện đồng thời trên Bảng tin và mục Video · dung lượng tối đa ${maxSizeMb}MB.`;
-        uvSubmitBtn.disabled = false;
+      if (uvSubmitBtn) {
+        uvSubmitBtn.disabled = !cfg.allowVideoPosts && !admin;
       }
     }
 

@@ -10530,7 +10530,7 @@ body.page-messages {
   margin-bottom: 0 !important;
 }
 
-/* Crisp Minimalist Feed Cards (khoảng cách trái-phải bằng trên-dưới, mobile 1 cột) */
+/* Crisp Minimalist Feed Cards (Home, Profile, Groups, Saved — nền trắng nổi đồng bộ) */
 #twin-feed.twin-pin-masonry {
   --feed-gap: 16px;
   gap: var(--feed-gap) !important;
@@ -10538,7 +10538,18 @@ body.page-messages {
 #twin-feed.twin-pin-masonry .twin-masonry-col {
   gap: var(--feed-gap) !important;
 }
-#twin-feed.twin-pin-masonry .twin-pin-card {
+#pf-posts.twin-pin-masonry.twin-pin-masonry-profile {
+  column-count: 1 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+#twin-feed.twin-pin-masonry .twin-pin-card,
+#pf-posts.twin-pin-masonry .twin-pin-card,
+#gd-posts.twin-pin-masonry .twin-pin-card,
+.twin-pin-masonry .twin-pin-card {
+  display: block;
+  width: 100%;
   background: var(--surface) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 16px !important;
@@ -10546,41 +10557,51 @@ body.page-messages {
   margin: 0 !important;
   box-shadow: var(--shadow-xs) !important;
   transition: border-color 150ms ease, box-shadow 150ms ease;
+  box-sizing: border-box;
 }
-#twin-feed.twin-pin-masonry .twin-pin-card:hover {
+#twin-feed.twin-pin-masonry .twin-pin-card:hover,
+#pf-posts.twin-pin-masonry .twin-pin-card:hover,
+#gd-posts.twin-pin-masonry .twin-pin-card:hover,
+.twin-pin-masonry .twin-pin-card:hover {
   border-color: var(--border) !important;
   box-shadow: var(--shadow-sm) !important;
 }
-[data-theme="dark"] #twin-feed.twin-pin-masonry .twin-pin-card {
+[data-theme="dark"] #twin-feed.twin-pin-masonry .twin-pin-card,
+[data-theme="dark"] #pf-posts.twin-pin-masonry .twin-pin-card,
+[data-theme="dark"] #gd-posts.twin-pin-masonry .twin-pin-card,
+[data-theme="dark"] .twin-pin-masonry .twin-pin-card {
   background: var(--surface) !important;
   border-color: var(--border) !important;
 }
-[data-theme="dark"] #twin-feed.twin-pin-masonry .twin-pin-card:hover {
+[data-theme="dark"] #twin-feed.twin-pin-masonry .twin-pin-card:hover,
+[data-theme="dark"] #pf-posts.twin-pin-masonry .twin-pin-card:hover,
+[data-theme="dark"] #gd-posts.twin-pin-masonry .twin-pin-card:hover,
+[data-theme="dark"] .twin-pin-masonry .twin-pin-card:hover {
   border-color: var(--border-strong) !important;
 }
 
-#twin-feed .twin-pin-card-head {
+.twin-pin-masonry .twin-pin-card-head {
   padding: 0 2px 10px;
 }
-#twin-feed .twin-pin-media,
-#twin-feed .twin-pin-media-video .twin-post-video-wrap,
-#twin-feed .twin-pin-text-stage,
-#twin-feed .twin-pin-story-stage {
+.twin-pin-masonry .twin-pin-media,
+.twin-pin-masonry .twin-pin-media-video .twin-post-video-wrap,
+.twin-pin-masonry .twin-pin-text-stage,
+.twin-pin-masonry .twin-pin-story-stage {
   border-radius: 12px !important;
 }
-#twin-feed .twin-pin-text-stage:not(.twin-pin-story-stage) {
+.twin-pin-masonry .twin-pin-text-stage:not(.twin-pin-story-stage) {
   background: var(--surface-subtle);
   border-color: var(--border-subtle);
 }
 /* Remove duplicate floating Save CTA on video/text cards (already in bottom action bar) */
-#twin-feed .twin-pin-media-video .twin-pin-save-cta,
-#twin-feed .twin-pin-text-stage .twin-pin-save-cta {
+.twin-pin-masonry .twin-pin-media-video .twin-pin-save-cta,
+.twin-pin-masonry .twin-pin-text-stage .twin-pin-save-cta {
   display: none !important;
 }
-#twin-feed .twin-pin-details {
+.twin-pin-masonry .twin-pin-details {
   padding: 10px 2px 0;
 }
-#twin-feed .twin-pin-details .twin-post-actions.twin-post-actions-inline {
+.twin-pin-masonry .twin-pin-details .twin-post-actions.twin-post-actions-inline {
   margin-top: 8px;
   padding-top: 8px;
   border-top: 1px solid var(--border-subtle);
@@ -10600,24 +10621,27 @@ body.page-messages {
   #twin-feed.twin-pin-masonry .twin-masonry-col.is-col-2 {
     padding-top: 0 !important;
   }
-  #twin-feed.twin-pin-masonry .twin-pin-card {
+  #pf-posts.twin-pin-masonry.twin-pin-masonry-profile {
+    gap: 14px;
+  }
+  .twin-pin-masonry .twin-pin-card {
     padding: 11px !important;
     border-radius: 14px !important;
     margin: 0 !important;
   }
-  #twin-feed .twin-pin-card-head {
+  .twin-pin-masonry .twin-pin-card-head {
     padding: 0 2px 8px;
   }
-  #twin-feed .twin-pin-media,
-  #twin-feed .twin-pin-media-video .twin-post-video-wrap,
-  #twin-feed .twin-pin-text-stage,
-  #twin-feed .twin-pin-story-stage {
+  .twin-pin-masonry .twin-pin-media,
+  .twin-pin-masonry .twin-pin-media-video .twin-post-video-wrap,
+  .twin-pin-masonry .twin-pin-text-stage,
+  .twin-pin-masonry .twin-pin-story-stage {
     border-radius: 11px !important;
   }
-  #twin-feed .twin-pin-details {
+  .twin-pin-masonry .twin-pin-details {
     padding: 8px 2px 0;
   }
-  #twin-feed .twin-pin-details .twin-post-actions.twin-post-actions-inline {
+  .twin-pin-masonry .twin-pin-details .twin-post-actions.twin-post-actions-inline {
     margin-top: 7px;
     padding-top: 7px;
   }
