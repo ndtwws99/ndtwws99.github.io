@@ -36,7 +36,7 @@ import {
   twinConfirm,
   renderAdminIconHtml,
   getStoryPrivacyMeta,
-  resolveStoryBg,
+  getStoryBgCss,
   REACTIONS,
   renderReactionIcon
 } from "./firebase-service.js";
@@ -1486,7 +1486,7 @@ export function renderPostCard(post, currentUser) {
     ? `${imageMediaHtml}${videoMediaHtml}`
     : isStoryPin
       ? `
-        <div class="twin-pin-text-stage twin-pin-story-stage" style="background:${escapeHtml(resolveStoryBg(post.bgId))};">
+        <div class="twin-pin-text-stage twin-pin-story-stage" style="background:${escapeHtml(getStoryBgCss(post.bgId))};">
           <div class="twin-pin-text-stage-top">
             ${isPinned ? `<span class="twin-pin-float-badge">${SVG.pin}<span>Đã ghim</span></span>` : `<span></span>`}
             ${saveOverlayBtnHtml}

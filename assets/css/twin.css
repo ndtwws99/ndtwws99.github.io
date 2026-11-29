@@ -52,32 +52,32 @@
 [data-theme="dark"] {
   --primary: #e60023;
   --primary-hover: #ff2b4a;
-  --primary-soft: rgba(230, 0, 35, 0.22);
+  --primary-soft: rgba(230, 0, 35, 0.18);
   --on-primary: #ffffff;
 
   --bg: #0f0f0f;
   --surface: #181818;
-  --surface-2: #262626;
-  --surface-elevated: #202020;
-  --surface-hover: #323232;
-  --surface-subtle: #151515;
+  --surface-2: #242424;
+  --surface-elevated: #222222;
+  --surface-hover: #2e2e2e;
+  --surface-subtle: #141414;
   --surface-solid: #181818;
 
   --border: #2a2a2a;
-  --border-subtle: #212121;
+  --border-subtle: #222222;
   --border-strong: #3d3d3d;
 
-  --text: #f9f9f9;
-  --text-2: #e2e2e2;
-  --text-3: #a3a3a3;
+  --text: #f5f5f5;
+  --text-2: #d4d4d4;
+  --text-3: #9a9a9a;
   --danger: #ff5c6a;
   --success: #34d399;
   --warning: #fbbf24;
 
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.65);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.72);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.82);
-  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.9);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.62);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.72);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.82);
 }
 
 /* Web Preference Modes */
@@ -4569,25 +4569,7 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
 
 
 
-/* 2. Chế độ Tối AMOLED thuần đen (#000000) với độ tương phản cao */
-:root[data-theme="dark"] {
-  --primary: #38a5ff;
-  --primary-hover: #60b8ff;
-  --primary-soft: rgba(56, 165, 255, 0.18);
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-2: #161616;
-  --surface-elevated: #121212;
-  --surface-hover: #1f1f1f;
-  --surface-subtle: #050505;
-  --surface-solid: #0a0a0a;
-  --border: #222222;
-  --border-subtle: #181818;
-  --border-strong: #333333;
-  --text: #ffffff;
-  --text-2: #e5e5e5;
-  --text-3: #8e8e8e;
-}
+/* 2. Chế độ Tối đồng bộ biến màu thống nhất (không trộn màu lạ) */
 [data-theme="dark"] body,
 [data-theme="dark"] .twin-post-body,
 [data-theme="dark"] .twin-comment-bubble,
@@ -4601,14 +4583,14 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
 [data-theme="dark"] .twin-input,
 [data-theme="dark"] .twin-textarea,
 [data-theme="dark"] .twin-select {
-  background: #0d0d0d;
-  border-color: #262626;
+  background: var(--surface-2);
+  border-color: var(--border);
 }
 [data-theme="dark"] .twin-input:focus,
 [data-theme="dark"] .twin-textarea:focus,
 [data-theme="dark"] .twin-select:focus {
-  background: #141414;
-  border-color: var(--primary);
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
 }
 [data-theme="dark"] .twin-post-meta,
 [data-theme="dark"] .twin-side-heading,
@@ -4623,10 +4605,10 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
 [data-theme="dark"] .twin-post-html li,
 [data-theme="dark"] .twin-post-html span,
 [data-theme="dark"] .twin-post-html div {
-  color: #f2f2f2;
+  color: var(--text-2);
 }
 [data-theme="dark"] .twin-post-html a {
-  color: #60b8ff;
+  color: var(--primary-hover);
 }
 
 /* 3. Hiệu ứng nẩy ảnh (Spring Bounce) khi di chuột toàn trang web */
@@ -5719,10 +5701,10 @@ body.page-messages {
   color: #ffffff;
 }
 [data-theme="dark"] .twin-conv-preview {
-  color: #d4d4d4;
+  color: var(--text-2);
 }
 [data-theme="dark"] .twin-conv-time {
-  color: #8e8e8e;
+  color: var(--text-3);
 }
 [data-theme="dark"] .twin-messenger-sidebar,
 [data-theme="dark"] .twin-messenger-sidebar-head,
@@ -5732,7 +5714,7 @@ body.page-messages {
   background: var(--surface);
 }
 [data-theme="dark"] .twin-messenger-feed {
-  background-color: #000000;
+  background-color: var(--bg);
 }
 [data-theme="dark"] .twin-card,
 [data-theme="dark"] .twin-side-group,
@@ -6968,7 +6950,7 @@ body.page-messages {
   -webkit-backdrop-filter: saturate(180%) blur(18px);
 }
 [data-theme="dark"] .twin-header {
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(24, 24, 24, 0.94);
   border-bottom-color: var(--border);
 }
 .twin-logo-circle {
@@ -7202,7 +7184,7 @@ body.page-messages {
     -webkit-backdrop-filter: saturate(180%) blur(16px);
   }
   [data-theme="dark"] .twin-mobile-bar {
-    background: rgba(0, 0, 0, 0.96);
+    background: rgba(24, 24, 24, 0.96);
     border-top-color: var(--border);
   }
 }
@@ -7650,20 +7632,20 @@ body.page-messages {
 
 [data-theme="dark"] .twin-left-drawer,
 [data-theme="dark"] .twin-create-sheet {
-  background: #0a0a0a;
-  border-color: #1f1f1f;
+  background: var(--surface);
+  border-color: var(--border);
 }
 [data-theme="dark"] .twin-drawer-profile,
 [data-theme="dark"] .twin-create-option {
-  background: #121212;
-  border-color: #202020;
+  background: var(--surface-2);
+  border-color: var(--border-subtle);
 }
 [data-theme="dark"] .twin-create-option:hover {
-  background: #1a1a1a;
+  background: var(--surface-hover);
 }
 
 /* ==========================================================================
-   FRIENDS DIRECTORY (2-COLUMN CLEAN FACEBOOK-STYLE LAYOUT)
+   FRIENDS & MINIMALIST DIRECTORY (2-COLUMN CLEAN PANEL LAYOUT)
 ========================================================================== */
 .twin-friends-main {
   max-width: 1020px;
@@ -7676,9 +7658,9 @@ body.page-messages {
   box-shadow: var(--shadow-sm);
 }
 [data-theme="dark"] .twin-friends-panel {
-  background: #141416;
-  border-color: rgba(255, 255, 255, 0.08);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  background: var(--surface);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
 }
 .twin-friends-head {
   display: flex;
@@ -7705,22 +7687,22 @@ body.page-messages {
   height: 38px;
   padding: 0 14px 0 38px;
   border-radius: 999px;
-  background: #f0f2f5;
+  background: var(--surface-2);
   border: 1px solid transparent;
   transition: background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 .twin-friends-searchbox:focus-within {
   background: var(--surface);
-  border-color: #1877f2;
-  box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.14);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
 }
 [data-theme="dark"] .twin-friends-searchbox {
-  background: #242528;
+  background: var(--surface-2);
 }
 [data-theme="dark"] .twin-friends-searchbox:focus-within {
-  background: #1c1d20;
-  border-color: #4599ff;
-  box-shadow: 0 0 0 3px rgba(69, 153, 255, 0.2);
+  background: var(--surface-elevated);
+  border-color: var(--border-strong);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
 }
 .twin-friends-search-ico {
   position: absolute;
@@ -7774,7 +7756,7 @@ body.page-messages {
   background: var(--surface-subtle);
 }
 .twin-friends-tab.active {
-  color: #1877f2;
+  color: var(--text);
   font-weight: 700;
 }
 .twin-friends-tab.active::after {
@@ -7783,27 +7765,27 @@ body.page-messages {
   left: 0;
   right: 0;
   bottom: -1px;
-  height: 3px;
+  height: 2.5px;
   border-radius: 3px 3px 0 0;
-  background: #1877f2;
+  background: var(--text);
 }
 [data-theme="dark"] .twin-friends-tab {
-  color: #9ca3af;
+  color: var(--text-3);
 }
 [data-theme="dark"] .twin-friends-tab:hover {
-  color: #f3f4f6;
-  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  background: var(--surface-2);
 }
 [data-theme="dark"] .twin-friends-tab.active {
-  color: #4599ff;
+  color: var(--text);
 }
 [data-theme="dark"] .twin-friends-tab.active::after {
-  background: #4599ff;
+  background: var(--text);
 }
 .twin-friends-tab-count {
   font-size: 12px;
   font-weight: 700;
-  color: #ef4444;
+  color: var(--primary);
 }
 
 .twin-friends-grid {
@@ -7831,13 +7813,13 @@ body.page-messages {
   border-color: var(--border-strong);
 }
 [data-theme="dark"] .twin-fr-card {
-  background: #1b1c1f;
-  border-color: rgba(255, 255, 255, 0.07);
+  background: var(--surface-subtle);
+  border-color: var(--border);
 }
 [data-theme="dark"] .twin-fr-card:hover {
-  background: #202226;
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
 }
 
 .twin-fr-avatar-wrap {
@@ -7854,10 +7836,10 @@ body.page-messages {
   border-radius: 50%;
   object-fit: cover;
   background: var(--surface-2);
-  border: 1px solid rgba(15, 23, 42, 0.08);
+  border: 1px solid var(--border-subtle);
 }
 [data-theme="dark"] .twin-fr-avatar {
-  border-color: rgba(255, 255, 255, 0.08);
+  border-color: var(--border);
 }
 .twin-fr-presence-dot {
   position: absolute;
@@ -7870,7 +7852,7 @@ body.page-messages {
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
 }
 [data-theme="dark"] .twin-fr-presence-dot {
-  border-color: #1b1c1f;
+  border-color: var(--surface-subtle);
 }
 .twin-fr-presence-dot.is-online {
   background: #22c55e;
@@ -7916,7 +7898,7 @@ body.page-messages {
   line-height: 1.35;
 }
 [data-theme="dark"] .twin-fr-mutual {
-  color: #9ca3af;
+  color: var(--text-3);
 }
 
 .twin-fr-menu-wrap {
@@ -8192,14 +8174,14 @@ body.page-messages {
 }
 
 [data-theme="dark"] .twin-cover-cam-btn {
-  background: #242526;
-  color: #f3f4f6;
-  border-color: rgba(255, 255, 255, 0.14);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.52);
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 [data-theme="dark"] .twin-cover-cam-btn:hover {
-  background: #3a3b3c;
+  background: var(--surface-hover);
 }
 
 /* Cover options popover menu */
@@ -8225,9 +8207,9 @@ body.page-messages {
 }
 
 [data-theme="dark"] .twin-cover-menu {
-  background: #242526;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  box-shadow: var(--shadow-lg);
 }
 
 .twin-cover-menu-item {
@@ -8362,21 +8344,21 @@ body.page-messages {
 }
 
 [data-theme="dark"] .twin-profile-note-bubble {
-  background: #242526;
-  color: #f3f4f6;
-  border-color: rgba(255, 255, 255, 0.12);
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.52);
+  background: var(--surface-elevated);
+  color: var(--text);
+  border-color: var(--border);
+  box-shadow: var(--shadow-md);
 }
 
 [data-theme="dark"] .twin-profile-note-bubble.is-placeholder .twin-profile-note-text {
-  color: #b0b3b8;
+  color: var(--text-3);
 }
 
 [data-theme="dark"] .twin-note-dot-lg,
 [data-theme="dark"] .twin-note-dot-sm {
-  background: #242526;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.48);
+  background: var(--surface-elevated);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-xs);
 }
 
 /* Circular Avatar with crisp solid ring overlapping cover */
@@ -8422,9 +8404,9 @@ body.page-messages {
 }
 
 [data-theme="dark"] .twin-profile-avatar-center .twin-profile-cam-btn {
-  background: #3a3b3c;
+  background: var(--surface-2);
   border-color: var(--surface);
-  color: #f3f4f6;
+  color: var(--text);
 }
 
 /* Centered Name, Presence, Inline Stats & Actions */
@@ -9807,8 +9789,8 @@ body.page-messages {
 }
 
 [data-theme="dark"] .twin-cs-dest-btn.active {
-  background: #1f1f1f;
-  color: #ff4d67;
+  background: var(--surface-elevated);
+  color: var(--primary-hover);
 }
 
 .twin-cs-type-tabs .twin-seg-tab {
@@ -10019,11 +10001,11 @@ body.page-messages {
 }
 
 [data-theme="dark"] .twin-create-tile {
-  background: #141414;
-  border-color: #242424;
+  background: var(--surface-2);
+  border-color: var(--border);
 }
 [data-theme="dark"] .twin-create-tile:hover {
-  background: #1e1e1e;
+  background: var(--surface-hover);
 }
 
 @media (min-width: 768px) {
@@ -10243,6 +10225,372 @@ body.page-messages {
     margin-left: 0;
     width: 100%;
     padding-left: 31px;
+  }
+}
+
+/* ==========================================================================
+   V14 PATCH: UNIFIED DARK MODE HARMONY & MINIMALIST DIRECTORY (SAVED/GROUPS/PAGES)
+========================================================================== */
+[data-theme="dark"] .twin-modal,
+[data-theme="dark"] .twin-dropdown,
+[data-theme="dark"] .twin-search-dropdown,
+[data-theme="dark"] .twin-fr-menu,
+[data-theme="dark"] .twin-react-dock,
+[data-theme="dark"] .twin-confirm-dialog {
+  background: var(--surface-elevated);
+  border-color: var(--border);
+  color: var(--text);
+}
+[data-theme="dark"] .twin-btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border);
+}
+[data-theme="dark"] .twin-btn-secondary:hover {
+  background: var(--surface-hover);
+  border-color: var(--border-strong);
+}
+[data-theme="dark"] .twin-icon-btn {
+  background: var(--surface-2);
+  color: var(--text);
+}
+[data-theme="dark"] .twin-icon-btn:hover {
+  background: var(--surface-hover);
+}
+[data-theme="dark"] .twin-seg-tabs {
+  background: var(--surface-2);
+  border-color: var(--border);
+}
+[data-theme="dark"] .twin-seg-tab.active {
+  background: var(--surface);
+  color: var(--text);
+}
+[data-theme="dark"] .twin-pin-rail {
+  background: var(--surface);
+  border-right-color: var(--border);
+}
+[data-theme="dark"] .twin-pill-tag {
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
+}
+[data-theme="dark"] .twin-privacy-pill.public {
+  background: rgba(52, 211, 153, 0.14);
+  color: #34d399;
+}
+[data-theme="dark"] .twin-privacy-pill.private {
+  background: var(--surface-2);
+  color: var(--text-2);
+}
+
+/* Shared Minimalist Directory Header & Card Helpers (Saved, Groups, Pages) */
+.twin-friends-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.twin-friends-head-actions .twin-btn {
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.twin-fr-thumb-wrap {
+  position: relative;
+  display: block;
+  width: 68px;
+  height: 68px;
+  border-radius: 12px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  cursor: pointer;
+}
+.twin-fr-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.twin-fr-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-align: center;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-2);
+  background: var(--surface-2);
+}
+.twin-fr-thumb-fallback.is-story-text {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow: hidden;
+}
+.twin-fr-thumb-play {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(15, 15, 15, 0.78);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.twin-fr-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.twin-fr-title-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  text-align: left;
+  cursor: pointer;
+}
+.twin-fr-title-btn > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.twin-fr-title-btn:hover {
+  text-decoration: underline;
+}
+
+.twin-fr-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+  background: var(--surface-2);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.twin-fr-badge.is-accent {
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.twin-fr-sub {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-3);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twin-fr-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 40px 16px;
+  color: var(--text-3);
+  font-size: 14px;
+}
+
+.twin-min-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.twin-min-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+.twin-min-back-btn:hover {
+  background: var(--surface-2);
+  border-color: var(--border-strong);
+}
+
+@media (max-width: 760px) {
+  .twin-friends-head-actions {
+    width: 100%;
+  }
+  .twin-friends-head-actions .twin-friends-searchbox {
+    flex: 1 1 180px;
+    width: auto;
+  }
+  .twin-fr-thumb-wrap {
+    width: 58px;
+    height: 58px;
+    border-radius: 10px;
+  }
+}
+
+/* ---- Minimalist Home Index Declutter (Friends-style calm structure) ---- */
+.twin-pin-board {
+  max-width: 1020px;
+  margin: 0 auto;
+}
+
+.twin-home-stories-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 14px 18px 10px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-xs);
+}
+.twin-home-stories-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.twin-home-stories-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+.twin-home-create-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  color: var(--text);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease;
+}
+.twin-home-create-pill:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+}
+.twin-home-stories-panel .twin-pin-stories {
+  padding: 2px 0 4px !important;
+  margin-bottom: 0 !important;
+}
+
+/* Crisp Minimalist Feed Cards (prevents Column 1 & Column 2 visual bleed) */
+#twin-feed.twin-pin-masonry {
+  gap: 16px;
+}
+#twin-feed.twin-pin-masonry .twin-pin-card {
+  background: var(--surface) !important;
+  border: 1px solid var(--border-subtle) !important;
+  border-radius: 16px !important;
+  padding: 12px !important;
+  margin: 0 0 16px !important;
+  box-shadow: var(--shadow-xs) !important;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+#twin-feed.twin-pin-masonry .twin-pin-card:hover {
+  border-color: var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+[data-theme="dark"] #twin-feed.twin-pin-masonry .twin-pin-card {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] #twin-feed.twin-pin-masonry .twin-pin-card:hover {
+  border-color: var(--border-strong) !important;
+}
+
+#twin-feed .twin-pin-card-head {
+  padding: 0 2px 10px;
+}
+#twin-feed .twin-pin-media,
+#twin-feed .twin-pin-media-video .twin-post-video-wrap,
+#twin-feed .twin-pin-text-stage,
+#twin-feed .twin-pin-story-stage {
+  border-radius: 12px !important;
+}
+#twin-feed .twin-pin-text-stage:not(.twin-pin-story-stage) {
+  background: var(--surface-subtle);
+  border-color: var(--border-subtle);
+}
+/* Remove duplicate floating Save CTA on video/text cards (already in bottom action bar) */
+#twin-feed .twin-pin-media-video .twin-pin-save-cta,
+#twin-feed .twin-pin-text-stage .twin-pin-save-cta {
+  display: none !important;
+}
+#twin-feed .twin-pin-details {
+  padding: 10px 2px 0;
+}
+#twin-feed .twin-pin-details .twin-post-actions.twin-post-actions-inline {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 760px) {
+  .twin-home-stories-panel {
+    padding: 12px 12px 8px;
+    border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  #twin-feed.twin-pin-masonry {
+    gap: 10px;
+  }
+  #twin-feed.twin-pin-masonry .twin-pin-card {
+    padding: 9px !important;
+    border-radius: 14px !important;
+    margin-bottom: 10px !important;
+  }
+  #twin-feed .twin-pin-card-head {
+    padding: 0 1px 7px;
+  }
+  #twin-feed .twin-pin-media,
+  #twin-feed .twin-pin-media-video .twin-post-video-wrap,
+  #twin-feed .twin-pin-text-stage,
+  #twin-feed .twin-pin-story-stage {
+    border-radius: 10px !important;
+  }
+  #twin-feed .twin-pin-details {
+    padding: 7px 1px 0;
+  }
+  #twin-feed .twin-pin-details .twin-post-actions.twin-post-actions-inline {
+    margin-top: 6px;
+    padding-top: 6px;
   }
 }
 

@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="format-detection" content="telephone=no" />
   <title>Trang — Twin</title>
   <meta name="description" content="Twin — Mạng xã hội kết nối bạn bè, chia sẻ khoảnh khắc, nhóm, trang và nhắn tin thời gian thực." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='ig' x1='0%25' y1='100%25' x2='100%25' y2='0%25'%3E%3Cstop offset='0%25' stop-color='%23feda75'/%3E%3Cstop offset='25%25' stop-color='%23fa7e1e'/%3E%3Cstop offset='52%25' stop-color='%23d62976'/%3E%3Cstop offset='78%25' stop-color='%23962fbf'/%3E%3Cstop offset='100%25' stop-color='%234f5bd5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23ig)'/%3E%3Cellipse cx='25' cy='15' rx='15' ry='7' fill='%23ffffff' opacity='.22'/%3E%3Cpath d='M18.5 21.5h27v6.6h-9.7v19.4h-7.6V28.1h-9.7z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e60023'/%3E%3Cpath d='M18.5 21.5h27v6.6h-9.7v19.4h-7.6V28.1h-9.7z' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
@@ -25,19 +25,49 @@
 <body class="">
   <header id="twin-header" class="twin-header"></header>
 
-  <main class="twin-main" style="max-width:1080px;">
-    <div class="twin-page-head">
-      <div>
-        <h1>Trang</h1>
-        <p class="twin-post-meta" style="font-size:13.5px;">Tạo Trang, theo dõi và đăng tin trực tiếp từ Trang lên Bảng tin.</p>
+  <main class="twin-main twin-friends-main">
+    <section id="pages-panel" class="twin-friends-panel">
+      <div class="twin-friends-head">
+        <h1 class="twin-friends-title">Trang</h1>
+        <div class="twin-friends-head-actions">
+          <label class="twin-friends-searchbox" aria-label="Tìm kiếm Trang">
+            <svg class="twin-friends-search-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5" />
+              <path d="m20 20-3.8-3.8" />
+            </svg>
+            <input id="pages-search" class="twin-friends-search-input" type="search" placeholder="Tìm kiếm Trang..." autocomplete="off" />
+          </label>
+          <button id="btn-open-create-page" class="twin-btn twin-btn-primary">Tạo Trang</button>
+        </div>
       </div>
-      <button id="btn-open-create-page" class="twin-btn twin-btn-primary">Tạo Trang mới</button>
-    </div>
 
-    <div id="pages-grid" class="twin-cards-grid"></div>
+      <div id="pages-tabs" class="twin-friends-tabs" role="tablist" aria-label="Danh mục Trang">
+        <button type="button" class="twin-friends-tab active" data-tab="all" role="tab" aria-selected="true">
+          <span>Tất cả Trang</span>
+          <span id="pages-all-count" class="twin-friends-tab-count twin-tabular"></span>
+        </button>
+        <button type="button" class="twin-friends-tab" data-tab="following" role="tab" aria-selected="false">
+          <span>Đang theo dõi</span>
+          <span id="pages-following-count" class="twin-friends-tab-count twin-tabular"></span>
+        </button>
+        <button type="button" class="twin-friends-tab" data-tab="mine" role="tab" aria-selected="false">
+          <span>Trang của tôi</span>
+          <span id="pages-mine-count" class="twin-friends-tab-count twin-tabular"></span>
+        </button>
+      </div>
 
-    <section id="page-feed-section" style="display:none;margin-top:24px;">
-      <div class="twin-card" style="padding:0;overflow:hidden;">
+      <div id="pages-grid" class="twin-friends-grid"></div>
+    </section>
+
+    <section id="page-feed-section" style="display:none;">
+      <div class="twin-min-back-bar">
+        <button type="button" id="pf-page-close" class="twin-min-back-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Tất cả Trang</span>
+        </button>
+      </div>
+
+      <div class="twin-friends-panel" style="padding:0;overflow:hidden;margin-bottom:16px;">
         <div class="twin-entity-hero-cover" id="pf-page-cover-wrap">
           <img id="pf-page-cover" alt="Ảnh bìa Trang" style="display:none;" />
           <div class="twin-entity-hero-actions" id="pf-page-cover-controls" style="display:none;">
@@ -48,43 +78,18 @@
             <button type="button" id="pf-page-cover-remove" class="twin-cover-glass-btn" style="display:none;">Gỡ bìa</button>
           </div>
         </div>
-        <div style="padding:16px 18px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-            <div style="display:flex;align-items:center;gap:12px;">
-              <img id="pf-page-avatar" class="twin-avatar twin-avatar-lg" alt="" />
-              <div>
-                <h2 id="pf-page-name" style="font-size:20px;"></h2>
-                <p id="pf-page-meta" class="twin-post-meta"></p>
-              </div>
-            </div>
-            <button id="pf-page-close" class="twin-btn twin-btn-secondary twin-btn-sm">Đóng</button>
-          </div>
-
-          <div id="pf-page-composer" style="display:none;border-top:1px solid var(--border);padding-top:12px;">
-            <div class="twin-composer-bar" style="justify-content:flex-end;">
-              <button type="button" id="pg-prev-btn" class="twin-btn twin-btn-secondary twin-btn-sm" style="display:none;">Xem trước HTML</button>
-            </div>
-            <textarea id="page-post-content" class="twin-textarea" placeholder="Đăng tin mới từ Trang này... (Hỗ trợ văn bản &amp; mã HTML)"></textarea>
-            <div id="pg-html-preview" class="twin-html-preview" style="display:none;">
-              <div class="twin-html-preview-label">Xem trước tin Trang (HTML)</div>
-              <div id="pg-html-preview-body" class="twin-post-body twin-post-html" style="margin-bottom:0;"></div>
-            </div>
-            <div id="page-post-preview-wrap" style="margin-top:10px;display:none;position:relative;">
-              <img id="page-post-preview-img" class="twin-post-image" alt="Xem trước" />
-              <button id="page-post-preview-remove" type="button" class="twin-icon-btn" style="position:absolute;top:8px;right:8px;width:30px;height:30px;">✕</button>
-            </div>
-            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap;">
-              <label class="twin-btn twin-btn-secondary twin-btn-sm" style="cursor:pointer;">
-                <span>Thêm ảnh</span>
-                <input id="page-post-file" type="file" accept="image/*" hidden />
-              </label>
-              <button id="btn-publish-page-post" class="twin-btn twin-btn-primary twin-btn-sm">Đăng tin Trang</button>
+        <div style="padding:18px 22px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <img id="pf-page-avatar" class="twin-avatar twin-avatar-lg" alt="" />
+            <div>
+              <h2 id="pf-page-name" class="twin-friends-title" style="font-size:20px;"></h2>
+              <p id="pf-page-meta" class="twin-post-meta" style="margin-top:2px;"></p>
             </div>
           </div>
         </div>
       </div>
 
-      <div id="pf-page-posts"></div>
+      <div id="pf-page-posts" class="twin-pin-masonry"></div>
     </section>
   </main>
 
@@ -108,7 +113,7 @@
   </div>
 
   <script type="module">
-    import { initTwinPage, getSiteSettings } from "./assets/js/layout.js";
+    import { initTwinPage } from "./assets/js/layout.js";
     import { renderPostList } from "./assets/js/post-ui.js";
     import {
       db,
@@ -124,8 +129,6 @@
       arrayRemove,
       serverTimestamp,
       uploadToCloudinary,
-      sanitizeHtml,
-      containsHtmlMarkup,
       isUserAdmin,
       isGuestUser,
       requireMemberAction,
@@ -138,12 +141,19 @@
     } from "./assets/js/firebase-service.js";
 
     let me = null;
+    let pagesList = [];
     let activePage = null;
+    let activeTab = "all";
+    let searchQuery = "";
     let unsubPagePosts = null;
-    let selectedPageFile = null;
     let initialOpened = false;
 
+    const pagesPanel = document.getElementById("pages-panel");
+    const detailSection = document.getElementById("page-feed-section");
+    const gridEl = document.getElementById("pages-grid");
+    const searchInput = document.getElementById("pages-search");
     const modal = document.getElementById("page-modal");
+
     document.getElementById("btn-open-create-page").onclick = () => {
       if (!requireMemberAction(me, "tạo Trang mới")) return;
       modal.classList.add("open");
@@ -152,51 +162,12 @@
     document.getElementById("cp-cover").onchange = (e) => {
       document.getElementById("cp-cover-label").textContent = e.target.files[0]
         ? "Đã chọn: " + e.target.files[0].name
-        : "Ảnh bìa / đại diện Trang (tùy chọn)";
-    };
-
-    const pgContentEl = document.getElementById("page-post-content");
-    const pgPrevBtn = document.getElementById("pg-prev-btn");
-    const pgPrevBox = document.getElementById("pg-html-preview");
-    const pgPrevBody = document.getElementById("pg-html-preview-body");
-    const canUseHtml = () => getSiteSettings().allowHtmlPosts || isUserAdmin(me);
-    const syncPgHtmlPreview = () => {
-      const detected = canUseHtml() && containsHtmlMarkup(pgContentEl.value);
-      pgPrevBtn.style.display = detected ? "inline-flex" : "none";
-      if (!detected) {
-        pgPrevBox.style.display = "none";
-      } else if (pgPrevBox.style.display !== "none") {
-        pgPrevBody.innerHTML = sanitizeHtml(pgContentEl.value);
-      }
-    };
-    pgPrevBtn.onclick = () => {
-      const show = pgPrevBox.style.display === "none";
-      pgPrevBox.style.display = show ? "block" : "none";
-      if (show) pgPrevBody.innerHTML = sanitizeHtml(pgContentEl.value);
-    };
-    pgContentEl.addEventListener("input", syncPgHtmlPreview);
-
-    const fileInput = document.getElementById("page-post-file");
-    const previewWrap = document.getElementById("page-post-preview-wrap");
-    const previewImg = document.getElementById("page-post-preview-img");
-
-    fileInput.onchange = () => {
-      selectedPageFile = fileInput.files[0] || null;
-      if (selectedPageFile) {
-        previewImg.src = URL.createObjectURL(selectedPageFile);
-        previewWrap.style.display = "block";
-      } else {
-        previewWrap.style.display = "none";
-      }
-    };
-    document.getElementById("page-post-preview-remove").onclick = () => {
-      selectedPageFile = null;
-      fileInput.value = "";
-      previewWrap.style.display = "none";
+        : "Ảnh đại diện Trang (tùy chọn)";
     };
 
     document.getElementById("pf-page-close").onclick = () => {
-      document.getElementById("page-feed-section").style.display = "none";
+      detailSection.style.display = "none";
+      pagesPanel.style.display = "block";
       if (unsubPagePosts) unsubPagePosts();
       activePage = null;
     };
@@ -226,9 +197,7 @@
 
       document.getElementById("pf-page-avatar").src = p.coverUrl || DEFAULT_AVATAR;
       document.getElementById("pf-page-name").textContent = p.name;
-      document.getElementById("pf-page-meta").textContent = `${p.category} · ${(p.followers || []).length} theo dõi`;
-      const pageComposerEl = document.getElementById("pf-page-composer");
-      if (pageComposerEl) pageComposerEl.style.display = "none";
+      document.getElementById("pf-page-meta").textContent = `${p.category || "Trang"} · ${(p.followers || []).length} theo dõi${p.description ? " · " + p.description : ""}`;
     }
 
     document.getElementById("pf-page-cover-input").onchange = async (e) => {
@@ -268,10 +237,10 @@
     function openPageStream(p) {
       activePage = p;
       const guest = isGuestUser(me);
-      const sec = document.getElementById("page-feed-section");
-      sec.style.display = "block";
+      pagesPanel.style.display = "none";
+      detailSection.style.display = "block";
       renderActivePageHeader(p);
-      sec.scrollIntoView({ behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: "smooth" });
 
       if (unsubPagePosts) unsubPagePosts();
       const list = document.getElementById("pf-page-posts");
@@ -284,16 +253,104 @@
           list,
           items,
           me,
-          '<div class="twin-card" style="color:var(--text-3);text-align:center;">Trang chưa có tin đăng nào.</div>'
+          '<div class="twin-friends-panel twin-fr-empty">Trang chưa có tin đăng nào.</div>'
         );
       }, (err) => {
         if (guest && err?.code === "permission-denied") {
-          list.innerHTML = '<div class="twin-card" style="color:var(--text-3);text-align:center;">Đăng nhập để xem bài viết của Trang này.</div>';
+          list.innerHTML = '<div class="twin-friends-panel twin-fr-empty">Đăng nhập để xem bài viết của Trang này.</div>';
           return;
         }
         showToast(friendlyError(err));
       });
     }
+
+    function renderPagesGrid() {
+      const guest = isGuestUser(me);
+      const q = searchQuery.trim().toLowerCase();
+
+      const followingList = guest ? [] : pagesList.filter((p) => (p.followers || []).includes(me.uid));
+      const mineList = guest ? [] : pagesList.filter((p) => p.ownerUid === me.uid);
+
+      document.getElementById("pages-all-count").textContent = pagesList.length ? String(pagesList.length) : "";
+      document.getElementById("pages-following-count").textContent = followingList.length ? String(followingList.length) : "";
+      document.getElementById("pages-mine-count").textContent = mineList.length ? String(mineList.length) : "";
+
+      const source = activeTab === "following" ? followingList : activeTab === "mine" ? mineList : pagesList;
+      const list = q
+        ? source.filter((p) => `${p.name || ""} ${p.category || ""} ${p.description || ""}`.toLowerCase().includes(q))
+        : source;
+
+      gridEl.innerHTML = "";
+      if (!list.length) {
+        const emptyMsg = q
+          ? "Không tìm thấy Trang phù hợp."
+          : activeTab === "following"
+            ? "Bạn chưa theo dõi Trang nào."
+            : activeTab === "mine"
+              ? "Bạn chưa tạo Trang nào."
+              : "Chưa có Trang nào. Hãy tạo Trang đầu tiên!";
+        gridEl.innerHTML = `<div class="twin-fr-empty">${emptyMsg}</div>`;
+        return;
+      }
+
+      list.forEach((p) => {
+        const following = !guest && (p.followers || []).includes(me.uid);
+        const isOwner = !guest && p.ownerUid === me.uid;
+        const initialChar = (p.name || "T").trim().charAt(0).toUpperCase();
+        const thumbHtml = p.coverUrl
+          ? `<img class="twin-fr-thumb" src="${escapeHtml(p.coverUrl)}" alt="" loading="lazy" />`
+          : `<div class="twin-fr-thumb-fallback">${escapeHtml(initialChar)}</div>`;
+
+        const card = document.createElement("div");
+        card.className = "twin-fr-card";
+        card.innerHTML = `
+          <div class="twin-fr-thumb-wrap btn-open-page" role="button" tabindex="0" aria-label="Mở Trang ${escapeHtml(p.name)}">${thumbHtml}</div>
+          <div class="twin-fr-info">
+            <div class="twin-fr-title-row">
+              <button type="button" class="twin-fr-title-btn btn-open-page"><span>${escapeHtml(p.name)}</span></button>
+              ${isOwner ? '<span class="twin-fr-badge is-accent">Quản trị</span>' : p.category ? `<span class="twin-fr-badge">${escapeHtml(p.category)}</span>` : ""}
+            </div>
+            <div class="twin-fr-sub">${(p.followers || []).length} theo dõi${p.description ? ` · ${escapeHtml(p.description)}` : ""}</div>
+          </div>
+          <div class="twin-fr-inline-actions">
+            ${guest ? '<button type="button" class="twin-btn twin-btn-secondary twin-btn-sm btn-open-page">Xem</button>' : `<button type="button" class="twin-btn ${following ? "twin-btn-secondary" : "twin-btn-primary"} twin-btn-sm btn-follow">${following ? "Đã theo dõi" : "Theo dõi"}</button>`}
+          </div>
+        `;
+
+        card.querySelectorAll(".btn-open-page").forEach((el) => {
+          el.addEventListener("click", () => openPageStream(p));
+        });
+        card.querySelector(".btn-follow")?.addEventListener("click", async () => {
+          if (!requireMemberAction(me, "theo dõi Trang")) return;
+          try {
+            await updateDoc(doc(db, "pages", p.id), {
+              followers: following ? arrayRemove(me.uid) : arrayUnion(me.uid)
+            });
+          } catch (err) {
+            showToast(friendlyError(err));
+          }
+        });
+
+        gridEl.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll("#pages-tabs .twin-friends-tab").forEach((btn) => {
+      btn.onclick = () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("#pages-tabs .twin-friends-tab").forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("active", active);
+          b.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        renderPagesGrid();
+      };
+    });
+
+    searchInput.addEventListener("input", () => {
+      searchQuery = searchInput.value;
+      renderPagesGrid();
+    });
 
     initTwinPage({
       requireAuth: true,
@@ -340,90 +397,10 @@
           }
         };
 
-        document.getElementById("btn-publish-page-post").onclick = async () => {
-          if (!activePage) return;
-          const btn = document.getElementById("btn-publish-page-post");
-          const content = document.getElementById("page-post-content").value.trim();
-          if (!content && !selectedPageFile) return showToast("Nhập nội dung hoặc chọn ảnh để đăng tin.");
-          btn.disabled = true;
-          btn.textContent = "Đang đăng...";
-          try {
-            let imageUrl = "";
-            if (selectedPageFile) imageUrl = await uploadToCloudinary(selectedPageFile);
-            const isHtml = canUseHtml() && containsHtmlMarkup(content);
-            await addDoc(collection(db, "posts"), {
-              authorUid: me.uid,
-              authorName: me.name,
-              authorAvatar: me.avatar || DEFAULT_AVATAR,
-              pageId: activePage.id,
-              pageName: activePage.name,
-              pageAvatar: activePage.coverUrl || DEFAULT_AVATAR,
-              content,
-              isHtml,
-              imageUrl,
-              pinned: false,
-              reactions: {},
-              comments: [],
-              createdAt: serverTimestamp()
-            });
-            pgContentEl.value = "";
-            syncPgHtmlPreview();
-            pgPrevBox.style.display = "none";
-            selectedPageFile = null;
-            fileInput.value = "";
-            previewWrap.style.display = "none";
-            showToast(`Đã đăng tin từ Trang ${activePage.name}!`);
-          } catch (err) {
-            showToast(friendlyError(err));
-          } finally {
-            btn.disabled = false;
-            btn.textContent = "Đăng tin Trang";
-          }
-        };
-
         onSnapshot(query(collection(db, "pages"), orderBy("createdAt", "desc")), (snap) => {
-          const grid = document.getElementById("pages-grid");
-          grid.innerHTML = "";
-          if (snap.empty) {
-            grid.innerHTML = '<div class="twin-card" style="color:var(--text-3);">Chưa có Trang nào. Hãy tạo Trang đầu tiên!</div>';
-            return;
-          }
-          const pagesList = [];
-          snap.forEach((d) => {
-            const p = { id: d.id, ...d.data() };
-            pagesList.push(p);
-            const following = !guest && (p.followers || []).includes(me.uid);
-            const isOwner = !guest && p.ownerUid === me.uid;
-            const card = document.createElement("div");
-            card.className = "twin-entity-card";
-            card.innerHTML = `
-              ${p.coverUrl ? `<img class="twin-entity-cover" src="${escapeHtml(p.coverUrl)}" alt="" />` : `<div class="twin-entity-cover"></div>`}
-              <div class="twin-entity-body">
-                <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                  <div style="font-weight:700;font-size:15.5px;">${escapeHtml(p.name)}</div>
-                  ${isOwner ? '<span class="twin-pill-tag">Quản trị</span>' : ""}
-                </div>
-                <div class="twin-post-meta">${escapeHtml(p.category)} · ${(p.followers || []).length} theo dõi</div>
-                <p style="font-size:13px;color:var(--text-2);flex:1;">${escapeHtml(p.description || "")}</p>
-                <div style="display:flex;gap:6px;">
-                  ${guest ? "" : `<button class="twin-btn ${following ? "twin-btn-secondary" : "twin-btn-primary"} twin-btn-sm btn-follow">${following ? "Đang theo dõi" : "Theo dõi"}</button>`}
-                  <button class="twin-btn twin-btn-secondary twin-btn-sm btn-open-page" style="flex:1;">
-                    ${isOwner ? "Đăng tin" : "Xem tin"}
-                  </button>
-                </div>
-              </div>
-            `;
-            card.querySelector(".btn-follow")?.addEventListener("click", async () => {
-              if (!requireMemberAction(me, "theo dõi Trang")) return;
-              try {
-                await updateDoc(doc(db, "pages", p.id), { followers: following ? arrayRemove(me.uid) : arrayUnion(me.uid) });
-              } catch (err) {
-                showToast(friendlyError(err));
-              }
-            });
-            card.querySelector(".btn-open-page").onclick = () => openPageStream(p);
-            grid.appendChild(card);
-          });
+          pagesList = [];
+          snap.forEach((d) => pagesList.push({ id: d.id, ...d.data() }));
+          renderPagesGrid();
 
           if (activePage) {
             const refreshed = pagesList.find((item) => item.id === activePage.id);
@@ -442,7 +419,7 @@
           }
         }, (err) => {
           if (guest && err?.code === "permission-denied") {
-            document.getElementById("pages-grid").innerHTML = '<div class="twin-card" style="color:var(--text-3);">Đăng nhập để xem danh sách Trang.</div>';
+            gridEl.innerHTML = '<div class="twin-fr-empty">Đăng nhập để xem danh sách Trang.</div>';
             return;
           }
           showToast(friendlyError(err));

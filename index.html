@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -27,8 +27,17 @@
 
   <main class="twin-main twin-pin-main">
     <div class="twin-pin-board">
-      <!-- Thanh Stories gọn phía trên bảng Ghim -->
-      <div class="twin-stories-row twin-pin-stories" id="twin-stories"></div>
+      <!-- Thanh Tin 24 giờ tối giản kiểu Bạn bè -->
+      <section class="twin-home-stories-panel" aria-label="Tin 24 giờ">
+        <div class="twin-home-stories-head">
+          <span class="twin-home-stories-title">Tin 24 giờ</span>
+          <button type="button" class="twin-home-create-pill" onclick="const s=document.getElementById('twin-create-sheet-backdrop');if(s){s.classList.add('open');}else{window.dispatchEvent(new CustomEvent('twin-open-story-create',{detail:{target:'story',tab:'text'}}));}">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>Đăng tin</span>
+          </button>
+        </div>
+        <div class="twin-stories-row twin-pin-stories" id="twin-stories"></div>
+      </section>
 
       <!-- Thông báo gọn cho chế độ Khách -->
       <div id="twin-guest-composer-notice" class="twin-card twin-guest-card twin-pin-composer-wrap" style="display:none;">
