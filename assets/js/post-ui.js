@@ -36,6 +36,7 @@ import {
   twinConfirm,
   renderAdminIconHtml,
   getStoryPrivacyMeta,
+  resolveStoryBg,
   REACTIONS,
   renderReactionIcon
 } from "./firebase-service.js";
@@ -1311,9 +1312,13 @@ export function renderPostCard(post, currentUser) {
   const postImgs = getPostImages(post);
   const hasVideo = Boolean(post.videoUrl);
   const hasMedia = postImgs.length > 0 || hasVideo;
+  const isStoryPin = Boolean(post.storyStyle);
+  const storyKindClass = isStoryPin
+    ? `is-story-pin ${hasVideo ? "is-story-video" : postImgs.length ? "is-story-image" : "is-story-text"}`
+    : "";
 
   const card = document.createElement("article");
-  card.className = `twin-card twin-pin-card ${hasMedia ? "has-media" : "is-text-pin"} ${post.pinned ? "twin-pinned-card" : ""}`;
+  card.className = `twin-card twin-pin-card ${hasMedia ? "has-media" : "is-text-pin"} ${storyKindClass} ${post.pinned ? "twin-pinned-card" : ""}`;
   card.id = `post-${post.id}`;
 
   const reactions = post.reactions || {};
@@ -1388,7 +1393,7 @@ export function renderPostCard(post, currentUser) {
           })();
 
     return `
-      <div class="twin-pin-media">
+      <div class="twin-pin-media${isStoryPin ? " twin-pin-media-story" : ""}">
         ${mediaInner}
         <div class="twin-pin-overlay">
           <div class="twin-pin-overlay-top">
@@ -1479,23 +1484,36 @@ export function renderPostCard(post, currentUser) {
 
   const topVisualHtml = hasMedia
     ? `${imageMediaHtml}${videoMediaHtml}`
-    : `
-      <div class="twin-pin-text-stage">
-        <div class="twin-pin-text-stage-top">
-          ${isPinned ? `<span class="twin-pin-banner">${SVG.pin}<span>Đã ghim</span></span>` : `<span></span>`}
-          ${saveOverlayBtnHtml}
+    : isStoryPin
+      ? `
+        <div class="twin-pin-text-stage twin-pin-story-stage" style="background:${escapeHtml(resolveStoryBg(post.bgId))};">
+          <div class="twin-pin-text-stage-top">
+            ${isPinned ? `<span class="twin-pin-float-badge">${SVG.pin}<span>Đã ghim</span></span>` : `<span></span>`}
+            ${saveOverlayBtnHtml}
+          </div>
+          <div class="twin-pin-story-text ${escapeHtml(post.fontClass || "font-bold")}">${textState.fullHtml}</div>
         </div>
-        ${bodyHtml}
-      </div>
-    `;
+      `
+      : `
+        <div class="twin-pin-text-stage">
+          <div class="twin-pin-text-stage-top">
+            ${isPinned ? `<span class="twin-pin-banner">${SVG.pin}<span>Đã ghim</span></span>` : `<span></span>`}
+            ${saveOverlayBtnHtml}
+          </div>
+          ${bodyHtml}
+        </div>
+      `;
 
   card.innerHTML = `
+    <div class="twin-pin-card-head">
+      ${headerHtml}
+    </div>
+
     ${topVisualHtml}
 
     <div class="twin-pin-details">
       ${hasMedia && isPinned && !postImgs.length ? `<div class="twin-pin-banner">${SVG.pin}<span>Bài viết đã ghim</span></div>` : ""}
       ${hasMedia ? bodyHtml : ""}
-      ${headerHtml}
 
       <div class="twin-post-actions twin-post-actions-inline">
         <div class="twin-react-wrap">
@@ -2089,6 +2107,7 @@ function postSignature(p, currentUser) {
   const canManage = Boolean(currentUser && (currentUser.uid === p.authorUid || isUserAdmin(currentUser)));
   return JSON.stringify([
     p.content, Boolean(p.isHtml), p.privacy || "public", p.imageUrl, Array.isArray(p.imageUrls) ? p.imageUrls.join("|") : "", p.videoUrl || "", p.videoType || "", p.videoDuration || 0,
+    Boolean(p.storyStyle), p.bgId || "", p.fontClass || "",
     p.feeling, p.groupName, p.pageName, p.authorName, p.authorAvatar,
     Boolean(p.pinned), p.pinnedAt || 0, p.editedAt || 0,
     Number(p.sharesCount) || 0, Array.isArray(p.savedBy) ? p.savedBy.length : 0,
@@ -2109,11 +2128,36 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
     map.clear();
     return;
   }
-  [...container.children].forEach((ch) => { if (!ch.dataset.postId) ch.remove(); });
+
+  const useTwoColStagger = container.id === "twin-feed";
+  let col1 = null;
+  let col2 = null;
+
+  if (useTwoColStagger) {
+    col1 = container.querySelector(":scope > .twin-masonry-col.is-col-1");
+    col2 = container.querySelector(":scope > .twin-masonry-col.is-col-2");
+    if (!col1 || !col2) {
+      container.innerHTML = "";
+      col1 = document.createElement("div");
+      col1.className = "twin-masonry-col is-col-1";
+      col2 = document.createElement("div");
+      col2.className = "twin-masonry-col is-col-2";
+      container.append(col1, col2);
+    } else {
+      [...container.children].forEach((ch) => {
+        if (ch !== col1 && ch !== col2) ch.remove();
+      });
+    }
+  } else {
+    [...container.children].forEach((ch) => { if (!ch.dataset.postId) ch.remove(); });
+  }
 
   const seen = new Set();
-  let prev = null;
-  posts.forEach((p) => {
+  let prevSingle = null;
+  let prevCol1 = null;
+  let prevCol2 = null;
+
+  posts.forEach((p, idx) => {
     const sig = postSignature(p, currentUser);
     let entry = map.get(p.id);
     if (!entry || entry.sig !== sig) {
@@ -2132,17 +2176,30 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
           newInput.closest(".twin-cmt-pill")?.classList.add("has-content");
         }
         const hadFocus = oldInput && document.activeElement === oldInput;
-        if (entry.card.parentNode === container) container.replaceChild(card, entry.card);
+        if (entry.card.parentNode) entry.card.parentNode.replaceChild(card, entry.card);
         if (hadFocus && newInput) newInput.focus();
       }
       entry = { card, sig };
       map.set(p.id, entry);
     }
     seen.add(p.id);
-    const want = prev ? prev.nextSibling : container.firstChild;
-    if (entry.card !== want) container.insertBefore(entry.card, want);
-    prev = entry.card;
+
+    if (useTwoColStagger) {
+      const targetCol = idx % 2 === 0 ? col1 : col2;
+      const prevInCol = idx % 2 === 0 ? prevCol1 : prevCol2;
+      const want = prevInCol ? prevInCol.nextSibling : targetCol.firstChild;
+      if (entry.card.parentNode !== targetCol || entry.card !== want) {
+        targetCol.insertBefore(entry.card, want);
+      }
+      if (idx % 2 === 0) prevCol1 = entry.card;
+      else prevCol2 = entry.card;
+    } else {
+      const want = prevSingle ? prevSingle.nextSibling : container.firstChild;
+      if (entry.card !== want) container.insertBefore(entry.card, want);
+      prevSingle = entry.card;
+    }
   });
+
   for (const [id, e] of map) {
     if (!seen.has(id)) {
       e.card.remove();

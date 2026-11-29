@@ -180,22 +180,22 @@ function initHtmlLinkPrefetch() {
 }
 
 export const ICONS = {
-  home: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.5V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5"/><path d="M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21"/></svg>`,
-  journal: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
-  friends: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3a5 5 0 0 1 5 5.7"/></svg>`,
-  groups: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M22 19.5a4 4 0 0 0-3-3.8"/><circle cx="5.5" cy="9.5" r="2.2"/><path d="M2 19.5a4 4 0 0 1 3-3.8"/></svg>`,
-  pages: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2"/></svg>`,
-  reels: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z"/><path d="m6.2 5.3 3.1 3.9"/><path d="m12.4 3.4 3.1 4"/><path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>`,
-  chat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 9 3.6 9 8.1 0 4.5-4 8.1-9 8.1-1.4 0-2.7-.3-3.9-.8L3.5 20l1.1-3.9A7.6 7.6 0 0 1 3 11.1C3 6.6 7 3 12 3Z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01"/></svg>`,
-  bell: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10 19.5a2.1 2.1 0 0 0 4 0"/></svg>`,
-  search: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>`,
-  moon: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
-  sun: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
-  settings: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
-  shield: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.5L12 2.5l-7.5 3V12c0 5.9 7.5 9.5 7.5 9.5Z"/></svg>`,
-  bookmark: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
-  key: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m20.5 3.5-9.2 9.2"/><path d="m15.5 8.5 3 3"/></svg>`,
-  logout: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5v-13A1.5 1.5 0 0 1 5.5 4H9"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>`,
+  home: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.5V19a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5"/><path d="M9.5 21v-5.5a2.5 2.5 0 0 1 5 0V21"/></svg>`,
+  journal: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg>`,
+  friends: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3a5 5 0 0 1 5 5.7"/></svg>`,
+  groups: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7.5" r="3.2"/><path d="M6.5 20a5.5 5.5 0 0 1 11 0"/><circle cx="18.5" cy="9.5" r="2.2"/><path d="M22 19.5a4 4 0 0 0-3-3.8"/><circle cx="5.5" cy="9.5" r="2.2"/><path d="M2 19.5a4 4 0 0 1 3-3.8"/></svg>`,
+  pages: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="15.8 8.2 13.8 13.8 8.2 15.8 10.2 10.2 15.8 8.2"/></svg>`,
+  reels: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 9h18"/><path d="M8.5 3.5 11 9"/><path d="M14.5 3.5 17 9"/><polygon points="10.2 12 15.5 15 10.2 18 10.2 12" fill="currentColor" stroke="none"/></svg>`,
+  chat: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c5 0 9 3.6 9 8.1 0 4.5-4 8.1-9 8.1-1.4 0-2.7-.3-3.9-.8L3.5 20l1.1-3.9A7.6 7.6 0 0 1 3 11.1C3 6.6 7 3 12 3Z"/><path d="M8.5 11.2h.01M12 11.2h.01M15.5 11.2h.01"/></svg>`,
+  bell: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8.5a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5Z"/><path d="M10 19.5a2.1 2.1 0 0 0 4 0"/></svg>`,
+  search: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>`,
+  moon: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6.5 6.5 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+  sun: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`,
+  settings: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>`,
+  shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21.5s7.5-3.6 7.5-9.5V5.5L12 2.5l-7.5 3V12c0 5.9 7.5 9.5 7.5 9.5Z"/></svg>`,
+  bookmark: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 4h11A1.5 1.5 0 0 1 19 5.5v15l-7-4-7 4v-15A1.5 1.5 0 0 1 6.5 4Z"/></svg>`,
+  key: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="m20.5 3.5-9.2 9.2"/><path d="m15.5 8.5 3 3"/></svg>`,
+  logout: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 20H5.5A1.5 1.5 0 0 1 4 18.5v-13A1.5 1.5 0 0 1 5.5 4H9"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>`,
   palette: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".8" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c1.4 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.8-1.7H17a5 5 0 0 0 5-5c0-5-4.5-9-10-9Z"/></svg>`,
   glass: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 9.5a4.5 4.5 0 0 1 6-2"/><path d="M15.5 14.5a4.5 4.5 0 0 1-5 2"/></svg>`,
   motion: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1"/></svg>`,
@@ -204,14 +204,19 @@ export const ICONS = {
   sliders: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>`,
   eye: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"/><circle cx="12" cy="12" r="2.8"/></svg>`,
   lock: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10.2V7.8a3.5 3.5 0 0 1 7 0v2.4"/><circle cx="12" cy="14.5" r="1.2" fill="currentColor"/></svg>`,
-  gemini: `<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.6 4.4 3.4 7.8 7.8 8.8l2 .5-2 .5c-4.4 1-7.2 4.4-7.8 8.8l-.2 1-.2-1c-.6-4.4-3.4-7.8-7.8-8.8l-2-.5 2-.5c4.4-1 7.2-4.4 7.8-8.8l.2-1 .2 1Z"/></svg>`,
-  help: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>`,
+  gemini: `<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.2c.6 4.4 3.4 7.8 7.8 8.8l2 .5-2 .5c-4.4 1-7.2 4.4-7.8 8.8l-.2 1-.2-1c-.6-4.4-3.4-7.8-7.8-8.8l-2-.5 2-.5c4.4-1 7.2-4.4 7.8-8.8l.2-1 .2 1Z"/></svg>`,
+  help: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6"/><circle cx="12" cy="17.2" r=".9" fill="currentColor" stroke="none"/></svg>`,
   menu: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3.5" y1="6.5" x2="20.5" y2="6.5"/><line x1="3.5" y1="12" x2="20.5" y2="12"/><line x1="3.5" y1="17.5" x2="20.5" y2="17.5"/></svg>`,
-  plus: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
-  user: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
+  plus: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`,
+  user: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>`,
   chevronDown: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>`,
   edit: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4 12.5-12.5Z"/></svg>`,
-  story: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`
+  story: `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+  textCard: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5V5h16v1.5"/><path d="M12 5v14"/><path d="M8.5 19h7"/></svg>`,
+  photo: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L6 20"/></svg>`,
+  videoCam: `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2.8"/><path d="m16.5 10.2 5-3v9.6l-5-3"/></svg>`,
+  clock24: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>`,
+  gridFeed: `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="6" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/><rect x="13.5" y="12.5" width="7" height="8" rx="2"/></svg>`
 };
 
 let currentUserData = null;
@@ -515,7 +520,7 @@ function closeCreateSheet() {
 
 function openCreateSheet() {
   if (currentUserData && isGuestUser(currentUserData)) {
-    requireMemberAction(currentUserData, "đăng tin text, tin ảnh hoặc video mới");
+    requireMemberAction(currentUserData, "đăng tin 24h hoặc đăng dạng tin lên Trang chủ");
     return;
   }
   document.getElementById("twin-notif-dropdown")?.classList.remove("open");
@@ -532,16 +537,17 @@ function triggerCreateAction(kind) {
     return;
   }
   const page = getCurrentPageKey();
-  if (kind === "story-text" || kind === "story-image" || kind === "story") {
-    const tab = kind === "story-image" ? "image" : "text";
+  if (kind.startsWith("story-") || kind === "story" || kind.startsWith("feed-")) {
+    const target = kind.startsWith("feed-") ? "feed" : "story";
+    const tab = kind.endsWith("-image") ? "image" : kind.endsWith("-video") ? "video" : "text";
     if (page === "home") {
-      window.dispatchEvent(new CustomEvent("twin-open-story-create", { detail: { tab } }));
+      window.dispatchEvent(new CustomEvent("twin-open-story-create", { detail: { target, tab } }));
     } else {
       window.location.href = `./index.html?compose=${encodeURIComponent(kind)}`;
     }
     return;
   }
-  if (kind === "video") {
+  if (kind === "video" || kind === "reels-video") {
     if (page === "reels") {
       window.dispatchEvent(new CustomEvent("twin-open-upload-video"));
     } else {
@@ -676,32 +682,70 @@ function ensureOverlayShells() {
       <div class="twin-create-sheet" role="dialog" aria-modal="true" aria-label="Tạo nội dung mới">
         <div class="twin-create-sheet-handle"></div>
         <div class="twin-create-sheet-head">
-          <h3>Tạo mới</h3>
-          <button type="button" id="twin-create-sheet-close" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
+          <div>
+            <h3>Tạo nội dung mới</h3>
+            <p class="twin-create-sheet-sub">Chọn tạo Tin 24h hoặc đăng dạng tin vĩnh viễn lên Trang chủ</p>
+          </div>
+          <button type="button" id="twin-create-sheet-close" class="twin-icon-btn" style="width:34px;height:34px;" aria-label="Đóng">✕</button>
         </div>
-        <div class="twin-create-sheet-grid">
-          <button type="button" class="twin-create-option" data-create-kind="story-text">
-            <span class="twin-create-option-ico is-post">${ICONS.edit}</span>
-            <span class="twin-create-option-text">
-              <strong>Đăng tin text (60s)</strong>
-              <small>Tạo tin văn bản nổi bật hiển thị trong 60 giây</small>
-            </span>
-          </button>
-          <button type="button" class="twin-create-option" data-create-kind="story-image">
-            <span class="twin-create-option-ico is-story">${ICONS.story}</span>
-            <span class="twin-create-option-text">
-              <strong>Đăng tin ảnh (60s)</strong>
-              <small>Chia sẻ khoảnh khắc ảnh hiển thị trong 60 giây</small>
-            </span>
-          </button>
-          <button type="button" class="twin-create-option" data-create-kind="video">
-            <span class="twin-create-option-ico is-video">${ICONS.reels}</span>
-            <span class="twin-create-option-text">
-              <strong>Đăng Video</strong>
-              <small>Tải video lên trang Reels toàn màn hình</small>
-            </span>
-          </button>
+
+        <div class="twin-create-section">
+          <div class="twin-create-section-head">
+            <span class="twin-create-section-ico is-24h">${ICONS.clock24}</span>
+            <span class="twin-create-section-title">Tạo Tin</span>
+            <span class="twin-create-section-meta">Hiển thị 24 giờ · Video ≤ 60s</span>
+          </div>
+          <div class="twin-create-tile-grid">
+            <button type="button" class="twin-create-tile" data-create-kind="story-text">
+              <span class="twin-create-tile-ico is-text">${ICONS.textCard}</span>
+              <strong>Chữ</strong>
+              <small>Tin 24h</small>
+            </button>
+            <button type="button" class="twin-create-tile" data-create-kind="story-image">
+              <span class="twin-create-tile-ico is-photo">${ICONS.photo}</span>
+              <strong>Ảnh</strong>
+              <small>Tin 24h</small>
+            </button>
+            <button type="button" class="twin-create-tile" data-create-kind="story-video">
+              <span class="twin-create-tile-ico is-video">${ICONS.videoCam}</span>
+              <strong>Video</strong>
+              <small>Tối đa 60s</small>
+            </button>
+          </div>
         </div>
+
+        <div class="twin-create-section">
+          <div class="twin-create-section-head">
+            <span class="twin-create-section-ico is-perm">${ICONS.gridFeed}</span>
+            <span class="twin-create-section-title">Đăng dạng tin lên Trang chủ</span>
+            <span class="twin-create-section-meta">Hiển thị vĩnh viễn · Video ≤ 60s</span>
+          </div>
+          <div class="twin-create-tile-grid">
+            <button type="button" class="twin-create-tile" data-create-kind="feed-text">
+              <span class="twin-create-tile-ico is-text">${ICONS.textCard}</span>
+              <strong>Chữ</strong>
+              <small>Vĩnh viễn</small>
+            </button>
+            <button type="button" class="twin-create-tile" data-create-kind="feed-image">
+              <span class="twin-create-tile-ico is-photo">${ICONS.photo}</span>
+              <strong>Ảnh</strong>
+              <small>Vĩnh viễn</small>
+            </button>
+            <button type="button" class="twin-create-tile" data-create-kind="feed-video">
+              <span class="twin-create-tile-ico is-video">${ICONS.videoCam}</span>
+              <strong>Video</strong>
+              <small>≤ 60s · Vĩnh viễn</small>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="twin-create-option twin-create-reels-row" data-create-kind="reels-video">
+          <span class="twin-create-option-ico is-reels">${ICONS.reels}</span>
+          <span class="twin-create-option-text">
+            <strong>Đăng Video Reels</strong>
+            <small>Tải video lên trang Reels toàn màn hình</small>
+          </span>
+        </button>
       </div>
     `;
     sheetBackdrop.addEventListener("click", (e) => {
@@ -724,18 +768,19 @@ export function renderAppChrome() {
     document.body.classList.add("twin-has-pin-rail");
     headerEl.innerHTML = `
       <div class="twin-header-left">
-        <button type="button" id="twin-left-menu-btn" class="twin-icon-btn twin-left-menu-btn" title="Menu trái" aria-label="Mở menu trái">
+        <button type="button" id="twin-left-menu-btn" class="twin-icon-btn twin-left-menu-btn" title="Menu" aria-label="Mở menu">
           ${ICONS.menu}
         </button>
         <a href="./index.html" class="twin-logo" title="Trang chủ Twin" aria-label="Trang chủ Twin">
           <span class="twin-logo-circle" id="twin-brand-circle">T</span>
+          <span class="twin-logo-wordmark">Twin</span>
         </a>
         <div class="twin-search-wrap" id="twin-search-wrap">
           <div class="twin-search-box" id="twin-search-box">
             <button type="button" id="twin-search-trigger" class="twin-search-trigger" aria-label="Mở tìm kiếm" title="Tìm kiếm">
               ${ICONS.search}
             </button>
-            <input id="twin-global-search" type="search" autocomplete="off" placeholder="Tìm kiếm ý tưởng, ghim, thành viên trên Twin..." />
+            <input id="twin-global-search" type="search" autocomplete="off" placeholder="Tìm kiếm ý tưởng, tin, thành viên trên Twin..." />
             <button type="button" id="twin-search-close" class="twin-search-close" aria-label="Đóng tìm kiếm" title="Đóng">✕</button>
           </div>
           <div id="twin-search-dropdown" class="twin-search-dropdown"></div>
@@ -773,7 +818,7 @@ export function renderAppChrome() {
           <a href="./reels.html" class="twin-pin-rail-btn ${page === "reels" ? "active" : ""}" data-tip="Reels" title="Reels" aria-label="Reels">
             ${ICONS.reels}
           </a>
-          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Tạo mới" title="Đăng tin text (60s), tin ảnh (60s) hoặc video" aria-label="Tạo mới">
+          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Tạo mới" title="Tạo Tin 24h hoặc đăng dạng tin lên Trang chủ" aria-label="Tạo nội dung mới">
             ${ICONS.plus}
           </button>
           <a href="./friends.html" class="twin-pin-rail-btn ${page === "friends" ? "active" : ""}" data-tip="Bạn bè" title="Bạn bè" aria-label="Bạn bè">
@@ -901,19 +946,19 @@ export function renderAppChrome() {
     mobileBar.setAttribute("aria-label", "Thanh điều hướng dưới");
     mobileBar.innerHTML = `
       <a href="./index.html" class="twin-mobile-tab ${page === "home" ? "active" : ""}" title="Trang chủ">${ICONS.home}<span>Trang chủ</span></a>
-      <a href="./friends.html" class="twin-mobile-tab ${page === "friends" ? "active" : ""}" title="Bạn bè">${ICONS.friends}<span>Bạn bè</span></a>
-      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create" title="Đăng tin text (60s), tin ảnh (60s) hoặc video" aria-label="Đăng tin text (60s), tin ảnh (60s) hoặc video">
+      <a href="./reels.html" class="twin-mobile-tab ${page === "reels" ? "active" : ""}" title="Reels">${ICONS.reels}<span>Reels</span></a>
+      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create" title="Tạo Tin 24h hoặc đăng lên Trang chủ" aria-label="Tạo Tin 24h hoặc đăng lên Trang chủ">
         <span class="twin-mobile-create-pill">${ICONS.plus}</span>
         <span>Đăng</span>
       </button>
-      <button type="button" id="twin-mobile-notif-btn" class="twin-mobile-tab ${page === "messages" ? "active" : ""}" title="Thông báo &amp; Tin nhắn" aria-label="Thông báo và Tin nhắn">
+      <button type="button" id="twin-mobile-notif-btn" class="twin-mobile-tab ${page === "messages" ? "active" : ""}" title="Thông báo" aria-label="Thông báo">
         ${ICONS.bell}
         <span class="twin-badge twin-mobile-badge" id="twin-mobile-notif-badge" style="display:none">0</span>
         <span>Thông báo</span>
       </button>
-      <a href="./profile.html" id="twin-mobile-profile-tab" class="twin-mobile-tab ${page === "profile" ? "active" : ""}" title="Trang cá nhân">
+      <a href="./profile.html" id="twin-mobile-profile-tab" class="twin-mobile-tab ${page === "profile" ? "active" : ""}" title="Cá nhân">
         <span id="twin-mobile-profile-ico" class="twin-mobile-profile-ico">${ICONS.user}</span>
-        <span>Trang cá nhân</span>
+        <span>Cá nhân</span>
       </a>
     `;
     document.body.appendChild(mobileBar);
@@ -2479,10 +2524,10 @@ export function openHelpModal(initialTab = "guide") {
         <!-- TAB 1: CÁCH SỬ DỤNG -->
         <div class="twin-settings-panel ${initialTab === "guide" ? "active" : ""}" data-hpanel="guide">
           <div class="twin-help-card">
-            <h3>1. Đăng tin text (60s), Tin ảnh (60s) &amp; Video</h3>
+            <h3>1. Tạo Tin 24 giờ &amp; Đăng dạng tin lên Trang chủ</h3>
             <ul class="twin-help-list">
-              <li>Nhấn nút <strong>+</strong> trên thanh điều hướng để chọn <strong>Đăng tin text (60s)</strong>, <strong>Đăng tin ảnh (60s)</strong> hoặc <strong>Đăng Video</strong>.</li>
-              <li><strong>Tin text &amp; Tin ảnh:</strong> Hiển thị tối đa 60 giây trên thanh Tin, hỗ trợ chọn màu nền nổi bật hoặc tải ảnh trực tiếp.</li>
+              <li>Nhấn nút <strong>+</strong> trên thanh điều hướng để chọn <strong>Tạo Tin (hiển thị 24 giờ)</strong> hoặc <strong>Đăng dạng tin lên Trang chủ (hiển thị vĩnh viễn)</strong>.</li>
+              <li>Hỗ trợ đầy đủ 3 định dạng: <strong>Chữ</strong> (nền màu gradient), <strong>Ảnh</strong> và <strong>Video tối đa 60 giây</strong>.</li>
               <li><strong>Video Reels:</strong> Tải video lên trang <strong>Reels</strong> toàn màn hình để chia sẻ với cộng đồng.</li>
             </ul>
           </div>

@@ -9580,6 +9580,673 @@ body.page-messages {
   display: none !important;
 }
 
+/* ==========================================================================
+   V13 POLISH:
+   - 2-Column Staggered Home Feed (Column 2 offset = 1/2 of 16:9 video height)
+   - Vertical/Portrait Videos constrained to 16:9 inside feed cards
+   - Author Header moved above Media/Content on Pin Cards
+   - Compact Auto-Expanding Text Story Stage & Permanent Story Cards
+   - Dual-Mode Create Sheet (Tin 24h vs Trang chủ Vĩnh viễn)
+   - Desktop & Mobile Layout, Icon & Touch Ergonomics Alignment
+   ========================================================================== */
+
+/* 1. Trang chủ 2 cột so le nhau với độ lệch đúng 1/2 chiều cao video 16:9 */
+.twin-pin-board {
+  max-width: 1060px;
+}
+
+#twin-feed.twin-pin-masonry {
+  column-count: initial !important;
+  column-gap: initial !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  align-items: start;
+}
+
+#twin-feed.twin-pin-masonry > .twin-pin-empty-card,
+#twin-feed.twin-pin-masonry > .twin-card:not(.twin-pin-card) {
+  grid-column: 1 / -1;
+}
+
+#twin-feed.twin-pin-masonry .twin-masonry-col {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 16:9 video height = 56.25% of column width -> 1/2 height = 28.125% of column width */
+#twin-feed.twin-pin-masonry .twin-masonry-col.is-col-2 {
+  padding-top: 28.125%;
+}
+
+#twin-feed.twin-pin-masonry .twin-pin-card {
+  display: block;
+  width: 100%;
+  margin: 0 0 22px !important;
+}
+
+/* 2. Ép video (kể cả video dạng dọc) xuống chuẩn tỉ lệ 16:9 trong thẻ bài viết */
+.twin-pin-media-video .twin-post-video-wrap,
+.twin-pin-media-video .twin-post-video-wrap.is-portrait,
+.twin-pin-media-video .twin-post-video-wrap.is-short,
+.twin-pin-media-video .twin-post-video-wrap.is-landscape {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 16px !important;
+  border: none !important;
+  background: #000000 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.twin-pin-media-video .twin-post-video-wrap .twin-post-video,
+.twin-pin-media-video .twin-post-video-wrap.is-portrait .twin-post-video,
+.twin-pin-media-video .twin-post-video-wrap.is-short .twin-post-video,
+.twin-pin-media-video .twin-post-video-wrap.is-landscape .twin-post-video {
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #000000;
+  border-radius: 0;
+}
+
+/* 3. Ô tên tác giả chuyển lên trên cùng của thẻ Pin */
+.twin-pin-card-head {
+  padding: 2px 4px 8px;
+}
+
+.twin-pin-card-head .twin-post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.twin-pin-card-head .twin-post-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.twin-pin-card-head .twin-post-author .twin-avatar {
+  width: 30px !important;
+  height: 30px !important;
+  flex-shrink: 0;
+}
+
+.twin-pin-card-head .twin-post-author-name {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twin-pin-card-head .twin-post-meta {
+  font-size: 11.5px;
+  color: var(--text-3);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twin-pin-card-head .twin-post-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+}
+.twin-pin-card:hover .twin-pin-card-head .twin-post-tools {
+  opacity: 1;
+}
+
+/* 4. Thẻ Tin chữ Vĩnh viễn trên Trang chủ (gọn ban đầu, tự mở rộng theo nội dung) */
+.twin-pin-story-stage {
+  min-height: 132px;
+  height: auto;
+  padding: 12px 16px 22px;
+  border: none !important;
+  border-radius: 16px;
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: var(--shadow-xs);
+}
+
+.twin-pin-story-stage .twin-pin-text-stage-top {
+  margin-bottom: 0;
+}
+
+.twin-pin-story-text {
+  color: #ffffff;
+  text-align: center;
+  font-size: 17px;
+  line-height: 1.48;
+  word-break: break-word;
+  white-space: pre-wrap;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.24);
+  padding: 6px 4px 10px;
+}
+
+.twin-pin-story-text a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+/* 5. Modal Tạo Tin 24h & Đăng dạng tin Trang chủ (Vĩnh viễn) */
+.twin-cs-modal {
+  max-height: 90dvh;
+  overflow-y: auto;
+}
+
+.twin-cs-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.twin-cs-dest-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 10px;
+}
+
+.twin-cs-dest-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  background: transparent;
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+  white-space: nowrap;
+}
+
+.twin-cs-dest-btn:hover {
+  color: var(--text);
+}
+
+.twin-cs-dest-btn.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+
+[data-theme="dark"] .twin-cs-dest-btn.active {
+  background: #1f1f1f;
+  color: #ff4d67;
+}
+
+.twin-cs-type-tabs .twin-seg-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+/* Ô xem trước Tin chữ: bé gọn ban đầu, càng nhập nhiều nội dung càng mở rộng */
+.twin-story-stage.twin-story-stage-auto {
+  width: 100% !important;
+  max-width: 100% !important;
+  aspect-ratio: auto !important;
+  height: auto !important;
+  min-height: 108px !important;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 20px 18px !important;
+  margin: 0 0 10px !important;
+  border-radius: 16px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 19px;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  word-break: break-word;
+  transition: min-height 180ms ease, font-size 160ms ease, padding 160ms ease;
+}
+
+.twin-story-stage.twin-story-stage-auto.is-placeholder {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 16.5px;
+}
+
+.twin-story-stage.twin-story-stage-auto.is-medium {
+  font-size: 16.5px;
+  padding: 22px 18px !important;
+}
+
+.twin-story-stage.twin-story-stage-auto.is-long {
+  font-size: 14.5px;
+  align-items: flex-start;
+  text-align: left;
+  padding: 18px 16px !important;
+}
+
+.twin-cs-auto-textarea {
+  min-height: 62px !important;
+  max-height: 180px;
+  resize: none;
+  overflow-y: auto;
+}
+
+.twin-story-preview-compact {
+  position: relative;
+  width: 100%;
+  max-height: 290px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #000000;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.twin-story-preview-compact .twin-story-preview-media {
+  width: 100%;
+  max-height: 290px;
+  object-fit: contain;
+  display: block;
+}
+
+.twin-cs-footer {
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 6. Dual-Mode Create Sheet (Centered on Desktop, Bottom Sheet on Mobile) */
+.twin-create-sheet-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+.twin-create-section {
+  margin-bottom: 12px;
+}
+
+.twin-create-section-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+
+.twin-create-section-ico {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.twin-create-section-ico.is-24h {
+  background: linear-gradient(135deg, #f97316, #e60023);
+}
+
+.twin-create-section-ico.is-perm {
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+}
+
+.twin-create-section-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.twin-create-section-meta {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--text-3);
+  margin-left: auto;
+}
+
+.twin-create-tile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.twin-create-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 13px 8px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  transition: background 140ms ease, transform 120ms ease, border-color 140ms ease;
+}
+
+.twin-create-tile:hover {
+  background: var(--surface-hover);
+  border-color: var(--border);
+  transform: translateY(-1px);
+}
+
+.twin-create-tile:active {
+  transform: scale(0.97);
+}
+
+.twin-create-tile-ico {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+}
+
+.twin-create-tile-ico.is-text {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+}
+
+.twin-create-tile-ico.is-photo {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+.twin-create-tile-ico.is-video {
+  background: linear-gradient(135deg, #e60023, #c026d3);
+}
+
+.twin-create-tile strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.twin-create-tile small {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.2;
+}
+
+.twin-create-reels-row {
+  margin-top: 4px;
+}
+
+.twin-create-option-ico.is-reels {
+  background: linear-gradient(135deg, #111111, #374151);
+}
+
+[data-theme="dark"] .twin-create-tile {
+  background: #141414;
+  border-color: #242424;
+}
+[data-theme="dark"] .twin-create-tile:hover {
+  background: #1e1e1e;
+}
+
+@media (min-width: 768px) {
+  .twin-create-sheet-backdrop {
+    align-items: center;
+    padding: 20px;
+  }
+  .twin-create-sheet {
+    max-width: 460px;
+    border-radius: 22px;
+    border: 1px solid var(--border);
+    padding: 18px 20px 20px;
+    transform: translateY(14px) scale(0.97);
+  }
+  .twin-create-sheet-backdrop.open .twin-create-sheet {
+    transform: translateY(0) scale(1);
+  }
+  .twin-create-sheet-handle {
+    display: none;
+  }
+}
+
+/* 7. Căn chỉnh bố cục, thanh điều hướng & icon chuẩn Desktop và Mobile */
+.twin-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.twin-logo-wordmark {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1;
+}
+
+@media (min-width: 1024px) {
+  .twin-pin-rail-btn {
+    width: 44px;
+    height: 44px;
+  }
+  .twin-pin-rail-btn svg {
+    width: 20px;
+    height: 20px;
+  }
+  body.twin-has-pin-rail .twin-search-box {
+    height: 44px;
+  }
+  body.twin-has-pin-rail .twin-header-right .twin-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .twin-header {
+    height: 56px !important;
+    min-height: 56px !important;
+    padding: 0 12px !important;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .twin-header-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .twin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .twin-left-menu-btn,
+  .twin-mobile-search-btn {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+  }
+  .twin-mobile-bar {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    height: calc(60px + env(safe-area-inset-bottom, 0px));
+    padding: 4px 6px env(safe-area-inset-bottom, 0px);
+  }
+  .twin-mobile-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 0;
+    padding: 4px 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.1;
+  }
+  .twin-mobile-tab svg {
+    width: 21px;
+    height: 21px;
+  }
+  .twin-mobile-create-pill {
+    width: 44px;
+    height: 30px;
+    border-radius: 999px;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 3px 10px rgba(230, 0, 35, 0.28);
+  }
+  .twin-mobile-create-pill svg {
+    width: 18px;
+    height: 18px;
+  }
+  .twin-mobile-profile-avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .twin-pin-main {
+    padding-top: 10px !important;
+    padding-bottom: 84px !important;
+  }
+}
+
+@media (max-width: 767px) {
+  #twin-feed.twin-pin-masonry {
+    gap: 12px;
+  }
+  #twin-feed.twin-pin-masonry .twin-pin-card {
+    margin-bottom: 16px !important;
+  }
+}
+
+@media (max-width: 599px) {
+  #twin-feed.twin-pin-masonry {
+    gap: 10px;
+  }
+  #twin-feed.twin-pin-masonry .twin-pin-card {
+    margin-bottom: 14px !important;
+  }
+  .twin-pin-card-head {
+    padding: 0 2px 6px;
+  }
+  .twin-pin-card-head .twin-post-author {
+    gap: 6px;
+  }
+  .twin-pin-card-head .twin-post-author .twin-avatar {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .twin-pin-card-head .twin-post-author-name {
+    font-size: 11.5px;
+  }
+  .twin-pin-card-head .twin-post-meta {
+    font-size: 10px;
+  }
+  .twin-pin-card-head .twin-post-tools .twin-icon-btn {
+    width: 24px !important;
+    height: 24px !important;
+  }
+  .twin-pin-card-head .twin-post-tools svg {
+    width: 13px;
+    height: 13px;
+  }
+  .twin-pin-media,
+  .twin-pin-media-video .twin-post-video-wrap,
+  .twin-pin-text-stage,
+  .twin-pin-story-stage {
+    border-radius: 13px !important;
+  }
+  .twin-pin-details {
+    padding: 6px 2px 2px;
+  }
+  .twin-pin-details .twin-post-actions.twin-post-actions-inline {
+    gap: 0;
+  }
+  .twin-pin-details .twin-action-btn {
+    padding: 4px 3px !important;
+    font-size: 10.5px;
+    gap: 2px;
+    min-height: 28px;
+  }
+  .twin-pin-details .twin-action-ico svg {
+    width: 14px;
+    height: 14px;
+  }
+  .twin-pin-story-stage {
+    min-height: 108px;
+    padding: 10px 10px 14px;
+  }
+  .twin-pin-story-text {
+    font-size: 13.5px;
+    line-height: 1.4;
+    padding: 4px 2px 6px;
+  }
+  .twin-cs-dest-btn {
+    font-size: 12px;
+    padding: 0 6px;
+    gap: 4px;
+  }
+  .twin-cs-type-tabs .twin-seg-tab {
+    font-size: 12px;
+    gap: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  .twin-create-section-meta {
+    margin-left: 0;
+    width: 100%;
+    padding-left: 31px;
+  }
+}
+
+
 
 
 
