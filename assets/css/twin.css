@@ -1,82 +1,83 @@
 /* ==========================================================================
-   TWIN SOCIAL NETWORK — Latest Instagram Design System
-   Crisp Solid Surfaces, True OLED Dark Mode, Signature Story Gradient Rings
-   Android & iOS Touch-First Ergonomics + Edge-to-Edge Mobile Profile & Feed
+   TWIN SOCIAL NETWORK — Pinterest Visual Discovery Design System
+   Pure Crisp Canvas, Signature Pinterest Crimson (#E60023), Slim Icon Rail,
+   Responsive Multi-Column Masonry Pin Boards & Touch-First Ergonomics
 ========================================================================== */
 
 :root,
 [data-theme="light"] {
-  --primary: #0095f6;
-  --primary-hover: #1877f2;
-  --primary-soft: rgba(0, 149, 246, 0.12);
+  --primary: #e60023;
+  --primary-hover: #ad081b;
+  --primary-soft: rgba(230, 0, 35, 0.1);
   --on-primary: #ffffff;
-  --ig-gradient: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 52%, #962fbf 78%, #4f5bd5 100%);
-  --ig-heart: #ff3040;
+  --ig-gradient: linear-gradient(135deg, #e60023 0%, #ff4d4f 55%, #ff8a65 100%);
+  --ig-heart: #e60023;
 
-  --bg: #f6f7f9;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-2: #eef0f4;
+  --surface-2: #f1f1f1;
   --surface-elevated: #ffffff;
-  --surface-hover: #e3e7ef;
-  --surface-subtle: #f8f9fb;
+  --surface-hover: #e2e2e2;
+  --surface-subtle: #f7f7f7;
   --surface-solid: #ffffff;
 
-  --border: #e2e5ec;
-  --border-subtle: #eef0f4;
-  --border-strong: #cdd3de;
+  --border: #ebebeb;
+  --border-subtle: #f2f2f2;
+  --border-strong: #d6d6d6;
 
-  --text: #0f1419;
-  --text-2: #272c33;
-  --text-3: #687385;
-  --danger: #ed4956;
-  --success: #1cd14f;
-  --warning: #f59e0b;
+  --text: #111111;
+  --text-2: #2b2b2b;
+  --text-3: #6e6e6e;
+  --danger: #cc0000;
+  --success: #00875a;
+  --warning: #d97706;
 
-  --shadow-xs: 0 1px 3px rgba(15, 23, 42, 0.05);
-  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.07);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.1);
-  --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+  --shadow-xs: 0 1px 2px rgba(17, 17, 17, 0.05);
+  --shadow-sm: 0 2px 10px rgba(17, 17, 17, 0.07);
+  --shadow-md: 0 8px 24px rgba(17, 17, 17, 0.1);
+  --shadow-lg: 0 16px 40px rgba(17, 17, 17, 0.16);
 
-  --radius-sm: 10px;
-  --radius: 14px;
-  --radius-lg: 18px;
+  --radius-sm: 12px;
+  --radius: 16px;
+  --radius-lg: 24px;
   --radius-pill: 999px;
-  --header-h: 56px;
-  --mobile-bar-h: 54px;
+  --header-h: 68px;
+  --pin-rail-w: 72px;
+  --mobile-bar-h: 56px;
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Be Vietnam Pro", "Segoe UI", sans-serif;
   --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Be Vietnam Pro", sans-serif;
 }
 
 :root[data-theme="dark"],
 [data-theme="dark"] {
-  --primary: #38a5ff;
-  --primary-hover: #60b8ff;
-  --primary-soft: rgba(56, 165, 255, 0.18);
+  --primary: #e60023;
+  --primary-hover: #ff2b4a;
+  --primary-soft: rgba(230, 0, 35, 0.22);
   --on-primary: #ffffff;
 
-  --bg: #000000;
-  --surface: #0a0a0a;
-  --surface-2: #161616;
-  --surface-elevated: #121212;
-  --surface-hover: #1f1f1f;
-  --surface-subtle: #050505;
-  --surface-solid: #0a0a0a;
+  --bg: #0f0f0f;
+  --surface: #181818;
+  --surface-2: #262626;
+  --surface-elevated: #202020;
+  --surface-hover: #323232;
+  --surface-subtle: #151515;
+  --surface-solid: #181818;
 
-  --border: #222222;
-  --border-subtle: #181818;
-  --border-strong: #333333;
+  --border: #2a2a2a;
+  --border-subtle: #212121;
+  --border-strong: #3d3d3d;
 
-  --text: #ffffff;
-  --text-2: #e5e5e5;
-  --text-3: #8e8e8e;
+  --text: #f9f9f9;
+  --text-2: #e2e2e2;
+  --text-3: #a3a3a3;
   --danger: #ff5c6a;
   --success: #34d399;
   --warning: #fbbf24;
 
-  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.7);
-  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.78);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.86);
-  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.94);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.65);
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.72);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.82);
+  --shadow-lg: 0 18px 46px rgba(0, 0, 0, 0.9);
 }
 
 /* Web Preference Modes */
@@ -8627,6 +8628,930 @@ body.page-messages {
 .twin-cmt-delete-btn:hover {
   color: var(--danger);
 }
+
+/* ==========================================================================
+   PINTEREST VISUAL DISCOVERY DESIGN SYSTEM (V12)
+   Slim Desktop Icon Rail · Search-First Top Header · Category Bar
+   Responsive Multi-Column Masonry Pin Grid · Hover Save Overlay · Slide Drawer
+========================================================================== */
+
+/* ---- Global Brand & Pill Button Polish ---- */
+.twin-logo-circle {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+  box-shadow: 0 2px 8px rgba(230, 0, 35, 0.24) !important;
+}
+
+.twin-btn {
+  border-radius: 999px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.twin-btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.twin-btn-primary:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.twin-btn-secondary {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: transparent;
+}
+.twin-btn-secondary:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.twin-mobile-create-pill {
+  background: var(--primary) !important;
+  color: #ffffff !important;
+}
+
+/* ---- Desktop Slim Left Icon Rail (72px, Pinterest-style) ---- */
+.twin-pin-rail {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .twin-pin-rail {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--pin-rail-w, 72px);
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    z-index: 1010;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0 18px;
+  }
+
+  .twin-pin-rail-top,
+  .twin-pin-rail-bottom {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .twin-pin-rail-brand {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    margin-bottom: 6px;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+  .twin-pin-rail-brand:hover {
+    background: var(--surface-2);
+    transform: scale(1.04);
+  }
+  .twin-pin-brand-dot {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #e60023;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 18px;
+    display: grid;
+    place-items: center;
+    letter-spacing: -0.04em;
+    box-shadow: 0 2px 10px rgba(230, 0, 35, 0.28);
+  }
+
+  .twin-pin-rail-btn {
+    position: relative;
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: var(--text);
+    background: transparent;
+    transition: background 150ms ease, color 150ms ease, transform 140ms ease;
+  }
+  .twin-pin-rail-btn:hover {
+    background: var(--surface-2);
+  }
+  .twin-pin-rail-btn:active {
+    transform: scale(0.94);
+  }
+  .twin-pin-rail-btn.active {
+    background: #111111;
+    color: #ffffff;
+  }
+  [data-theme="dark"] .twin-pin-rail-btn.active {
+    background: #ffffff;
+    color: #111111;
+  }
+  .twin-pin-rail-btn.twin-pin-rail-create {
+    color: var(--primary);
+    background: var(--primary-soft);
+  }
+  .twin-pin-rail-btn.twin-pin-rail-create:hover {
+    background: var(--primary);
+    color: #ffffff;
+  }
+
+  /* Crisp hover tooltip to the right of icon rail */
+  .twin-pin-rail-btn[data-tip]::after {
+    content: attr(data-tip);
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+    transform: translateY(-50%) translateX(-4px);
+    background: #111111;
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 140ms ease, transform 140ms ease;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    z-index: 1050;
+  }
+  [data-theme="dark"] .twin-pin-rail-btn[data-tip]::after {
+    background: #ffffff;
+    color: #111111;
+  }
+  .twin-pin-rail-btn[data-tip]:hover::after,
+  .twin-pin-rail-btn[data-tip]:focus-visible::after {
+    opacity: 1;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  .twin-rail-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    min-width: 17px;
+    height: 17px;
+    font-size: 10px;
+    padding: 0 4px;
+  }
+
+  /* Offset sticky header & main canvas to the right of the 72px icon rail */
+  body.twin-has-pin-rail .twin-header {
+    margin-left: var(--pin-rail-w, 72px);
+    width: calc(100% - var(--pin-rail-w, 72px));
+    padding: 0 24px;
+    min-height: var(--header-h);
+    height: var(--header-h);
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  [data-theme="dark"] body.twin-has-pin-rail .twin-header {
+    background: rgba(15, 15, 15, 0.94);
+  }
+
+  body.twin-has-pin-rail .twin-header .twin-logo,
+  body.twin-has-pin-rail .twin-header .twin-left-menu-btn {
+    display: none !important;
+  }
+
+  body.twin-has-pin-rail .twin-header-left {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  body.twin-has-pin-rail .twin-search-wrap {
+    flex: 1 1 auto;
+    max-width: none !important;
+    width: 100%;
+  }
+
+  body.twin-has-pin-rail .twin-search-box {
+    width: 100% !important;
+    height: 46px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    border: 2px solid transparent;
+    padding: 0 14px;
+    transition: background 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+  }
+  body.twin-has-pin-rail .twin-search-box:hover {
+    background: var(--surface-hover);
+  }
+  body.twin-has-pin-rail .twin-search-box:focus-within {
+    background: var(--surface);
+    border-color: var(--text);
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.08);
+  }
+  [data-theme="dark"] body.twin-has-pin-rail .twin-search-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.14);
+  }
+  body.twin-has-pin-rail #twin-global-search {
+    font-size: 14.5px;
+    font-weight: 500;
+  }
+  body.twin-has-pin-rail .twin-search-dropdown {
+    width: 100%;
+    max-width: 680px;
+  }
+
+  body.twin-has-pin-rail .twin-nav-center {
+    position: static !important;
+    transform: none !important;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  body.twin-has-pin-rail .twin-nav-tab {
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    border-bottom: none !important;
+  }
+  body.twin-has-pin-rail .twin-nav-tab::after {
+    display: none !important;
+  }
+  body.twin-has-pin-rail .twin-nav-tab:hover {
+    background: var(--surface-2);
+  }
+  body.twin-has-pin-rail .twin-nav-tab.active {
+    background: #111111;
+    color: #ffffff;
+  }
+  [data-theme="dark"] body.twin-has-pin-rail .twin-nav-tab.active {
+    background: #ffffff;
+    color: #111111;
+  }
+
+  body.twin-has-pin-rail .twin-header-right {
+    flex: 0 0 auto;
+    gap: 8px;
+  }
+
+  body.twin-has-pin-rail .twin-main {
+    margin-left: var(--pin-rail-w, 72px);
+    width: calc(100% - var(--pin-rail-w, 72px));
+    max-width: none !important;
+    padding: 16px 24px 48px;
+  }
+
+  body.twin-has-pin-rail .twin-main:not(.twin-pin-main) > * {
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+/* ---- Pinterest Main Board & Category Filter Bar ---- */
+.twin-pin-main {
+  max-width: none !important;
+}
+
+.twin-pin-board {
+  width: 100%;
+  max-width: 1760px;
+  margin: 0 auto;
+}
+
+.twin-pin-cats-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  padding-bottom: 6px;
+}
+
+.twin-pin-cats {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 2px 0;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.twin-pin-cats::-webkit-scrollbar {
+  display: none;
+}
+
+.twin-pin-cat-tab {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-2);
+  background: transparent;
+  white-space: nowrap;
+  transition: background 150ms ease, color 150ms ease;
+}
+.twin-pin-cat-tab:hover {
+  background: var(--surface-2);
+  color: var(--text);
+}
+.twin-pin-cat-tab.active {
+  color: var(--text);
+  background: transparent;
+}
+.twin-pin-cat-tab.active::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 1px;
+  height: 3px;
+  border-radius: 999px;
+  background: var(--text);
+}
+
+.twin-pin-cats-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.twin-pin-cats-actions .twin-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  height: 38px;
+  padding: 0 15px;
+}
+
+/* ---- Stories Strip & Centered Composer on Pinterest Board ---- */
+.twin-pin-stories {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 4px 2px 12px !important;
+  margin-bottom: 8px !important;
+}
+
+.twin-pin-composer-wrap {
+  max-width: 720px;
+  margin: 0 auto 20px !important;
+  border-radius: 24px !important;
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-xs) !important;
+}
+.twin-pin-composer-wrap.expanded {
+  background: var(--surface) !important;
+  box-shadow: var(--shadow-md) !important;
+  border-color: var(--border-strong) !important;
+}
+
+/* ---- Responsive Multi-Column Pinterest Masonry Grid ---- */
+.twin-pin-masonry {
+  column-count: 5;
+  column-gap: 16px;
+  width: 100%;
+}
+
+@media (max-width: 1519px) {
+  .twin-pin-masonry {
+    column-count: 4;
+    column-gap: 16px;
+  }
+}
+
+@media (max-width: 1199px) {
+  .twin-pin-masonry {
+    column-count: 3;
+    column-gap: 14px;
+  }
+}
+
+@media (max-width: 859px) {
+  .twin-pin-masonry {
+    column-count: 2;
+    column-gap: 12px;
+  }
+}
+
+@media (max-width: 419px) {
+  .twin-pin-masonry {
+    column-count: 1;
+    column-gap: 0;
+  }
+}
+
+/* Profile masonry adapts to the narrower column next to profile intro card */
+.twin-pin-masonry-profile {
+  column-count: 3;
+  column-gap: 14px;
+}
+@media (max-width: 1280px) {
+  .twin-pin-masonry-profile {
+    column-count: 2;
+    column-gap: 12px;
+  }
+}
+@media (max-width: 600px) {
+  .twin-pin-masonry-profile {
+    column-count: 2;
+    column-gap: 10px;
+  }
+}
+@media (max-width: 419px) {
+  .twin-pin-masonry-profile {
+    column-count: 1;
+  }
+}
+
+.twin-pin-masonry > .twin-pin-empty-card,
+.twin-pin-masonry > .twin-card:not(.twin-pin-card) {
+  column-span: all;
+  max-width: 480px;
+  margin: 28px auto;
+  border-radius: 20px;
+}
+
+/* ---- Authentic Pinterest Pin Card ---- */
+.twin-pin-masonry .twin-pin-card {
+  display: inline-block;
+  width: 100%;
+  break-inside: avoid;
+  -webkit-column-break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 0 0 20px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 16px !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  position: relative;
+  vertical-align: top;
+}
+
+.twin-pin-masonry .twin-pin-card:hover,
+.twin-pin-masonry .twin-pin-card:focus-within {
+  z-index: 25;
+}
+.twin-pin-masonry .twin-pin-card:has(.twin-react-wrap:hover),
+.twin-pin-masonry .twin-pin-card:has(.twin-react-wrap.open) {
+  z-index: 80;
+}
+
+/* Media Container (Image / Album / Video) */
+.twin-pin-media {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface-2);
+  isolation: isolate;
+}
+
+.twin-pin-media .twin-post-image {
+  width: 100% !important;
+  max-height: none !important;
+  height: auto !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+  object-fit: cover;
+  display: block;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), filter 180ms ease;
+  cursor: zoom-in;
+}
+
+.twin-pin-media:hover .twin-post-image {
+  transform: scale(1.018);
+  filter: brightness(0.92);
+}
+
+.twin-pin-media .twin-album-post-grid {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  border: none !important;
+}
+
+.twin-pin-media-video .twin-post-video-wrap {
+  margin: 0 !important;
+  border-radius: 16px !important;
+  border: none !important;
+}
+
+/* Pinterest Hover Scrim & Save CTA Overlay */
+.twin-pin-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.36) 0%,
+    rgba(0, 0, 0, 0.02) 38%,
+    rgba(0, 0, 0, 0.02) 64%,
+    rgba(0, 0, 0, 0.42) 100%
+  );
+  opacity: 0;
+  transition: opacity 160ms ease;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.twin-pin-media:hover .twin-pin-overlay,
+.twin-pin-media:focus-within .twin-pin-overlay {
+  opacity: 1;
+}
+
+.twin-pin-overlay-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.twin-pin-overlay-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.twin-pin-float-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.72);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.twin-pin-save-cta {
+  pointer-events: auto;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #e60023;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24);
+  transition: background 140ms ease, transform 140ms ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.twin-pin-save-cta:hover {
+  background: #ad081b;
+  transform: scale(1.03);
+}
+.twin-pin-save-cta:active {
+  transform: scale(0.96);
+}
+.twin-pin-save-cta.is-saved {
+  background: #111111;
+  color: #ffffff;
+}
+.twin-pin-save-cta.is-saved:hover {
+  background: #2b2b2b;
+}
+
+.twin-pin-media-video .twin-pin-save-cta {
+  height: 28px;
+  padding: 0 12px;
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.twin-pin-overlay-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.twin-pin-circle-btn {
+  pointer-events: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  transition: background 140ms ease, transform 140ms ease;
+}
+.twin-pin-circle-btn:hover {
+  background: #ffffff;
+  transform: scale(1.06);
+}
+.twin-pin-circle-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Text-Only / Editorial Pin Surface */
+.twin-pin-text-stage {
+  position: relative;
+  border-radius: 16px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  padding: 14px 16px 16px;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.twin-pin-text-stage:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+[data-theme="dark"] .twin-pin-text-stage {
+  background: var(--surface);
+}
+
+.twin-pin-text-stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  min-height: 28px;
+}
+.twin-pin-text-stage-top .twin-pin-banner {
+  margin: 0 !important;
+  padding: 4px 9px !important;
+  border-radius: 999px;
+  font-size: 11.5px;
+}
+.twin-pin-text-stage-top .twin-pin-save-cta {
+  height: 30px;
+  padding: 0 13px;
+  font-size: 12.5px;
+  opacity: 0;
+  transition: opacity 150ms ease, background 140ms ease, transform 140ms ease;
+}
+.twin-pin-text-stage:hover .twin-pin-save-cta,
+.twin-pin-text-stage:focus-within .twin-pin-save-cta,
+.twin-pin-text-stage .twin-pin-save-cta.is-saved {
+  opacity: 1;
+}
+.twin-pin-text-stage .twin-post-body {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--text);
+  margin: 0 !important;
+}
+
+/* Below-Media Pin Details (Caption, Author, Compact Actions, Expandable Comments) */
+.twin-pin-details {
+  padding: 8px 4px 2px;
+}
+
+.twin-pin-details > .twin-post-body,
+.twin-pin-details > .twin-post-body-wrap {
+  margin: 0 0 6px !important;
+}
+
+.twin-pin-details > .twin-post-body,
+.twin-pin-details > .twin-post-body-wrap .twin-post-body {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.twin-pin-details .twin-post-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+}
+
+.twin-pin-details .twin-post-author {
+  gap: 8px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.twin-pin-details .twin-post-author .twin-avatar {
+  width: 26px !important;
+  height: 26px !important;
+  flex-shrink: 0;
+}
+
+.twin-pin-details .twin-post-author-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twin-pin-details .twin-post-meta {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.twin-pin-details .twin-post-tools {
+  gap: 2px;
+  opacity: 0.72;
+  transition: opacity 150ms ease;
+}
+.twin-pin-card:hover .twin-post-tools {
+  opacity: 1;
+}
+
+/* Compact Pinterest Pin Action Strip */
+.twin-pin-details .twin-post-actions.twin-post-actions-inline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  margin: 4px 0 0 !important;
+  padding: 4px 0 0 !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  border-bottom: none !important;
+}
+
+.twin-pin-details .twin-action-btn {
+  padding: 5px 8px !important;
+  border-radius: 999px !important;
+  font-size: 12px;
+  gap: 4px;
+  min-height: 30px;
+}
+.twin-pin-details .twin-action-btn:hover {
+  background: var(--surface-2);
+}
+.twin-pin-details .twin-action-ico svg {
+  width: 16px;
+  height: 16px;
+}
+
+.twin-pin-details .twin-react-picker {
+  left: 0;
+  transform: none;
+}
+
+/* Expandable Comments Drawer inside Pin Card */
+.twin-pin-details .twin-comments {
+  margin-top: 8px;
+  padding: 10px 10px 8px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+/* Touch devices: show subtle Save badge cleanly on images */
+@media (hover: none) {
+  .twin-pin-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.24) 0%, transparent 45%, transparent 100%);
+  }
+  .twin-pin-overlay-bottom {
+    display: none;
+  }
+  .twin-pin-save-cta {
+    height: 30px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+  .twin-pin-text-stage-top .twin-pin-save-cta {
+    opacity: 1;
+  }
+}
+
+/* ---- Slide-Over Community & Contacts Drawer ---- */
+.twin-community-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.36);
+  backdrop-filter: blur(2px);
+  z-index: 1110;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+}
+.twin-community-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.twin-community-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 336px;
+  max-width: 90vw;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  box-shadow: -12px 0 36px rgba(0, 0, 0, 0.14);
+  z-index: 1120;
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.twin-community-drawer.open {
+  transform: translateX(0);
+}
+
+.twin-community-drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.twin-community-drawer-head h3 {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.twin-community-drawer-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ---- Mobile & Tablet Refinements for Pinterest Layout ---- */
+@media (max-width: 1023px) {
+  .twin-pin-main {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+  .twin-pin-cats-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .twin-pin-cats-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+  .twin-pin-cats-actions .twin-btn {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 599px) {
+  .twin-pin-masonry .twin-pin-card {
+    margin-bottom: 14px !important;
+  }
+  .twin-pin-media,
+  .twin-pin-text-stage {
+    border-radius: 14px;
+  }
+  .twin-pin-details .twin-action-btn {
+    padding: 4px 5px !important;
+    font-size: 11px;
+  }
+}
+
 
 
 

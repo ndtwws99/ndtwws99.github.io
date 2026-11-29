@@ -1308,8 +1308,12 @@ function buildPostTextContent(post) {
 
 export function renderPostCard(post, currentUser) {
   bindPickerCloser();
+  const postImgs = getPostImages(post);
+  const hasVideo = Boolean(post.videoUrl);
+  const hasMedia = postImgs.length > 0 || hasVideo;
+
   const card = document.createElement("article");
-  card.className = `twin-card ${post.pinned ? "twin-pinned-card" : ""}`;
+  card.className = `twin-card twin-pin-card ${hasMedia ? "has-media" : "is-text-pin"} ${post.pinned ? "twin-pinned-card" : ""}`;
   card.id = `post-${post.id}`;
 
   const reactions = post.reactions || {};
@@ -1353,9 +1357,98 @@ export function renderPostCard(post, currentUser) {
         : `<div class="twin-post-body${textState.isHtml ? " twin-post-html" : ""}">${textState.fullHtml}</div>`
       : "";
 
-  card.innerHTML = `
-    ${isPinned ? `<div class="twin-pin-banner">${SVG.pin}<span>Bài viết đã ghim</span></div>` : ""}
+  const saveOverlayBtnHtml = `
+    <button type="button" class="twin-pin-save-cta btn-save-overlay${isSaved ? " is-saved" : ""}" title="${isSaved ? "Bỏ lưu Ghim" : "Lưu Ghim"}" aria-label="${isSaved ? "Bỏ lưu Ghim" : "Lưu Ghim"}">
+      <span class="pin-save-label">${isSaved ? "Đã lưu" : "Lưu"}</span>
+    </button>
+  `;
 
+  const imageMediaHtml = (() => {
+    if (!postImgs.length) return "";
+    const mediaInner =
+      postImgs.length === 1
+        ? `<img class="twin-post-image twin-post-album-trigger" data-idx="0" src="${escapeHtml(postImgs[0])}" alt="Ảnh bài viết" loading="lazy" />`
+        : (() => {
+            const shown = postImgs.slice(0, 4);
+            const extra = postImgs.length - 4;
+            const cls = `count-${Math.min(postImgs.length, 4)}`;
+            return `
+              <div class="twin-album-post-grid ${cls}">
+                ${shown
+                  .map(
+                    (url, i) => `
+                  <button type="button" class="twin-album-post-item twin-post-album-trigger" data-idx="${i}" aria-label="Xem ảnh ${i + 1}/${postImgs.length}">
+                    <img src="${escapeHtml(url)}" alt="Ảnh ${i + 1}" loading="lazy" />
+                    ${i === 3 && extra > 0 ? `<span class="twin-album-more-badge">+${extra}</span>` : ""}
+                  </button>`
+                  )
+                  .join("")}
+              </div>
+            `;
+          })();
+
+    return `
+      <div class="twin-pin-media">
+        ${mediaInner}
+        <div class="twin-pin-overlay">
+          <div class="twin-pin-overlay-top">
+            <div class="twin-pin-overlay-badges">
+              ${isPinned ? `<span class="twin-pin-float-badge">${SVG.pin}<span>Đã ghim</span></span>` : ""}
+              ${postImgs.length > 1 ? `<span class="twin-pin-float-badge">${postImgs.length} ảnh</span>` : ""}
+            </div>
+            ${saveOverlayBtnHtml}
+          </div>
+          <div class="twin-pin-overlay-bottom">
+            <button type="button" class="twin-pin-circle-btn btn-share-overlay" title="Sao chép liên kết" aria-label="Sao chép liên kết">${SVG.share}</button>
+            <button type="button" class="twin-pin-circle-btn btn-zoom-overlay" title="Xem toàn màn hình" aria-label="Xem toàn màn hình">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+  })();
+
+  const videoMediaHtml = post.videoUrl
+    ? (() => {
+        const poster = post.videoPoster || getVideoPosterUrl(post.videoUrl);
+        const durText = post.videoDuration ? formatDuration(post.videoDuration) : "";
+        const vw = Number(post.videoWidth) || 0;
+        const vh = Number(post.videoHeight) || 0;
+        const initPortrait = vw > 0 && vh > 0 ? vh > vw * 1.05 : false;
+        const initClass = vw > 0 && vh > 0 ? (initPortrait ? " is-portrait" : " is-landscape") : "";
+        const initStyle =
+          vw > 0 && vh > 0
+            ? ` style="--video-ar:${vw} / ${vh};--video-ratio:${(vw / vh).toFixed(4)};"`
+            : "";
+        return `
+          <div class="twin-pin-media twin-pin-media-video">
+            <div class="twin-post-video-wrap${initClass}"${initStyle}>
+              <div class="twin-post-video-top">
+                <span class="twin-post-video-badge">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  <span>Video${durText ? ` · ${escapeHtml(durText)}` : ""}</span>
+                </span>
+                <div style="display:flex;align-items:center;gap:6px;">
+                  <a href="./reels.html?id=${encodeURIComponent(post.id)}" class="twin-post-video-reel-link">Reels</a>
+                  ${saveOverlayBtnHtml}
+                </div>
+              </div>
+              <video
+                class="twin-post-video"
+                src="${escapeHtml(post.videoUrl)}"
+                ${poster ? `poster="${escapeHtml(poster)}"` : ""}
+                controls
+                playsinline
+                preload="metadata"
+              ></video>
+            </div>
+          </div>
+        `;
+      })()
+    : "";
+
+  const headerHtml = `
     <div class="twin-post-header">
       <a href="./profile.html?uid=${encodeURIComponent(post.authorUid)}" class="twin-post-author">
         <img class="twin-avatar" src="${escapeHtml(displayAvatar)}" alt="" />
@@ -1368,136 +1461,98 @@ export function renderPostCard(post, currentUser) {
             ${post.groupName ? `<span style="font-weight:400;color:var(--text-3)"> trong <strong>${escapeHtml(post.groupName)}</strong></span>` : ""}
           </div>
           <div class="twin-post-meta">
-            ${post.pageName ? `Đăng bởi ${escapeHtml(post.authorName)}${renderAdminIconHtml(post.authorUid)} · ` : ""}${formatTime(post.createdAt)}${post.editedAt ? " · Đã chỉnh sửa" : ""} · ${escapeHtml(getStoryPrivacyMeta(post.privacy).label)}
+            ${post.pageName ? `Đăng bởi ${escapeHtml(post.authorName)}${renderAdminIconHtml(post.authorUid)} · ` : ""}${formatTime(post.createdAt)}${post.editedAt ? " · Đã sửa" : ""} · ${escapeHtml(getStoryPrivacyMeta(post.privacy).label)}
           </div>
         </div>
       </a>
       ${
         canManage
           ? `<div class="twin-post-tools">
-              <button class="twin-icon-btn btn-pin-post" style="width:34px;height:34px;color:${isPinned ? "var(--primary)" : "var(--text-3)"};background:${isPinned ? "var(--primary-soft)" : ""};" title="${isPinned ? "Bỏ ghim bài viết" : "Ghim bài viết lên đầu"}">${SVG.pin}</button>
-              <button class="twin-icon-btn btn-edit-post" style="width:34px;height:34px;color:var(--text-3);" title="Chỉnh sửa bài viết">${SVG.edit}</button>
-              <button class="twin-icon-btn btn-del-post" style="width:34px;height:34px;color:var(--text-3);" title="Xóa bài viết">${SVG.trash}</button>
+              <button class="twin-icon-btn btn-pin-post" style="width:30px;height:30px;color:${isPinned ? "var(--primary)" : "var(--text-3)"};background:${isPinned ? "var(--primary-soft)" : ""};" title="${isPinned ? "Bỏ ghim bài viết" : "Ghim bài viết lên đầu"}">${SVG.pin}</button>
+              <button class="twin-icon-btn btn-edit-post" style="width:30px;height:30px;color:var(--text-3);" title="Chỉnh sửa bài viết">${SVG.edit}</button>
+              <button class="twin-icon-btn btn-del-post" style="width:30px;height:30px;color:var(--text-3);" title="Xóa bài viết">${SVG.trash}</button>
             </div>`
           : ""
       }
     </div>
+  `;
 
-    ${bodyHtml}
-    ${(() => {
-      const imgs = getPostImages(post);
-      if (!imgs.length) return "";
-      if (imgs.length === 1) {
-        return `<img class="twin-post-image twin-post-album-trigger" data-idx="0" src="${escapeHtml(imgs[0])}" alt="Ảnh bài viết" loading="lazy" />`;
-      }
-      const shown = imgs.slice(0, 4);
-      const extra = imgs.length - 4;
-      const cls = `count-${Math.min(imgs.length, 4)}`;
-      return `
-        <div class="twin-album-post-grid ${cls}">
-          ${shown
-            .map(
-              (url, i) => `
-            <button type="button" class="twin-album-post-item twin-post-album-trigger" data-idx="${i}" aria-label="Xem ảnh ${i + 1}/${imgs.length}">
-              <img src="${escapeHtml(url)}" alt="Ảnh ${i + 1}" loading="lazy" />
-              ${i === 3 && extra > 0 ? `<span class="twin-album-more-badge">+${extra}</span>` : ""}
-            </button>`
-            )
-            .join("")}
+  const topVisualHtml = hasMedia
+    ? `${imageMediaHtml}${videoMediaHtml}`
+    : `
+      <div class="twin-pin-text-stage">
+        <div class="twin-pin-text-stage-top">
+          ${isPinned ? `<span class="twin-pin-banner">${SVG.pin}<span>Đã ghim</span></span>` : `<span></span>`}
+          ${saveOverlayBtnHtml}
         </div>
-      `;
-    })()}
-    ${
-      post.videoUrl
-        ? (() => {
-            const poster = post.videoPoster || getVideoPosterUrl(post.videoUrl);
-            const durText = post.videoDuration ? formatDuration(post.videoDuration) : "";
-            const vw = Number(post.videoWidth) || 0;
-            const vh = Number(post.videoHeight) || 0;
-            const initPortrait = vw > 0 && vh > 0 ? vh > vw * 1.05 : false;
-            const initClass = vw > 0 && vh > 0 ? (initPortrait ? " is-portrait" : " is-landscape") : "";
-            const initStyle =
-              vw > 0 && vh > 0
-                ? ` style="--video-ar:${vw} / ${vh};--video-ratio:${(vw / vh).toFixed(4)};"`
-                : "";
-            return `
-              <div class="twin-post-video-wrap${initClass}"${initStyle}>
-                <div class="twin-post-video-top">
-                  <span class="twin-post-video-badge">
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                    <span>Video${durText ? ` · ${escapeHtml(durText)}` : ""}</span>
-                  </span>
-                  <a href="./reels.html?id=${encodeURIComponent(post.id)}" class="twin-post-video-reel-link">Xem trong Video</a>
-                </div>
-                <video
-                  class="twin-post-video"
-                  src="${escapeHtml(post.videoUrl)}"
-                  ${poster ? `poster="${escapeHtml(poster)}"` : ""}
-                  controls
-                  playsinline
-                  preload="metadata"
-                ></video>
-              </div>
-            `;
-          })()
-        : ""
-    }
+        ${bodyHtml}
+      </div>
+    `;
 
-    <div class="twin-post-actions twin-post-actions-inline">
-      <div class="twin-react-wrap">
-        <div class="twin-react-picker">
-          ${REACTIONS.map((r) => `<button type="button" class="twin-react-emoji" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`).join("")}
+  card.innerHTML = `
+    ${topVisualHtml}
+
+    <div class="twin-pin-details">
+      ${hasMedia && isPinned && !postImgs.length ? `<div class="twin-pin-banner">${SVG.pin}<span>Bài viết đã ghim</span></div>` : ""}
+      ${hasMedia ? bodyHtml : ""}
+      ${headerHtml}
+
+      <div class="twin-post-actions twin-post-actions-inline">
+        <div class="twin-react-wrap">
+          <div class="twin-react-picker">
+            ${REACTIONS.map((r) => `<button type="button" class="twin-react-emoji" data-react="${r.key}" title="${r.label}" aria-label="${r.label}"><img class="twin-rx-picker-img" src="${r.icon}" alt="${r.label}" draggable="false" /><span class="twin-react-tip">${r.label}</span></button>`).join("")}
+          </div>
+          <button type="button" class="twin-action-btn btn-main-react ${myReactionObj ? "reacted" : ""}"${myReactionObj ? ` style="color:${myReactionObj.color}"` : ""} title="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}" aria-label="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}">
+            <span class="twin-action-ico">${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-rx-active-img") : SVG.like}</span>
+            <span class="twin-action-count post-reacts-count">${formatCompactCount(reactionValues.length)}</span>
+          </button>
         </div>
-        <button type="button" class="twin-action-btn btn-main-react ${myReactionObj ? "reacted" : ""}"${myReactionObj ? ` style="color:${myReactionObj.color}"` : ""} title="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}" aria-label="${myReactionObj ? myReactionObj.label : "Thả cảm xúc"}">
-          <span class="twin-action-ico">${myReactionObj ? renderReactionIcon(myReactionObj.key, "twin-rx-active-img") : SVG.like}</span>
-          <span class="twin-action-count post-reacts-count">${formatCompactCount(reactionValues.length)}</span>
+        <button type="button" class="twin-action-btn btn-toggle-cmt" title="Bình luận" aria-label="Bình luận">
+          <span class="twin-action-ico">${SVG.comment}</span>
+          <span class="twin-action-count post-comments-count">${formatCompactCount(comments.length)}</span>
+        </button>
+        <button type="button" class="twin-action-btn btn-share-post" title="Chia sẻ" aria-label="Chia sẻ">
+          <span class="twin-action-ico">${SVG.share}</span>
+          <span class="twin-action-count post-shares-count">${formatCompactCount(Number(post.sharesCount) || 0)}</span>
+        </button>
+        <button type="button" class="twin-action-btn btn-save-post ${isSaved ? "reacted" : ""}" title="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}" aria-label="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}">
+          <span class="twin-action-ico post-save-ico">${isSaved ? SVG.saveFilled : SVG.save}</span>
+          <span class="twin-action-count post-saves-count">${formatCompactCount(Array.isArray(post.savedBy) ? post.savedBy.length : 0)}</span>
         </button>
       </div>
-      <button type="button" class="twin-action-btn btn-toggle-cmt" title="Bình luận" aria-label="Bình luận">
-        <span class="twin-action-ico">${SVG.comment}</span>
-        <span class="twin-action-count post-comments-count">${formatCompactCount(comments.length)}</span>
-      </button>
-      <button type="button" class="twin-action-btn btn-share-post" title="Chia sẻ" aria-label="Chia sẻ">
-        <span class="twin-action-ico">${SVG.share}</span>
-        <span class="twin-action-count post-shares-count">${formatCompactCount(Number(post.sharesCount) || 0)}</span>
-      </button>
-      <button type="button" class="twin-action-btn btn-save-post ${isSaved ? "reacted" : ""}" title="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}" aria-label="${isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}">
-        <span class="twin-action-ico post-save-ico">${isSaved ? SVG.saveFilled : SVG.save}</span>
-        <span class="twin-action-count post-saves-count">${formatCompactCount(Array.isArray(post.savedBy) ? post.savedBy.length : 0)}</span>
-      </button>
-    </div>
 
-    <div class="twin-comments" style="display:${comments.length ? "block" : "none"}">
-      <div class="twin-comments-list">
-        ${renderCommentThreadHtml(comments, currentUser, { ownerUid: post.authorUid })}
-      </div>
-      ${
-        guest
-          ? `<div class="twin-guest-inline-note">Chế độ Khách chỉ xem bình luận. <a href="./login.html">Đăng nhập</a> để bình luận.</div>`
-          : `<form class="twin-comment-form">
-              <a href="./profile.html" class="twin-cmt-avatar-wrap" title="Trang cá nhân">
-                <img class="twin-avatar twin-cmt-avatar" src="${escapeHtml(currentUser?.avatar || DEFAULT_AVATAR)}" alt="" />
-              </a>
-              <div class="twin-cmt-composer-main">
-                <div class="twin-cmt-replying-bar" style="display:none;"></div>
-                <div class="twin-cmt-pill">
-                  <input class="twin-cmt-input" type="text" placeholder="Bình luận dưới tên ${escapeHtml(currentUser?.name || "bạn")}" maxlength="1000" />
-                  <div class="twin-cmt-tools">
-                    <label class="twin-cmt-tool-btn" title="Đính kèm ảnh" aria-label="Đính kèm ảnh">
-                      ${SVG.cmtPhoto}
-                      <input class="cmt-photo-input" type="file" accept="image/*" hidden />
-                    </label>
-                    <label class="twin-cmt-tool-btn" title="Đính kèm video" aria-label="Đính kèm video">
-                      ${SVG.cmtVideo}
-                      <input class="cmt-video-input" type="file" accept="video/*" hidden />
-                    </label>
-                    <button class="twin-cmt-send-btn" type="submit" title="Gửi bình luận" aria-label="Gửi bình luận">${SVG.cmtSend}</button>
+      <div class="twin-comments" style="display:none">
+        <div class="twin-comments-list">
+          ${renderCommentThreadHtml(comments, currentUser, { ownerUid: post.authorUid })}
+        </div>
+        ${
+          guest
+            ? `<div class="twin-guest-inline-note">Chế độ Khách chỉ xem bình luận. <a href="./login.html">Đăng nhập</a> để bình luận.</div>`
+            : `<form class="twin-comment-form">
+                <a href="./profile.html" class="twin-cmt-avatar-wrap" title="Trang cá nhân">
+                  <img class="twin-avatar twin-cmt-avatar" src="${escapeHtml(currentUser?.avatar || DEFAULT_AVATAR)}" alt="" />
+                </a>
+                <div class="twin-cmt-composer-main">
+                  <div class="twin-cmt-replying-bar" style="display:none;"></div>
+                  <div class="twin-cmt-pill">
+                    <input class="twin-cmt-input" type="text" placeholder="Bình luận dưới tên ${escapeHtml(currentUser?.name || "bạn")}" maxlength="1000" />
+                    <div class="twin-cmt-tools">
+                      <label class="twin-cmt-tool-btn" title="Đính kèm ảnh" aria-label="Đính kèm ảnh">
+                        ${SVG.cmtPhoto}
+                        <input class="cmt-photo-input" type="file" accept="image/*" hidden />
+                      </label>
+                      <label class="twin-cmt-tool-btn" title="Đính kèm video" aria-label="Đính kèm video">
+                        ${SVG.cmtVideo}
+                        <input class="cmt-video-input" type="file" accept="video/*" hidden />
+                      </label>
+                      <button class="twin-cmt-send-btn" type="submit" title="Gửi bình luận" aria-label="Gửi bình luận">${SVG.cmtSend}</button>
+                    </div>
                   </div>
+                  <div class="twin-cmt-attach-preview" style="display:none;"></div>
                 </div>
-                <div class="twin-cmt-attach-preview" style="display:none;"></div>
-              </div>
-            </form>`
-      }
+              </form>`
+        }
+      </div>
     </div>
   `;
 
@@ -1558,15 +1613,24 @@ export function renderPostCard(post, currentUser) {
     postVideoEl.addEventListener("loadedmetadata", syncPostVideoOrientation);
   }
 
-  const postImgs = getPostImages(post);
   if (postImgs.length) {
     const plainCap = post.content ? String(post.content).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 140) : "";
     const lbList = postImgs.map((url) => ({ type: "image", url, caption: plainCap }));
+    const openLbAt = (idx = 0) => {
+      openMediaLightbox(lbList, idx, post.authorName ? `Ảnh của ${post.authorName}` : "Album ảnh");
+    };
     card.querySelectorAll(".twin-post-album-trigger").forEach((el) => {
       el.addEventListener("click", () => {
-        openMediaLightbox(lbList, Number(el.dataset.idx) || 0, post.authorName ? `Ảnh của ${post.authorName}` : "Album ảnh");
+        openLbAt(Number(el.dataset.idx) || 0);
       });
     });
+    const zoomOverlayBtn = card.querySelector(".btn-zoom-overlay");
+    if (zoomOverlayBtn) {
+      zoomOverlayBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openLbAt(0);
+      });
+    }
   }
 
   const postLink = `./index.html#post-${post.id}`;
@@ -1908,7 +1972,9 @@ export function renderPostCard(post, currentUser) {
   const sharesCountEl = card.querySelector(".post-shares-count");
   const savesCountEl = card.querySelector(".post-saves-count");
 
-  card.querySelector(".btn-share-post").onclick = async () => {
+  const shareBtn = card.querySelector(".btn-share-post");
+  const handleShare = async (e) => {
+    e?.stopPropagation?.();
     const base = new URL("./index.html", window.location.href);
     base.search = "";
     base.hash = `post-${post.id}`;
@@ -1924,10 +1990,16 @@ export function renderPostCard(post, currentUser) {
       updateDoc(doc(db, "posts", post.id), { sharesCount: increment(1) }).catch(() => {});
     }
   };
+  if (shareBtn) shareBtn.onclick = handleShare;
+  card.querySelectorAll(".btn-share-overlay").forEach((btn) => {
+    btn.onclick = handleShare;
+  });
 
   const saveBtn = card.querySelector(".btn-save-post");
+  const saveOverlayBtns = [...card.querySelectorAll(".btn-save-overlay")];
   const saveIcoEl = card.querySelector(".post-save-ico");
-  saveBtn.onclick = async () => {
+  const handleToggleSave = async (e) => {
+    e?.stopPropagation?.();
     if (!requireMemberAction(currentUser, "lưu bài viết")) return;
     const wasSaved = isSaved;
     const paint = () => {
@@ -1937,6 +2009,13 @@ export function renderPostCard(post, currentUser) {
       saveBtn.title = tip;
       saveBtn.setAttribute("aria-label", tip);
       if (savesCountEl) savesCountEl.textContent = formatCompactCount(Math.max(0, localSavesCount));
+      saveOverlayBtns.forEach((ob) => {
+        ob.classList.toggle("is-saved", isSaved);
+        const lbl = ob.querySelector(".pin-save-label");
+        if (lbl) lbl.textContent = isSaved ? "Đã lưu" : "Lưu";
+        ob.title = isSaved ? "Bỏ lưu Ghim" : "Lưu Ghim";
+        ob.setAttribute("aria-label", isSaved ? "Bỏ lưu Ghim" : "Lưu Ghim");
+      });
     };
     isSaved = !wasSaved;
     localSavesCount = Math.max(0, localSavesCount + (isSaved ? 1 : -1));
@@ -1955,7 +2034,7 @@ export function renderPostCard(post, currentUser) {
       } else if (!list.includes(post.id)) {
         list.push(post.id);
       }
-      showToast(wasSaved ? "Đã bỏ lưu bài viết." : "Đã lưu bài viết!");
+      showToast(wasSaved ? "Đã bỏ lưu Ghim." : "Đã lưu Ghim vào bảng của bạn!");
     } catch (err) {
       console.error(err);
       isSaved = wasSaved;
@@ -1964,6 +2043,10 @@ export function renderPostCard(post, currentUser) {
       showToast(friendlyError(err));
     }
   };
+  if (saveBtn) saveBtn.onclick = handleToggleSave;
+  saveOverlayBtns.forEach((ob) => {
+    ob.onclick = handleToggleSave;
+  });
 
   const pinBtn = card.querySelector(".btn-pin-post");
   if (pinBtn) {

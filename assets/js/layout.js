@@ -241,7 +241,7 @@ export const DEFAULT_WEB_PREFS = {
   sound: true,
   fontSize: "md",
   density: "comfortable",
-  feedPageSize: 5
+  feedPageSize: 15
 };
 
 const DEFAULT_SITE_SETTINGS = {
@@ -254,7 +254,7 @@ const DEFAULT_SITE_SETTINGS = {
   storyDurationHours: 24,
   maxShortVideoSec: 60,
   maxVideoSizeMb: 100,
-  defaultFeedPageSize: 5
+  defaultFeedPageSize: 15
 };
 
 let siteSettings = { ...DEFAULT_SITE_SETTINGS };
@@ -728,6 +728,7 @@ export function renderAppChrome() {
 
   const headerEl = document.getElementById("twin-header");
   if (headerEl) {
+    document.body.classList.add("twin-has-pin-rail");
     headerEl.innerHTML = `
       <div class="twin-header-left">
         <button type="button" id="twin-left-menu-btn" class="twin-icon-btn twin-left-menu-btn" title="Menu trái" aria-label="Mở menu trái">
@@ -741,7 +742,7 @@ export function renderAppChrome() {
             <button type="button" id="twin-search-trigger" class="twin-search-trigger" aria-label="Mở tìm kiếm" title="Tìm kiếm">
               ${ICONS.search}
             </button>
-            <input id="twin-global-search" type="search" autocomplete="off" placeholder="Tìm kiếm trên Twin" />
+            <input id="twin-global-search" type="search" autocomplete="off" placeholder="Tìm kiếm ý tưởng, ghim, thành viên trên Twin..." />
             <button type="button" id="twin-search-close" class="twin-search-close" aria-label="Đóng tìm kiếm" title="Đóng">✕</button>
           </div>
           <div id="twin-search-dropdown" class="twin-search-dropdown"></div>
@@ -749,8 +750,8 @@ export function renderAppChrome() {
       </div>
 
       <nav class="twin-nav-center" aria-label="Điều hướng chính">
-        <a href="./index.html" class="twin-nav-link twin-nav-tab ${page === "home" ? "active" : ""}" title="Nhật ký"><span>Nhật ký</span></a>
-        <a href="./reels.html" class="twin-nav-link twin-nav-tab ${page === "reels" ? "active" : ""}" title="Reels"><span>Reels</span></a>
+        <a href="./index.html" class="twin-nav-link twin-nav-tab ${page === "home" ? "active" : ""}" title="Khám phá"><span>Khám phá</span></a>
+        <a href="./reels.html" class="twin-nav-link twin-nav-tab ${page === "reels" ? "active" : ""}" title="Video"><span>Video</span></a>
       </nav>
 
       <div class="twin-header-right" id="twin-header-right">
@@ -760,6 +761,81 @@ export function renderAppChrome() {
         <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm twin-desktop-only-btn">Đăng nhập</a>
       </div>
     `;
+
+    // Pinterest-style desktop slim left icon rail
+    let pinRail = document.getElementById("twin-pin-rail");
+    if (!pinRail) {
+      pinRail = document.createElement("aside");
+      pinRail.id = "twin-pin-rail";
+      pinRail.className = "twin-pin-rail";
+      pinRail.setAttribute("aria-label", "Điều hướng nhanh");
+      pinRail.innerHTML = `
+        <div class="twin-pin-rail-top">
+          <a href="./index.html" class="twin-pin-rail-brand" title="Twin" aria-label="Trang chủ Twin">
+            <span class="twin-pin-brand-dot">T</span>
+          </a>
+          <a href="./index.html" class="twin-pin-rail-btn ${page === "home" ? "active" : ""}" data-tip="Trang chủ" title="Trang chủ" aria-label="Trang chủ">
+            ${ICONS.home}
+          </a>
+          <a href="./reels.html" class="twin-pin-rail-btn ${page === "reels" ? "active" : ""}" data-tip="Khám phá Video" title="Video" aria-label="Video">
+            ${ICONS.reels}
+          </a>
+          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Tạo Ghim mới" title="Tạo Ghim / Bài viết mới" aria-label="Tạo mới">
+            ${ICONS.plus}
+          </button>
+          <a href="./friends.html" class="twin-pin-rail-btn ${page === "friends" ? "active" : ""}" data-tip="Bạn bè" title="Bạn bè" aria-label="Bạn bè">
+            ${ICONS.friends}
+          </a>
+          <a href="./groups.html" class="twin-pin-rail-btn ${page === "groups" ? "active" : ""}" data-tip="Nhóm" title="Nhóm" aria-label="Nhóm">
+            ${ICONS.groups}
+          </a>
+          <a href="./messages.html" class="twin-pin-rail-btn ${page === "messages" ? "active" : ""}" data-tip="Tin nhắn" title="Tin nhắn" aria-label="Tin nhắn">
+            ${ICONS.chat}
+            <span class="twin-badge twin-rail-badge" id="twin-rail-chat-badge" style="display:none">0</span>
+          </a>
+          <a href="./saved.html" class="twin-pin-rail-btn ${page === "saved" ? "active" : ""}" data-tip="Bảng đã lưu" title="Đã lưu" aria-label="Đã lưu">
+            ${ICONS.bookmark}
+          </a>
+        </div>
+        <div class="twin-pin-rail-bottom">
+          <button type="button" id="twin-rail-gemini-btn" class="twin-pin-rail-btn" data-tip="Trợ lý AI" title="Trợ lý AI Gemini" aria-label="Trợ lý AI Gemini">
+            ${ICONS.gemini}
+          </button>
+          <button type="button" id="twin-rail-settings-btn" class="twin-pin-rail-btn" data-tip="Cài đặt" title="Cài đặt" aria-label="Cài đặt">
+            ${ICONS.settings}
+          </button>
+          <a href="./help.html" class="twin-pin-rail-btn ${page === "help" ? "active" : ""}" data-tip="Trợ giúp" title="Trợ giúp" aria-label="Trợ giúp">
+            ${ICONS.help}
+          </a>
+        </div>
+      `;
+      document.body.appendChild(pinRail);
+
+      document.getElementById("twin-rail-create-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (page === "home" && typeof window.__twinOpenHomeComposer === "function") {
+          window.__twinOpenHomeComposer();
+          return;
+        }
+        openCreateSheet();
+      });
+      document.getElementById("twin-rail-gemini-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!currentUserData || isGuestUser(currentUserData)) {
+          requireMemberAction(currentUserData, "dùng Trợ lý AI Gemini");
+          return;
+        }
+        openGeminiAssistantModal();
+      });
+      document.getElementById("twin-rail-settings-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!currentUserData || isGuestUser(currentUserData)) {
+          requireMemberAction(currentUserData, "mở cài đặt tài khoản");
+          return;
+        }
+        openAccountSettingsModal("effects");
+      });
+    }
   }
 
   ensureOverlayShells();
@@ -935,7 +1011,7 @@ function updateAllBadges() {
     el.textContent = msgUnread > 9 ? "9+" : String(msgUnread);
   });
 
-  ["twin-chat-badge", "twin-nav-chat-badge", "twin-mobile-chat-badge"].forEach((id) => {
+  ["twin-chat-badge", "twin-nav-chat-badge", "twin-mobile-chat-badge", "twin-rail-chat-badge"].forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
     el.style.display = msgUnread > 0 ? "grid" : "none";
