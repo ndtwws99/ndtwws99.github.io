@@ -38,17 +38,78 @@
     </section>
   </main>
 
-  <!-- Modal Đăng Video hợp nhất -->
+  <!-- Modal Đăng lên Trang chủ & Reels (Chữ 60s · Ảnh 60s · Video gốc) -->
   <div class="twin-modal-backdrop" id="upload-video-modal">
-    <div class="twin-modal" style="max-width:480px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-        <h2 style="font-size:19px;font-weight:800;">Đăng video mới</h2>
-        <button type="button" id="uv-close-btn" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
+    <div class="twin-modal twin-cr-modal" style="max-width:520px;">
+      <div class="twin-cr-head" style="margin-bottom:10px;align-items:center;">
+        <div class="twin-cr-title-group" style="align-items:center;">
+          <span class="twin-cr-brand-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 9h18"/><path d="M8.5 3.5 11 9"/><path d="M14.5 3.5 17 9"/><polygon points="10.2 12 15.5 15 10.2 18 10.2 12" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <h2 style="font-size:18.5px;font-weight:800;line-height:1.2;">Đăng lên Trang chủ &amp; Reels</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"/></svg>
+            <select id="uv-privacy" class="twin-feeling-select" aria-label="Quyền xem">
+              <option value="public">Công khai</option>
+              <option value="friends">Bạn bè</option>
+              <option value="private">Riêng tư</option>
+            </select>
+          </div>
+          <button type="button" id="uv-close-btn" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
+        </div>
       </div>
 
-      <form id="uv-form" style="display:flex;flex-direction:column;gap:12px;">
-        <p id="uv-policy-hint" class="twin-post-meta" style="margin:0;padding:8px 11px;border-radius:10px;background:var(--surface-subtle);border:1px solid var(--border-subtle);line-height:1.45;"></p>
+      <div class="twin-friends-tabs twin-cr-tabs" role="tablist" aria-label="Định dạng đăng Reels">
+        <button type="button" id="uv-tab-text" class="twin-friends-tab" role="tab" aria-selected="false">
+          <span>Chữ</span>
+        </button>
+        <button type="button" id="uv-tab-image" class="twin-friends-tab" role="tab" aria-selected="false">
+          <span>Ảnh</span>
+        </button>
+        <button type="button" id="uv-tab-video" class="twin-friends-tab active" role="tab" aria-selected="true">
+          <span>Video</span>
+        </button>
+      </div>
 
+      <!-- Tab Chữ -->
+      <div id="uv-panel-text" style="display:none;flex-direction:column;gap:11px;">
+        <div id="uv-text-stage" class="twin-story-stage twin-story-stage-auto font-bold is-placeholder">
+          Nội dung sẽ hiển thị tại đây...
+        </div>
+        <textarea id="uv-text-input" class="twin-textarea" rows="3" maxlength="600" placeholder="Nhập nội dung..."></textarea>
+        <div id="uv-text-swatches" class="twin-swatch-row"></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+          <select id="uv-text-font" class="twin-select" style="width:auto;padding:6px 12px;font-size:13px;">
+            <option value="font-bold">Đậm hiện đại</option>
+            <option value="">Cơ bản</option>
+            <option value="font-italic">Nghiêng</option>
+            <option value="font-mono">Đơn cách (Mono)</option>
+          </select>
+          <button type="button" id="uv-publish-text" class="twin-btn twin-btn-primary">Đăng</button>
+        </div>
+      </div>
+
+      <!-- Tab Ảnh -->
+      <div id="uv-panel-image" style="display:none;flex-direction:column;gap:11px;">
+        <div id="uv-img-preview-box" class="twin-story-preview-compact" style="display:none;">
+          <img id="uv-img-preview" class="twin-story-preview-media" alt="Xem trước ảnh" />
+        </div>
+        <label class="twin-btn twin-btn-secondary" style="width:100%;cursor:pointer;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span id="uv-img-label">Chọn ảnh</span>
+          <input id="uv-img-input" type="file" accept="image/*" multiple hidden />
+        </label>
+        <div id="uv-img-thumbs" class="twin-cr-img-thumbs" style="display:none;"></div>
+        <textarea id="uv-img-caption" class="twin-textarea" rows="2" maxlength="300" placeholder="Viết chú thích..."></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" id="uv-publish-img" class="twin-btn twin-btn-primary">Đăng</button>
+        </div>
+      </div>
+
+      <!-- Tab Video -->
+      <form id="uv-form" style="display:flex;flex-direction:column;gap:12px;">
         <div id="uv-preview-box" class="twin-composer-video-preview" style="display:none;position:relative;">
           <video id="uv-preview-video" class="twin-post-video" controls playsinline muted></video>
           <button type="button" id="uv-remove-file" class="twin-icon-btn" style="position:absolute;top:8px;right:8px;width:30px;height:30px;background:rgba(0,0,0,0.65);color:#fff;" title="Bỏ chọn video">✕</button>
@@ -56,27 +117,15 @@
 
         <label class="twin-btn twin-btn-secondary" style="width:100%;cursor:pointer;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2.5"/><path d="m16.5 10 5-3v10l-5-3"/></svg>
-          <span id="uv-file-label">Chọn video từ thiết bị</span>
+          <span id="uv-file-label">Chọn video</span>
           <input id="uv-file-input" type="file" accept="video/*" hidden />
         </label>
 
         <div id="uv-meta-row" class="twin-post-meta" style="display:none;font-weight:600;"></div>
 
-        <div id="uv-privacy-wrap" class="twin-inline-privacy-row">
-          <span class="twin-field-label" style="margin:0;">Quyền xem</span>
-          <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem video">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"/></svg>
-            <select id="uv-privacy" class="twin-feeling-select" aria-label="Quyền xem video">
-              <option value="public">Công khai</option>
-              <option value="friends">Bạn bè</option>
-              <option value="private">Riêng tư</option>
-            </select>
-          </div>
-        </div>
-
         <div>
-          <label class="twin-field-label" for="uv-caption">Mô tả / Chú thích</label>
-          <textarea id="uv-caption" class="twin-textarea" rows="3" maxlength="1000" placeholder="Viết mô tả cho video của bạn..."></textarea>
+          <label class="twin-field-label" for="uv-caption">Mô tả</label>
+          <textarea id="uv-caption" class="twin-textarea" rows="3" maxlength="1000" placeholder="Viết mô tả..."></textarea>
         </div>
 
         <div id="uv-progress" class="twin-upload-progress" style="display:none;">
@@ -88,7 +137,7 @@
 
         <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px;">
           <button type="button" id="uv-cancel-btn" class="twin-btn twin-btn-secondary">Hủy</button>
-          <button type="submit" id="uv-submit-btn" class="twin-btn twin-btn-primary">Đăng ngay</button>
+          <button type="submit" id="uv-submit-btn" class="twin-btn twin-btn-primary">Đăng</button>
         </div>
       </form>
     </div>
@@ -177,6 +226,8 @@
       getStoryPrivacyMeta,
       canViewStory,
       canViewPost,
+      STORY_BACKGROUNDS,
+      getStoryBgCss,
       DEFAULT_AVATAR,
       escapeHtml,
       formatTime,
@@ -237,6 +288,7 @@
         key: `story:${s.id}`,
         id: s.id,
         source: "story",
+        mediaType: "video",
         raw: s,
         authorUid: s.authorUid || "",
         authorName: s.authorName || "Thành viên Twin",
@@ -245,6 +297,10 @@
         videoPoster: s.videoPoster || getVideoPosterUrl(s.videoUrl || ""),
         videoWidth: Number(s.videoWidth) || 0,
         videoHeight: Number(s.videoHeight) || 0,
+        imageUrl: "",
+        imageUrls: [],
+        bgId: "",
+        fontClass: "",
         duration: Number(s.duration) || 0,
         caption: (s.caption || "").trim(),
         privacy: s.privacy || "public",
@@ -252,12 +308,26 @@
       };
     }
 
+    function isPostReelEligible(p) {
+      if (!p) return false;
+      if (p.videoUrl) return true;
+      if (p.reelEligible) return true;
+      return false;
+    }
+
     function normalizePostToVideoItem(p) {
       const rawText = p.isHtml ? stripHtmlToPlain(p.content) : (p.content || "").trim();
+      const imgs = Array.isArray(p.imageUrls) && p.imageUrls.length
+        ? p.imageUrls.filter(Boolean)
+        : p.imageUrl
+          ? [p.imageUrl]
+          : [];
+      const mediaType = p.videoUrl ? "video" : imgs.length ? "image" : "text";
       return {
         key: `post:${p.id}`,
         id: p.id,
         source: "post",
+        mediaType,
         raw: p,
         authorUid: p.authorUid || "",
         authorName: p.pageName || p.authorName || "Thành viên Twin",
@@ -266,7 +336,11 @@
         videoPoster: p.videoPoster || getVideoPosterUrl(p.videoUrl || ""),
         videoWidth: Number(p.videoWidth) || 0,
         videoHeight: Number(p.videoHeight) || 0,
-        duration: Number(p.videoDuration) || 0,
+        imageUrl: imgs[0] || "",
+        imageUrls: imgs,
+        bgId: p.bgId || (mediaType === "image" ? "blur" : STORY_BACKGROUNDS[0].id),
+        fontClass: p.fontClass || "font-bold",
+        duration: mediaType === "video" ? (Number(p.videoDuration) || 0) : (Number(p.reelDuration) || 60),
         caption: rawText,
         privacy: p.privacy || "public",
         createdAt: p.createdAt
@@ -336,10 +410,15 @@
       } else if (e.key === "ArrowUp") {
         e.preventDefault();
         scroller.scrollBy({ top: -scroller.clientHeight, behavior: "smooth" });
-      } else if (e.key === " " && v) {
-        e.preventDefault();
-        if (v.paused) v.play().catch(() => {});
-        else v.pause();
+      } else if (e.key === " ") {
+        if (v) {
+          e.preventDefault();
+          if (v.paused) v.play().catch(() => {});
+          else v.pause();
+        } else if (card._reel60Controller) {
+          e.preventDefault();
+          card._reel60Controller.toggle();
+        }
       } else if (e.key.toLowerCase() === "m") {
         globalMuted = !globalMuted;
         syncAllMuteButtons();
@@ -502,7 +581,7 @@
       const maxSizeMb = cfg.maxVideoSizeMb || 100;
 
       if (!uvFile) {
-        uvFileLabel.textContent = `Chọn video từ thiết bị (tối đa ${maxSizeMb}MB)`;
+        uvFileLabel.textContent = "Chọn video";
       }
 
       if (cfg.readOnlyMode && !admin) {
@@ -536,12 +615,226 @@
       uvPreviewBox.style.display = "none";
       uvMetaRow.style.display = "none";
       const maxSizeMb = getSiteSettings().maxVideoSizeMb || 100;
-      uvFileLabel.textContent = `Chọn video từ thiết bị (tối đa ${maxSizeMb}MB)`;
+      uvFileLabel.textContent = "Chọn video";
     }
 
-    function openUploadModal() {
-      if (!requireMemberAction(me, "đăng video")) return;
+    const uvTabText = document.getElementById("uv-tab-text");
+    const uvTabImage = document.getElementById("uv-tab-image");
+    const uvTabVideo = document.getElementById("uv-tab-video");
+    const uvPanelText = document.getElementById("uv-panel-text");
+    const uvPanelImage = document.getElementById("uv-panel-image");
+    const uvFormEl = document.getElementById("uv-form");
+    const uvTextStage = document.getElementById("uv-text-stage");
+    const uvTextInput = document.getElementById("uv-text-input");
+    const uvTextSwatches = document.getElementById("uv-text-swatches");
+    const uvTextFont = document.getElementById("uv-text-font");
+    const uvImgPreviewBox = document.getElementById("uv-img-preview-box");
+    const uvImgPreview = document.getElementById("uv-img-preview");
+    const uvImgInput = document.getElementById("uv-img-input");
+    const uvImgLabel = document.getElementById("uv-img-label");
+    const uvImgThumbs = document.getElementById("uv-img-thumbs");
+    const uvImgCaption = document.getElementById("uv-img-caption");
+
+    let uvTextBg = STORY_BACKGROUNDS[0].id;
+    let uvSelectedImages = [];
+
+    function syncUvTextStage() {
+      const val = uvTextInput.value;
+      const trimmed = val.trim();
+      uvTextStage.textContent = trimmed ? val : "Nội dung sẽ hiển thị tại đây...";
+      uvTextStage.className = `twin-story-stage twin-story-stage-auto ${uvTextFont.value}${trimmed ? "" : " is-placeholder"}`;
+      uvTextStage.style.background = getStoryBgCss(uvTextBg);
+    }
+    function renderUvTextSwatches() {
+      uvTextSwatches.innerHTML = "";
+      STORY_BACKGROUNDS.forEach((bg) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `twin-swatch ${bg.id === uvTextBg ? "active" : ""}`;
+        b.style.background = bg.css;
+        b.title = bg.label;
+        b.onclick = () => {
+          uvTextBg = bg.id;
+          syncUvTextStage();
+          renderUvTextSwatches();
+        };
+        uvTextSwatches.appendChild(b);
+      });
+    }
+    renderUvTextSwatches();
+    syncUvTextStage();
+    uvTextInput.addEventListener("input", syncUvTextStage);
+    uvTextFont.addEventListener("change", syncUvTextStage);
+
+    function syncUvImages() {
+      if (!uvSelectedImages.length) {
+        uvImgPreviewBox.style.display = "none";
+        uvImgThumbs.style.display = "none";
+        uvImgThumbs.innerHTML = "";
+        uvImgLabel.textContent = "Chọn ảnh";
+        return;
+      }
+      uvImgPreview.src = uvSelectedImages[0].url;
+      uvImgPreviewBox.style.display = "block";
+      uvImgLabel.textContent = `Đã chọn ${uvSelectedImages.length}/6 ảnh · Thêm ảnh`;
+      uvImgThumbs.style.display = "flex";
+      uvImgThumbs.innerHTML = "";
+      uvSelectedImages.forEach((it, idx) => {
+        const tile = document.createElement("div");
+        tile.className = "twin-cr-thumb";
+        tile.innerHTML = `<img src="${it.url}" alt="Ảnh ${idx + 1}" /><button type="button" class="twin-cr-thumb-rm" aria-label="Bỏ ảnh">✕</button>`;
+        tile.querySelector("img").onclick = () => { uvImgPreview.src = it.url; };
+        tile.querySelector(".twin-cr-thumb-rm").onclick = () => {
+          URL.revokeObjectURL(it.url);
+          uvSelectedImages.splice(idx, 1);
+          syncUvImages();
+        };
+        uvImgThumbs.appendChild(tile);
+      });
+    }
+    uvImgInput.onchange = () => {
+      const picked = [...(uvImgInput.files || [])].filter((f) => f && f.type && f.type.startsWith("image/"));
+      uvImgInput.value = "";
+      const remaining = Math.max(0, 6 - uvSelectedImages.length);
+      picked.slice(0, remaining).forEach((file) => uvSelectedImages.push({ file, url: URL.createObjectURL(file) }));
+      syncUvImages();
+    };
+
+    function switchUvTab(tab = "video") {
+      const t = tab === "text" || tab === "image" ? tab : "video";
+      uvTabText.classList.toggle("active", t === "text");
+      uvTabText.setAttribute("aria-selected", t === "text" ? "true" : "false");
+      uvTabImage.classList.toggle("active", t === "image");
+      uvTabImage.setAttribute("aria-selected", t === "image" ? "true" : "false");
+      uvTabVideo.classList.toggle("active", t === "video");
+      uvTabVideo.setAttribute("aria-selected", t === "video" ? "true" : "false");
+      uvPanelText.style.display = t === "text" ? "flex" : "none";
+      uvPanelImage.style.display = t === "image" ? "flex" : "none";
+      uvFormEl.style.display = t === "video" ? "flex" : "none";
+      if (t !== "video") uvPreviewVideo.pause();
+    }
+    uvTabText.onclick = () => switchUvTab("text");
+    uvTabImage.onclick = () => switchUvTab("image");
+    uvTabVideo.onclick = () => switchUvTab("video");
+
+    document.getElementById("uv-publish-text").onclick = async () => {
+      if (!me || !requireMemberAction(me, "đăng chữ lên Reels")) return;
+      const cfg = getSiteSettings();
+      if (cfg.readOnlyMode && !isUserAdmin(me)) return showToast("Quản trị viên đang bật chế độ chỉ đọc.");
+      const text = uvTextInput.value.trim();
+      if (!text) return showToast("Hãy nhập nội dung chữ.");
+      const btn = document.getElementById("uv-publish-text");
+      btn.disabled = true;
+      btn.textContent = "Đang đăng...";
+      try {
+        const privacy = uvPrivacySelect?.value || "public";
+        const allowedFriendUids = privacy === "friends" && Array.isArray(me.friends) ? me.friends : [];
+        const docRef = await addDoc(collection(db, "posts"), {
+          authorUid: me.uid,
+          authorName: me.name,
+          authorAvatar: me.avatar || DEFAULT_AVATAR,
+          content: text,
+          isHtml: false,
+          feeling: "",
+          storyStyle: true,
+          storyType: "text",
+          reelEligible: true,
+          reelType: "text",
+          reelDuration: 60,
+          bgId: uvTextBg,
+          fontClass: uvTextFont.value,
+          privacy,
+          allowedFriendUids,
+          imageUrl: "",
+          imageUrls: [],
+          videoUrl: "",
+          videoType: "",
+          videoDuration: 0,
+          videoPoster: "",
+          pinned: false,
+          reactions: {},
+          savedBy: [],
+          sharesCount: 0,
+          comments: [],
+          createdAt: serverTimestamp()
+        });
+        targetReelId = docRef.id;
+        uvTextInput.value = "";
+        syncUvTextStage();
+        closeUploadModal();
+        showToast("Đã đăng lên Trang chủ & Reels!");
+      } catch (err) {
+        showToast(friendlyError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Đăng";
+      }
+    };
+
+    document.getElementById("uv-publish-img").onclick = async () => {
+      if (!me || !requireMemberAction(me, "đăng ảnh lên Reels")) return;
+      const cfg = getSiteSettings();
+      if (cfg.readOnlyMode && !isUserAdmin(me)) return showToast("Quản trị viên đang bật chế độ chỉ đọc.");
+      if (!uvSelectedImages.length) return showToast("Hãy chọn ít nhất 1 ảnh.");
+      const btn = document.getElementById("uv-publish-img");
+      btn.disabled = true;
+      btn.textContent = "Đang tải ảnh...";
+      try {
+        const imageUrls = [];
+        for (let i = 0; i < uvSelectedImages.length; i++) {
+          btn.textContent = `Đang tải ${i + 1}/${uvSelectedImages.length}...`;
+          const url = await uploadToCloudinary(uvSelectedImages[i].file);
+          if (url) imageUrls.push(url);
+        }
+        const privacy = uvPrivacySelect?.value || "public";
+        const allowedFriendUids = privacy === "friends" && Array.isArray(me.friends) ? me.friends : [];
+        const docRef = await addDoc(collection(db, "posts"), {
+          authorUid: me.uid,
+          authorName: me.name,
+          authorAvatar: me.avatar || DEFAULT_AVATAR,
+          content: uvImgCaption.value.trim(),
+          isHtml: false,
+          feeling: "",
+          storyStyle: true,
+          storyType: "image",
+          reelEligible: true,
+          reelType: "image",
+          reelDuration: 60,
+          bgId: "blur",
+          privacy,
+          allowedFriendUids,
+          imageUrl: imageUrls[0] || "",
+          imageUrls,
+          videoUrl: "",
+          videoType: "",
+          videoDuration: 0,
+          videoPoster: "",
+          pinned: false,
+          reactions: {},
+          savedBy: [],
+          sharesCount: 0,
+          comments: [],
+          createdAt: serverTimestamp()
+        });
+        targetReelId = docRef.id;
+        uvSelectedImages.forEach((it) => URL.revokeObjectURL(it.url));
+        uvSelectedImages = [];
+        uvImgCaption.value = "";
+        syncUvImages();
+        closeUploadModal();
+        showToast("Đã đăng lên Trang chủ & Reels!");
+      } catch (err) {
+        showToast(friendlyError(err));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Đăng";
+      }
+    };
+
+    function openUploadModal(tab = "video") {
+      if (!requireMemberAction(me, "đăng nội dung lên Reels")) return;
       updateUploadPolicyUi();
+      switchUvTab(tab);
       uploadModal.classList.add("open");
     }
 
@@ -683,16 +976,23 @@
             const card = entry.target;
             const video = card.querySelector("video");
             const indicator = card.querySelector(".twin-reel-play-indicator");
-            if (!video) return;
-            if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-              video.muted = globalMuted;
-              video.play().then(() => {
-                indicator?.classList.remove("visible");
-              }).catch(() => {
-                indicator?.classList.add("visible");
-              });
-            } else {
-              video.pause();
+            if (video) {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+                video.muted = globalMuted;
+                video.play().then(() => {
+                  indicator?.classList.remove("visible");
+                }).catch(() => {
+                  indicator?.classList.add("visible");
+                });
+              } else {
+                video.pause();
+              }
+            } else if (card._reel60Controller) {
+              if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+                card._reel60Controller.play();
+              } else {
+                card._reel60Controller.pause();
+              }
             }
           });
         },
@@ -960,38 +1260,59 @@
       card.dataset.reelKey = item.key;
       card.dataset.reelId = item.id;
 
-      const poster = item.videoPoster || getVideoPosterUrl(item.videoUrl);
-      const durText = item.duration ? formatDuration(item.duration) : "";
+      const isStory60 = item.mediaType === "text" || item.mediaType === "image";
+      const poster = item.videoPoster || (item.videoUrl ? getVideoPosterUrl(item.videoUrl) : "");
       const canManage = Boolean(me && !isGuestUser(me) && (me.uid === item.authorUid || isUserAdmin(me)));
       const privMeta = getStoryPrivacyMeta(item.privacy);
+      const totalDurSec = isStory60 ? Math.max(10, Number(item.duration) || 60) : (Number(item.duration) || 0);
+      const imgList = item.mediaType === "image" ? (item.imageUrls?.length ? item.imageUrls : item.imageUrl ? [item.imageUrl] : []) : [];
+
+      const storyMediaStageHtml =
+        item.mediaType === "text"
+          ? `
+            <div class="twin-reel-story-stage twin-reel-story-text-stage" style="background:${escapeHtml(getStoryBgCss(item.bgId))};">
+              <div class="twin-reel-story-text-body ${escapeHtml(item.fontClass || "font-bold")}${item.caption.length > 100 ? " is-medium" : ""}${item.caption.length > 220 ? " is-long" : ""}">${escapeHtml(item.caption)}</div>
+            </div>
+          `
+          : item.mediaType === "image"
+            ? `
+              <div class="twin-reel-story-stage twin-reel-story-img-stage" style="background:${item.bgId && item.bgId !== "blur" ? escapeHtml(getStoryBgCss(item.bgId)) : "#0b0b0b"};">
+                ${item.bgId === "blur" && imgList[0] ? `<img class="twin-reel-story-img-bg" src="${escapeHtml(imgList[0])}" alt="" aria-hidden="true" />` : ""}
+                <img class="twin-reel-story-img-fg" src="${escapeHtml(imgList[0] || "")}" alt="Ảnh Reels 60s" />
+              </div>
+            `
+            : `
+              <video
+                class="twin-reel-video"
+                src="${escapeHtml(item.videoUrl)}"
+                ${poster ? `poster="${escapeHtml(poster)}"` : ""}
+                playsinline
+                loop
+                muted
+                preload="metadata"
+              ></video>
+            `;
+
+      const storyTopProgressHtml = isStory60
+        ? `<div class="twin-reel-story-progress" aria-hidden="true">${Array.from({ length: Math.max(imgList.length, 1) }, () => `<div class="twin-reel-story-progress-seg"><div class="twin-reel-story-progress-fill"></div></div>`).join("")}</div>`
+        : "";
 
       card.innerHTML = `
-        <div class="twin-reel-frame">
-          <video
-            class="twin-reel-video"
-            src="${escapeHtml(item.videoUrl)}"
-            ${poster ? `poster="${escapeHtml(poster)}"` : ""}
-            playsinline
-            loop
-            muted
-            preload="metadata"
-          ></video>
+        <div class="twin-reel-frame${isStory60 ? " is-portrait is-story-reel" : ""}">
+          ${storyTopProgressHtml}
+          ${storyMediaStageHtml}
 
           <div class="twin-reel-play-indicator" aria-hidden="true">${ICON.play}</div>
 
           <div class="twin-reel-2x-pill" aria-hidden="true">⚡ Đang tua nhanh 2x</div>
           <div class="twin-reel-heart-layer" aria-hidden="true"></div>
 
-          <div class="twin-reel-top-bar">
-            <button type="button" class="twin-btn twin-btn-primary twin-btn-sm twin-reel-upload-btn btn-reel-upload" title="Đăng video mới">+ Đăng video</button>
-          </div>
-
           <div class="twin-reel-utility-btns">
             <button type="button" class="twin-reel-top-btn twin-reel-speed-btn btn-reel-speed" title="Tốc độ phát (1x / 1.5x / 2x)">${globalSpeed}x</button>
             <button type="button" class="twin-reel-top-btn btn-reel-clean" title="Chế độ xem sạch (Ẩn/Hiện chữ)" aria-label="Chế độ xem sạch">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12s3.5-6.5 9.5-6.5 9.5 6.5 9.5 6.5-3.5 6.5-9.5 6.5-9.5-6.5-9.5-6.5Z"/><circle cx="12" cy="12" r="2.8"/></svg>
             </button>
-            <button type="button" class="twin-reel-top-btn btn-reel-mute" title="Bật âm thanh" aria-label="Âm thanh">${globalMuted ? ICON.muted : ICON.sound}</button>
+            ${isStory60 ? "" : `<button type="button" class="twin-reel-top-btn btn-reel-mute" title="Bật âm thanh" aria-label="Âm thanh">${globalMuted ? ICON.muted : ICON.sound}</button>`}
           </div>
 
           <div class="twin-reel-rail">
@@ -1021,12 +1342,12 @@
             </button>
             ${
               canManage
-                ? `<button type="button" class="twin-reel-act-btn btn-reel-del" title="Xóa video">
+                ? `<button type="button" class="twin-reel-act-btn btn-reel-del" title="Xóa nội dung">
                     <span class="twin-reel-act-icon">${ICON.trash}</span>
                   </button>`
                 : ""
             }
-            <div class="twin-reel-disc" title="Âm thanh gốc">
+            <div class="twin-reel-disc" title="${isStory60 ? "Tin Reels 60s" : "Âm thanh gốc"}">
               <img src="${escapeHtml(item.authorAvatar)}" alt="" />
             </div>
           </div>
@@ -1039,18 +1360,18 @@
                 <div class="twin-reel-time">${escapeHtml(formatTime(item.createdAt))} · ${escapeHtml(privMeta.label)}</div>
               </div>
             </a>
-            ${item.caption ? `<p class="twin-reel-caption">${escapeHtml(item.caption)}</p>` : ""}
+            ${item.mediaType !== "text" && item.caption ? `<p class="twin-reel-caption">${escapeHtml(item.caption)}</p>` : ""}
           </div>
 
           <div class="twin-reel-controls-bar">
-            <div class="twin-reel-scrubber" title="Kéo để tua video" role="slider" aria-label="Tiến độ video" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="twin-reel-scrubber" title="Kéo để tua" role="slider" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
               <div class="twin-reel-scrubber-track">
                 <div class="twin-reel-scrubber-fill"></div>
               </div>
             </div>
             <div class="twin-reel-controls-row">
               <button type="button" class="twin-reel-play-btn btn-reel-play-toggle" title="Phát / Tạm dừng" aria-label="Phát / Tạm dừng">${ICON.playSm}</button>
-              <span class="twin-reel-clock">00:00 / ${item.duration ? formatReelClock(item.duration) : "00:00"}</span>
+              <span class="twin-reel-clock">00:00 / ${totalDurSec ? formatReelClock(totalDurSec) : "00:00"}</span>
             </div>
           </div>
         </div>
@@ -1058,6 +1379,7 @@
 
       const frame = card.querySelector(".twin-reel-frame");
       const video = card.querySelector("video");
+      const storyStage = card.querySelector(".twin-reel-story-stage");
       const playIndicator = card.querySelector(".twin-reel-play-indicator");
       const speedPill = card.querySelector(".twin-reel-2x-pill");
       const heartLayer = card.querySelector(".twin-reel-heart-layer");
@@ -1067,24 +1389,7 @@
       const playToggleBtn = card.querySelector(".btn-reel-play-toggle");
       const clockEl = card.querySelector(".twin-reel-clock");
 
-      video.loop = true;
-      video.playbackRate = globalSpeed;
       if (cleanMode) frame.classList.add("clean-mode");
-
-      const applyReelOrientation = () => {
-        const vw = video.videoWidth || Number(item.videoWidth) || 0;
-        const vh = video.videoHeight || Number(item.videoHeight) || 0;
-        if (!vw || !vh) return;
-        const ratio = vw / vh;
-        const isLandscape = vw > vh * 1.05;
-        frame.style.setProperty("--video-ar", `${vw} / ${vh}`);
-        frame.style.setProperty("--video-ratio", String(ratio));
-        frame.classList.toggle("is-landscape", isLandscape);
-        frame.classList.toggle("is-portrait", !isLandscape);
-      };
-      if (item.videoWidth && item.videoHeight) applyReelOrientation();
-      if (video.readyState >= 1) applyReelOrientation();
-      video.addEventListener("loadedmetadata", applyReelOrientation);
 
       const spawnTapHeart = (clientX, clientY) => {
         const rect = frame.getBoundingClientRect();
@@ -1100,7 +1405,7 @@
       };
 
       const setReelReaction = async (reactionKey = "love", { onlyAdd = false } = {}) => {
-        if (!requireMemberAction(me, "thả cảm xúc video")) return;
+        if (!requireMemberAction(me, "thả cảm xúc")) return;
         const latest = findLatestItem(item.key) || item;
         const { myKey } = getItemReactionsInfo(latest);
         if (onlyAdd && myKey) return;
@@ -1146,7 +1451,7 @@
                 fromAvatar: me.avatar || DEFAULT_AVATAR,
                 type: "reaction",
                 postId: latest.id,
-                text: `đã bày tỏ cảm xúc ${rxObj.emoji} về video của bạn.`,
+                text: `đã bày tỏ cảm xúc ${rxObj.emoji} về Reels của bạn.`,
                 link: `./reels.html?id=${encodeURIComponent(latest.id)}`
               }).catch(() => {});
             }
@@ -1156,136 +1461,62 @@
         }
       };
 
-      const syncPlaybackUi = () => {
-        const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : (item.duration || 0);
-        const cur = Number.isFinite(video.currentTime) ? video.currentTime : 0;
-        if (clockEl) {
-          clockEl.textContent = `${formatReelClock(cur)} / ${formatReelClock(dur)}`;
-        }
-        if (dur > 0) {
-          const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
-          scrubberFill.style.width = `${pct}%`;
-          scrubber.setAttribute("aria-valuenow", String(Math.round(pct)));
-        }
-      };
+      if (video) {
+        video.loop = true;
+        video.playbackRate = globalSpeed;
 
-      const syncPlayButtonIcon = () => {
-        if (!playToggleBtn) return;
-        playToggleBtn.innerHTML = video.paused ? ICON.playSm : ICON.pauseSm;
-        playToggleBtn.title = video.paused ? "Phát video" : "Tạm dừng";
-        playToggleBtn.setAttribute("aria-label", video.paused ? "Phát video" : "Tạm dừng");
-      };
+        const applyReelOrientation = () => {
+          const vw = video.videoWidth || Number(item.videoWidth) || 0;
+          const vh = video.videoHeight || Number(item.videoHeight) || 0;
+          if (!vw || !vh) return;
+          const ratio = vw / vh;
+          const isLandscape = vw > vh * 1.05;
+          frame.style.setProperty("--video-ar", `${vw} / ${vh}`);
+          frame.style.setProperty("--video-ratio", String(ratio));
+          frame.classList.toggle("is-landscape", isLandscape);
+          frame.classList.toggle("is-portrait", !isLandscape);
+        };
+        if (item.videoWidth && item.videoHeight) applyReelOrientation();
+        if (video.readyState >= 1) applyReelOrientation();
+        video.addEventListener("loadedmetadata", applyReelOrientation);
 
-      video.addEventListener("loadedmetadata", syncPlaybackUi);
-      video.addEventListener("durationchange", syncPlaybackUi);
-      video.addEventListener("timeupdate", syncPlaybackUi);
-      video.addEventListener("seeked", syncPlaybackUi);
-      video.addEventListener("play", () => {
-        playIndicator.classList.remove("visible");
-        discEl?.classList.add("spinning");
-        syncPlayButtonIcon();
-      });
-      video.addEventListener("pause", () => {
-        discEl?.classList.remove("spinning");
-        syncPlayButtonIcon();
-      });
-      syncPlayButtonIcon();
-
-      playToggleBtn?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (video.paused) {
-          video.play().catch(() => {});
-          playIndicator.classList.remove("visible");
-        } else {
-          video.pause();
-          playIndicator.classList.add("visible");
-        }
-      });
-
-      const seekFromPointer = (clientX) => {
-        if (!Number.isFinite(video.duration) || video.duration <= 0) return;
-        const rect = scrubber.getBoundingClientRect();
-        if (!rect.width) return;
-        const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
-        video.currentTime = ratio * video.duration;
-        scrubberFill.style.width = `${ratio * 100}%`;
-        if (clockEl) {
-          clockEl.textContent = `${formatReelClock(video.currentTime)} / ${formatReelClock(video.duration)}`;
-        }
-      };
-
-      let scrubbing = false;
-      scrubber.addEventListener("pointerdown", (e) => {
-        e.stopPropagation();
-        scrubbing = true;
-        scrubber.classList.add("dragging");
-        try { scrubber.setPointerCapture(e.pointerId); } catch {}
-        seekFromPointer(e.clientX);
-      });
-      scrubber.addEventListener("pointermove", (e) => {
-        if (!scrubbing) return;
-        e.stopPropagation();
-        seekFromPointer(e.clientX);
-      });
-      const endScrub = (e) => {
-        if (!scrubbing) return;
-        scrubbing = false;
-        scrubber.classList.remove("dragging");
-        try { scrubber.releasePointerCapture(e.pointerId); } catch {}
-      };
-      scrubber.addEventListener("pointerup", endScrub);
-      scrubber.addEventListener("pointercancel", endScrub);
-      scrubber.addEventListener("click", (e) => {
-        e.stopPropagation();
-        seekFromPointer(e.clientX);
-      });
-
-      let holdTimer = null;
-      let wasHolding2x = false;
-      let lastTapTime = 0;
-      let singleTapTimer = null;
-
-      const releaseHold2x = () => {
-        if (holdTimer) {
-          clearTimeout(holdTimer);
-          holdTimer = null;
-        }
-        if (video.dataset.holding2x === "1") {
-          delete video.dataset.holding2x;
-          video.playbackRate = globalSpeed;
-          speedPill.classList.remove("visible");
-          setTimeout(() => { wasHolding2x = false; }, 60);
-        }
-      };
-
-      video.addEventListener("pointerdown", () => {
-        wasHolding2x = false;
-        holdTimer = setTimeout(() => {
-          holdTimer = null;
-          if (!video.paused) {
-            wasHolding2x = true;
-            video.dataset.holding2x = "1";
-            video.playbackRate = 2;
-            speedPill.classList.add("visible");
+        const syncPlaybackUi = () => {
+          const dur = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : (item.duration || 0);
+          const cur = Number.isFinite(video.currentTime) ? video.currentTime : 0;
+          if (clockEl) {
+            clockEl.textContent = `${formatReelClock(cur)} / ${formatReelClock(dur)}`;
           }
-        }, 360);
-      });
-      ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
-        video.addEventListener(ev, releaseHold2x)
-      );
+          if (dur > 0) {
+            const pct = Math.max(0, Math.min(100, (cur / dur) * 100));
+            scrubberFill.style.width = `${pct}%`;
+            scrubber.setAttribute("aria-valuenow", String(Math.round(pct)));
+          }
+        };
 
-      video.addEventListener("click", (e) => {
-        if (wasHolding2x) return;
-        const now = Date.now();
-        if (now - lastTapTime < 280) {
-          clearTimeout(singleTapTimer);
-          lastTapTime = 0;
-          spawnTapHeart(e.clientX, e.clientY);
-          if (me && !isGuestUser(me)) setReelReaction("love", { onlyAdd: true });
-          return;
-        }
-        lastTapTime = now;
-        singleTapTimer = setTimeout(() => {
+        const syncPlayButtonIcon = () => {
+          if (!playToggleBtn) return;
+          playToggleBtn.innerHTML = video.paused ? ICON.playSm : ICON.pauseSm;
+          playToggleBtn.title = video.paused ? "Phát video" : "Tạm dừng";
+          playToggleBtn.setAttribute("aria-label", video.paused ? "Phát video" : "Tạm dừng");
+        };
+
+        video.addEventListener("loadedmetadata", syncPlaybackUi);
+        video.addEventListener("durationchange", syncPlaybackUi);
+        video.addEventListener("timeupdate", syncPlaybackUi);
+        video.addEventListener("seeked", syncPlaybackUi);
+        video.addEventListener("play", () => {
+          playIndicator.classList.remove("visible");
+          discEl?.classList.add("spinning");
+          syncPlayButtonIcon();
+        });
+        video.addEventListener("pause", () => {
+          discEl?.classList.remove("spinning");
+          syncPlayButtonIcon();
+        });
+        syncPlayButtonIcon();
+
+        playToggleBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
           if (video.paused) {
             video.play().catch(() => {});
             playIndicator.classList.remove("visible");
@@ -1293,15 +1524,240 @@
             video.pause();
             playIndicator.classList.add("visible");
           }
-        }, 230);
-      });
+        });
 
-      const uploadBtn = card.querySelector(".btn-reel-upload");
-      if (uploadBtn) {
-        uploadBtn.onclick = (e) => {
-          e.stopPropagation();
-          openUploadModal();
+        const seekFromPointer = (clientX) => {
+          if (!Number.isFinite(video.duration) || video.duration <= 0) return;
+          const rect = scrubber.getBoundingClientRect();
+          if (!rect.width) return;
+          const ratio = Math.max(0, Math.min(1, (clientX - rect.left) / rect.width));
+          video.currentTime = ratio * video.duration;
+          scrubberFill.style.width = `${ratio * 100}%`;
+          if (clockEl) {
+            clockEl.textContent = `${formatReelClock(video.currentTime)} / ${formatReelClock(video.duration)}`;
+          }
         };
+
+        let scrubbing = false;
+        scrubber.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          scrubbing = true;
+          scrubber.classList.add("dragging");
+          try { scrubber.setPointerCapture(e.pointerId); } catch {}
+          seekFromPointer(e.clientX);
+        });
+        scrubber.addEventListener("pointermove", (e) => {
+          if (!scrubbing) return;
+          e.stopPropagation();
+          seekFromPointer(e.clientX);
+        });
+        const endScrub = (e) => {
+          if (!scrubbing) return;
+          scrubbing = false;
+          scrubber.classList.remove("dragging");
+          try { scrubber.releasePointerCapture(e.pointerId); } catch {}
+        };
+        scrubber.addEventListener("pointerup", endScrub);
+        scrubber.addEventListener("pointercancel", endScrub);
+        scrubber.addEventListener("click", (e) => {
+          e.stopPropagation();
+          seekFromPointer(e.clientX);
+        });
+
+        let holdTimer = null;
+        let wasHolding2x = false;
+        let lastTapTime = 0;
+        let singleTapTimer = null;
+
+        const releaseHold2x = () => {
+          if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+          }
+          if (video.dataset.holding2x === "1") {
+            delete video.dataset.holding2x;
+            video.playbackRate = globalSpeed;
+            speedPill.classList.remove("visible");
+            setTimeout(() => { wasHolding2x = false; }, 60);
+          }
+        };
+
+        video.addEventListener("pointerdown", () => {
+          wasHolding2x = false;
+          holdTimer = setTimeout(() => {
+            holdTimer = null;
+            if (!video.paused) {
+              wasHolding2x = true;
+              video.dataset.holding2x = "1";
+              video.playbackRate = 2;
+              speedPill.classList.add("visible");
+            }
+          }, 360);
+        });
+        ["pointerup", "pointercancel", "pointerleave"].forEach((ev) =>
+          video.addEventListener(ev, releaseHold2x)
+        );
+
+        video.addEventListener("click", (e) => {
+          if (wasHolding2x) return;
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            clearTimeout(singleTapTimer);
+            lastTapTime = 0;
+            spawnTapHeart(e.clientX, e.clientY);
+            if (me && !isGuestUser(me)) setReelReaction("love", { onlyAdd: true });
+            return;
+          }
+          lastTapTime = now;
+          singleTapTimer = setTimeout(() => {
+            if (video.paused) {
+              video.play().catch(() => {});
+              playIndicator.classList.remove("visible");
+            } else {
+              video.pause();
+              playIndicator.classList.add("visible");
+            }
+          }, 230);
+        });
+      } else if (storyStage) {
+        // ---- Trình phát kiểu tin 60 giây cho Reels Chữ & Ảnh ----
+        const totalMs = totalDurSec * 1000;
+        const progressFills = [...card.querySelectorAll(".twin-reel-story-progress-fill")];
+        const fgImgEl = card.querySelector(".twin-reel-story-img-fg");
+        const bgImgEl = card.querySelector(".twin-reel-story-img-bg");
+        let elapsedMs = 0;
+        let running = false;
+        let rafId = null;
+        let lastFrameTs = 0;
+        let lastSlideIdx = 0;
+
+        const renderStory60Frame = () => {
+          const ratio = Math.max(0, Math.min(1, elapsedMs / totalMs));
+          const pct = ratio * 100;
+          scrubberFill.style.width = `${pct}%`;
+          scrubber.setAttribute("aria-valuenow", String(Math.round(pct)));
+          if (clockEl) {
+            clockEl.textContent = `${formatReelClock(elapsedMs / 1000)} / ${formatReelClock(totalDurSec)}`;
+          }
+          const segCount = Math.max(progressFills.length, 1);
+          const segFloat = ratio * segCount;
+          const activeSeg = Math.min(segCount - 1, Math.floor(segFloat));
+          progressFills.forEach((fill, idx) => {
+            if (idx < activeSeg) fill.style.width = "100%";
+            else if (idx === activeSeg) fill.style.width = `${Math.max(0, Math.min(100, (segFloat - activeSeg) * 100))}%`;
+            else fill.style.width = "0%";
+          });
+          if (imgList.length > 1 && activeSeg !== lastSlideIdx) {
+            lastSlideIdx = activeSeg;
+            if (fgImgEl) fgImgEl.src = imgList[activeSeg];
+            if (bgImgEl) bgImgEl.src = imgList[activeSeg];
+          }
+        };
+
+        const syncStory60PlayUi = () => {
+          if (playToggleBtn) {
+            playToggleBtn.innerHTML = running ? ICON.pauseSm : ICON.playSm;
+            playToggleBtn.title = running ? "Tạm dừng" : "Phát tiếp";
+            playToggleBtn.setAttribute("aria-label", running ? "Tạm dừng" : "Phát tiếp");
+          }
+          discEl?.classList.toggle("spinning", running);
+          playIndicator.classList.toggle("visible", !running);
+        };
+
+        const tick60 = (now) => {
+          if (!running) {
+            rafId = null;
+            return;
+          }
+          const delta = lastFrameTs ? Math.min(200, now - lastFrameTs) : 0;
+          lastFrameTs = now;
+          elapsedMs += delta * globalSpeed;
+          if (elapsedMs >= totalMs) elapsedMs = 0;
+          renderStory60Frame();
+          rafId = requestAnimationFrame(tick60);
+        };
+
+        const controller = {
+          play() {
+            if (running) return;
+            running = true;
+            lastFrameTs = performance.now();
+            syncStory60PlayUi();
+            rafId = requestAnimationFrame(tick60);
+          },
+          pause() {
+            running = false;
+            if (rafId !== null) {
+              cancelAnimationFrame(rafId);
+              rafId = null;
+            }
+            syncStory60PlayUi();
+          },
+          toggle() {
+            if (running) this.pause();
+            else this.play();
+          },
+          seekRatio(r) {
+            elapsedMs = Math.max(0, Math.min(1, r)) * totalMs;
+            renderStory60Frame();
+          }
+        };
+        card._reel60Controller = controller;
+        renderStory60Frame();
+        syncStory60PlayUi();
+
+        playToggleBtn?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          controller.toggle();
+        });
+
+        const seekFromPointer = (clientX) => {
+          const rect = scrubber.getBoundingClientRect();
+          if (!rect.width) return;
+          controller.seekRatio((clientX - rect.left) / rect.width);
+        };
+        let scrubbing = false;
+        scrubber.addEventListener("pointerdown", (e) => {
+          e.stopPropagation();
+          scrubbing = true;
+          scrubber.classList.add("dragging");
+          try { scrubber.setPointerCapture(e.pointerId); } catch {}
+          seekFromPointer(e.clientX);
+        });
+        scrubber.addEventListener("pointermove", (e) => {
+          if (!scrubbing) return;
+          e.stopPropagation();
+          seekFromPointer(e.clientX);
+        });
+        const endScrub = (e) => {
+          if (!scrubbing) return;
+          scrubbing = false;
+          scrubber.classList.remove("dragging");
+          try { scrubber.releasePointerCapture(e.pointerId); } catch {}
+        };
+        scrubber.addEventListener("pointerup", endScrub);
+        scrubber.addEventListener("pointercancel", endScrub);
+        scrubber.addEventListener("click", (e) => {
+          e.stopPropagation();
+          seekFromPointer(e.clientX);
+        });
+
+        let lastTapTime = 0;
+        let singleTapTimer = null;
+        storyStage.addEventListener("click", (e) => {
+          const now = Date.now();
+          if (now - lastTapTime < 280) {
+            clearTimeout(singleTapTimer);
+            lastTapTime = 0;
+            spawnTapHeart(e.clientX, e.clientY);
+            if (me && !isGuestUser(me)) setReelReaction("love", { onlyAdd: true });
+            return;
+          }
+          lastTapTime = now;
+          singleTapTimer = setTimeout(() => {
+            controller.toggle();
+          }, 230);
+        });
       }
 
       card.querySelector(".btn-reel-speed").onclick = (e) => {
@@ -1317,15 +1773,18 @@
         syncCleanModeUi();
       };
 
-      card.querySelector(".btn-reel-mute").onclick = (e) => {
-        e.stopPropagation();
-        globalMuted = !globalMuted;
-        syncAllMuteButtons();
-        if (!globalMuted && video.paused) {
-          video.play().catch(() => {});
-          playIndicator.classList.remove("visible");
-        }
-      };
+      const muteBtn = card.querySelector(".btn-reel-mute");
+      if (muteBtn && video) {
+        muteBtn.onclick = (e) => {
+          e.stopPropagation();
+          globalMuted = !globalMuted;
+          syncAllMuteButtons();
+          if (!globalMuted && video.paused) {
+            video.play().catch(() => {});
+            playIndicator.classList.remove("visible");
+          }
+        };
+      }
 
       const reelReactWrap = card.querySelector(".twin-reel-react-wrap");
       const reelLikeBtn = card.querySelector(".btn-reel-like");
@@ -1448,7 +1907,7 @@
         .map(normalizeStoryToVideoItem);
 
       const postItems = rawVideoPosts
-        .filter((p) => Boolean(p.videoUrl) && canViewPost(p, me))
+        .filter((p) => isPostReelEligible(p) && canViewPost(p, me))
         .map(normalizePostToVideoItem);
 
       unifiedVideos = [...postItems, ...storyItems].sort(
@@ -1531,7 +1990,7 @@
         const postSnap = await getDoc(doc(db, "posts", videoId));
         if (postSnap.exists()) {
           const p = { id: postSnap.id, ...postSnap.data() };
-          if (p.videoUrl && !rawVideoPosts.some((x) => x.id === p.id)) {
+          if (isPostReelEligible(p) && !rawVideoPosts.some((x) => x.id === p.id)) {
             rawVideoPosts = [p, ...rawVideoPosts];
             mergeAndRenderVideos();
             return;
@@ -1552,8 +2011,8 @@
       if (e.detail?.reelId) focusVideoById(e.detail.reelId);
     });
 
-    window.addEventListener("twin-open-upload-video", () => {
-      openUploadModal();
+    window.addEventListener("twin-open-upload-video", (e) => {
+      openUploadModal(e?.detail?.tab || "text");
     });
 
     window.addEventListener("twin-site-settings-changed", () => {
@@ -1575,7 +2034,7 @@
             cleanUrl.searchParams.delete("upload");
             history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
           } catch {}
-          setTimeout(() => openUploadModal(), 120);
+          setTimeout(() => openUploadModal("video"), 120);
         }
 
         onSnapshot(query(collection(db, "stories"), orderBy("createdAt", "desc"), limit(80)), (snap) => {
@@ -1599,7 +2058,7 @@
           rawVideoPosts = [];
           snap.forEach((d) => {
             const p = { id: d.id, ...d.data() };
-            if (p.videoUrl) rawVideoPosts.push(p);
+            if (isPostReelEligible(p)) rawVideoPosts.push(p);
           });
           postsLoaded = true;
           mergeAndRenderVideos();

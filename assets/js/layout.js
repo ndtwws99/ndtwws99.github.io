@@ -537,21 +537,27 @@ function triggerCreateAction(kind) {
     return;
   }
   const page = getCurrentPageKey();
-  if (kind.startsWith("story-") || kind === "story" || kind.startsWith("feed-")) {
-    const target = kind.startsWith("feed-") ? "feed" : "story";
+  if (kind.startsWith("story-") || kind === "story") {
     const tab = kind.endsWith("-image") ? "image" : kind.endsWith("-video") ? "video" : "text";
     if (page === "home") {
-      window.dispatchEvent(new CustomEvent("twin-open-story-create", { detail: { target, tab } }));
+      window.dispatchEvent(new CustomEvent("twin-open-story-create", { detail: { tab } }));
     } else {
       window.location.href = `./index.html?compose=${encodeURIComponent(kind)}`;
     }
     return;
   }
-  if (kind === "video" || kind === "reels-video") {
-    if (page === "reels") {
-      window.dispatchEvent(new CustomEvent("twin-open-upload-video"));
+  if (kind.startsWith("feed-") || kind.startsWith("reel-") || kind === "video" || kind === "reels-video") {
+    const tab = kind.endsWith("-image")
+      ? "image"
+      : kind.endsWith("-video") || kind === "video" || kind === "reels-video"
+        ? "video"
+        : "text";
+    if (page === "home") {
+      window.dispatchEvent(new CustomEvent("twin-open-reel-create", { detail: { tab } }));
+    } else if (page === "reels") {
+      window.dispatchEvent(new CustomEvent("twin-open-upload-video", { detail: { tab } }));
     } else {
-      window.location.href = "./reels.html?upload=1";
+      window.location.href = `./index.html?compose=${encodeURIComponent(`reel-${tab}`)}`;
     }
   }
 }
@@ -718,7 +724,7 @@ function ensureOverlayShells() {
           <div class="twin-create-section-head">
             <span class="twin-create-section-ico is-perm">${ICONS.gridFeed}</span>
             <span class="twin-create-section-title">Đăng dạng tin lên Trang chủ</span>
-            <span class="twin-create-section-meta">Hiển thị vĩnh viễn · Video ≤ 60s</span>
+            <span class="twin-create-section-meta">Hiển thị vĩnh viễn · Video không giới hạn (Trang chủ &amp; Reels)</span>
           </div>
           <div class="twin-create-tile-grid">
             <button type="button" class="twin-create-tile" data-create-kind="feed-text">
@@ -734,7 +740,7 @@ function ensureOverlayShells() {
             <button type="button" class="twin-create-tile" data-create-kind="feed-video">
               <span class="twin-create-tile-ico is-video">${ICONS.videoCam}</span>
               <strong>Video</strong>
-              <small>≤ 60s · Vĩnh viễn</small>
+              <small>Trang chủ &amp; Reels</small>
             </button>
           </div>
         </div>
@@ -818,7 +824,7 @@ export function renderAppChrome() {
           <a href="./reels.html" class="twin-pin-rail-btn ${page === "reels" ? "active" : ""}" data-tip="Reels" title="Reels" aria-label="Reels">
             ${ICONS.reels}
           </a>
-          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Tạo mới" title="Tạo Tin 24h hoặc đăng dạng tin lên Trang chủ" aria-label="Tạo nội dung mới">
+          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Đăng Reels" title="Đăng lên Trang chủ &amp; Reels (Chữ 60s · Ảnh 60s · Video)" aria-label="Đăng lên Trang chủ và Reels">
             ${ICONS.plus}
           </button>
           <a href="./friends.html" class="twin-pin-rail-btn ${page === "friends" ? "active" : ""}" data-tip="Bạn bè" title="Bạn bè" aria-label="Bạn bè">
@@ -847,7 +853,7 @@ export function renderAppChrome() {
 
       document.getElementById("twin-rail-create-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();
-        openCreateSheet();
+        triggerCreateAction("reel-text");
       });
       document.getElementById("twin-rail-gemini-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -946,26 +952,25 @@ export function renderAppChrome() {
     mobileBar.setAttribute("aria-label", "Thanh điều hướng dưới");
     mobileBar.innerHTML = `
       <a href="./index.html" class="twin-mobile-tab ${page === "home" ? "active" : ""}" title="Trang chủ">${ICONS.home}<span>Trang chủ</span></a>
-      <a href="./reels.html" class="twin-mobile-tab ${page === "reels" ? "active" : ""}" title="Reels">${ICONS.reels}<span>Reels</span></a>
-      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create" title="Tạo Tin 24h hoặc đăng lên Trang chủ" aria-label="Tạo Tin 24h hoặc đăng lên Trang chủ">
+      <a href="./friends.html" class="twin-mobile-tab ${page === "friends" ? "active" : ""}" title="Bạn bè">${ICONS.friends}<span>Bạn bè</span></a>
+      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create twin-mobile-tab-icon-only" title="Đăng lên Trang chủ &amp; Reels" aria-label="Đăng">
         <span class="twin-mobile-create-pill">${ICONS.plus}</span>
-        <span>Đăng</span>
       </button>
       <button type="button" id="twin-mobile-notif-btn" class="twin-mobile-tab ${page === "messages" ? "active" : ""}" title="Thông báo" aria-label="Thông báo">
         ${ICONS.bell}
         <span class="twin-badge twin-mobile-badge" id="twin-mobile-notif-badge" style="display:none">0</span>
         <span>Thông báo</span>
       </button>
-      <a href="./profile.html" id="twin-mobile-profile-tab" class="twin-mobile-tab ${page === "profile" ? "active" : ""}" title="Cá nhân">
+      <a href="./profile.html" id="twin-mobile-profile-tab" class="twin-mobile-tab ${page === "profile" ? "active" : ""}" title="Trang cá nhân">
         <span id="twin-mobile-profile-ico" class="twin-mobile-profile-ico">${ICONS.user}</span>
-        <span>Cá nhân</span>
+        <span>Tôi</span>
       </a>
     `;
     document.body.appendChild(mobileBar);
 
     document.getElementById("twin-mobile-create-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();
-      openCreateSheet();
+      triggerCreateAction("reel-text");
     });
     document.getElementById("twin-mobile-notif-btn")?.addEventListener("click", (e) => {
       e.stopPropagation();

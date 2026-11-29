@@ -1516,32 +1516,43 @@ svg { display: block; flex-shrink: 0; }
   padding: 12px !important;
 }
 .twin-story-viewer-modal {
-  width: min(94vw, calc((88dvh - 64px) * 9 / 16), 410px) !important;
-  max-width: 410px !important;
+  width: min(94vw, calc((86dvh - 110px) * var(--story-ratio, 1)), 900px) !important;
+  min-width: min(94vw, 320px);
+  max-width: 900px !important;
   padding: 0 !important;
   overflow: hidden;
   border-radius: 18px !important;
   display: flex;
   flex-direction: column;
 }
+.twin-story-viewer-modal.is-text-story {
+  width: min(94vw, 540px) !important;
+  max-width: 540px !important;
+}
 .twin-story-viewer-modal.is-landscape-video {
-  width: min(94vw, calc((86dvh - 96px) * var(--video-ratio, 1.7778)), 880px) !important;
-  max-width: 880px !important;
+  width: min(94vw, calc((86dvh - 110px) * var(--story-ratio, 1.7778)), 900px) !important;
+  max-width: 900px !important;
 }
 .twin-story-viewer-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 9 / 16;
-  max-height: calc(88dvh - 64px);
+  aspect-ratio: var(--story-ar, auto);
+  min-height: 260px;
+  max-height: calc(86dvh - 110px);
   background: #000000;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.twin-story-viewer-modal.is-text-story .twin-story-viewer-stage {
+  aspect-ratio: auto;
+  min-height: min(54dvh, 400px);
+  max-height: calc(86dvh - 110px);
+}
 .twin-story-viewer-modal.is-landscape-video .twin-story-viewer-stage {
-  aspect-ratio: var(--video-ar, 16 / 9);
-  max-height: calc(86dvh - 96px);
+  aspect-ratio: var(--story-ar, 16 / 9);
+  max-height: calc(86dvh - 110px);
 }
 .twin-story-modal-media {
   width: 100%;
@@ -4911,14 +4922,19 @@ body.page-reels .twin-reels-nav-arrows .twin-icon-btn:hover {
     max-height: calc(88dvh - 110px);
   }
   .twin-story-viewer-modal {
-    width: min(92vw, calc((88dvh - 110px) * 9 / 16), 410px) !important;
+    width: min(92vw, calc((88dvh - 110px) * var(--story-ratio, 1)), 920px) !important;
+    max-width: 920px !important;
+  }
+  .twin-story-viewer-modal.is-text-story {
+    width: min(92vw, 540px) !important;
+    max-width: 540px !important;
   }
   .twin-story-viewer-modal.is-landscape-video {
-    width: min(92vw, calc((88dvh - 96px) * var(--video-ratio, 1.7778)), 920px) !important;
+    width: min(92vw, calc((88dvh - 110px) * var(--story-ratio, 1.7778)), 920px) !important;
     max-width: 920px !important;
   }
   .twin-story-viewer-modal.is-landscape-video .twin-story-viewer-stage {
-    max-height: calc(88dvh - 96px);
+    max-height: calc(88dvh - 110px);
   }
   .twin-post-video-wrap {
     --post-portrait-max-h: min(82dvh, 740px);
@@ -7998,12 +8014,16 @@ body.page-messages {
     font-size: 13.5px;
   }
   .twin-friends-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
   .twin-fr-card {
     padding: 10px 12px;
-    gap: 12px;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
   }
   .twin-fr-avatar-wrap {
     width: 64px;
@@ -10510,16 +10530,20 @@ body.page-messages {
   margin-bottom: 0 !important;
 }
 
-/* Crisp Minimalist Feed Cards (prevents Column 1 & Column 2 visual bleed) */
+/* Crisp Minimalist Feed Cards (khoảng cách trái-phải bằng trên-dưới, mobile 1 cột) */
 #twin-feed.twin-pin-masonry {
-  gap: 16px;
+  --feed-gap: 16px;
+  gap: var(--feed-gap) !important;
+}
+#twin-feed.twin-pin-masonry .twin-masonry-col {
+  gap: var(--feed-gap) !important;
 }
 #twin-feed.twin-pin-masonry .twin-pin-card {
   background: var(--surface) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 16px !important;
   padding: 12px !important;
-  margin: 0 0 16px !important;
+  margin: 0 !important;
   box-shadow: var(--shadow-xs) !important;
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
@@ -10562,36 +10586,796 @@ body.page-messages {
   border-top: 1px solid var(--border-subtle);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767px) {
   .twin-home-stories-panel {
     padding: 12px 12px 8px;
     border-radius: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   #twin-feed.twin-pin-masonry {
-    gap: 10px;
+    --feed-gap: 14px;
+    grid-template-columns: 1fr !important;
+    gap: var(--feed-gap) !important;
+  }
+  #twin-feed.twin-pin-masonry .twin-masonry-col.is-col-2 {
+    padding-top: 0 !important;
   }
   #twin-feed.twin-pin-masonry .twin-pin-card {
-    padding: 9px !important;
+    padding: 11px !important;
     border-radius: 14px !important;
-    margin-bottom: 10px !important;
+    margin: 0 !important;
   }
   #twin-feed .twin-pin-card-head {
-    padding: 0 1px 7px;
+    padding: 0 2px 8px;
   }
   #twin-feed .twin-pin-media,
   #twin-feed .twin-pin-media-video .twin-post-video-wrap,
   #twin-feed .twin-pin-text-stage,
   #twin-feed .twin-pin-story-stage {
-    border-radius: 10px !important;
+    border-radius: 11px !important;
   }
   #twin-feed .twin-pin-details {
-    padding: 7px 1px 0;
+    padding: 8px 2px 0;
   }
   #twin-feed .twin-pin-details .twin-post-actions.twin-post-actions-inline {
-    margin-top: 6px;
-    padding-top: 6px;
+    margin-top: 7px;
+    padding-top: 7px;
   }
+}
+
+/* ---- Minimalist Profile & Group Tabs & About Panel (no nested boxes) ---- */
+.twin-profile-tabs-panel {
+  padding: 0 18px !important;
+  margin-bottom: 16px;
+}
+.twin-profile-tabs-panel .twin-friends-tabs,
+.twin-friends-panel .twin-profile-tabs,
+.twin-friends-panel .twin-group-tabs,
+.twin-friends-tabs.twin-profile-tabs,
+.twin-friends-tabs.twin-group-tabs {
+  display: flex !important;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin-bottom: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.twin-profile-about-min {
+  padding: 18px 20px !important;
+}
+.twin-profile-min-heading {
+  font-size: 16.5px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.twin-profile-min-bio {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+.twin-profile-min-info {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.twin-profile-min-info .twin-info-row {
+  padding: 9px 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--border-subtle) !important;
+  font-size: 13.5px;
+  color: var(--text-2);
+}
+.twin-profile-min-info .twin-info-row:first-child {
+  border-top: none !important;
+}
+[data-theme="dark"] .twin-profile-min-info .twin-info-row {
+  background: transparent !important;
+  border-color: var(--border) !important;
+}
+.twin-profile-min-info .twin-info-row a {
+  color: var(--text) !important;
+  font-weight: 600;
+}
+.twin-profile-min-info .twin-info-row a:hover {
+  text-decoration: underline;
+}
+.twin-profile-min-info .twin-info-ico {
+  background: transparent !important;
+  color: var(--text-3) !important;
+  width: 24px !important;
+  height: 24px !important;
+}
+
+/* ---- Messages Topbar, Flat Composer Tools & Mobile/Tablet Anti-Wrap Fixes ---- */
+.twin-msg-topbar-peer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.twin-msg-peer-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+#msg-peer-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 15px;
+  min-width: 0;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+}
+#msg-peer-name > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#msg-group-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.twin-msg-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.twin-msg-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.twin-msg-profile-ico {
+  display: none;
+  flex-shrink: 0;
+}
+.twin-chat-tools {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  gap: 2px;
+}
+
+@media (max-width: 1023px) {
+  /* Prevent mobile/tablet chat composer from being hidden behind mobile bottom bar */
+  body.page-messages.mobile-chat-active .twin-messenger-wrap {
+    padding: 0 0 calc(var(--mobile-bar-h) + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .twin-messenger-topbar {
+    padding: 10px 12px !important;
+    gap: 8px;
+  }
+  .twin-msg-topbar-peer {
+    gap: 8px;
+  }
+  .twin-msg-topbar-actions {
+    gap: 4px;
+  }
+  .twin-msg-top-act {
+    width: 34px !important;
+    height: 34px !important;
+  }
+  .twin-chat-form-rich {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+  }
+
+  /* Prevent awkward vertical text wrapping across mobile & tablet */
+  .twin-friends-tab,
+  .twin-friends-tab span,
+  .twin-seg-tab,
+  .twin-btn,
+  .twin-fr-btn,
+  .twin-stories-card-head h2,
+  .twin-stories-add-btn,
+  .twin-conv-time,
+  .twin-nav-link,
+  .twin-pin-top-nav a,
+  .twin-mobile-tab,
+  .twin-profile-stat-inline,
+  .twin-messenger-sidebar-head h2 {
+    white-space: nowrap !important;
+  }
+  .twin-friends-tab {
+    flex-shrink: 0;
+  }
+  .twin-name-with-badge {
+    min-width: 0;
+    max-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .twin-name-with-badge > span {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .twin-conv-name,
+  .twin-conv-last,
+  .twin-fr-name,
+  .twin-fr-meta,
+  .twin-post-author-name,
+  .twin-post-meta,
+  .twin-story-header strong,
+  .twin-reel-author-name {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .twin-profile-tabs-panel {
+    padding: 0 12px !important;
+  }
+  .twin-friends-tabs {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .twin-msg-profile-btn {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    border-radius: 50% !important;
+  }
+  .twin-msg-profile-ico {
+    display: block;
+  }
+  .twin-msg-profile-label {
+    display: none;
+  }
+  .twin-messenger-topbar .twin-avatar {
+    width: 34px !important;
+    height: 34px !important;
+  }
+}
+
+/* ---- Mobile Bottom Bar: icon-only center Create button ---- */
+.twin-mobile-tab.twin-mobile-tab-icon-only {
+  justify-content: center;
+  gap: 0;
+}
+.twin-mobile-tab.twin-mobile-tab-icon-only .twin-mobile-create-pill {
+  width: 48px;
+  height: 36px;
+}
+
+/* ---- Fix Groups / Friends / Saved horizontal overflow on all viewports ---- */
+.twin-friends-main {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.twin-friends-panel {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+.twin-friends-grid {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.twin-fr-card {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.twin-fr-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+}
+.twin-fr-title-row .twin-fr-name {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.twin-fr-badge {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.twin-fr-sub,
+.twin-fr-mutual {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.twin-fr-inline-actions {
+  flex-shrink: 0;
+}
+@media (max-width: 520px) {
+  .twin-fr-thumb-wrap {
+    width: 50px !important;
+    height: 50px !important;
+  }
+  .twin-fr-card {
+    padding: 10px !important;
+    gap: 10px !important;
+  }
+  .twin-fr-badge {
+    font-size: 11px !important;
+    padding: 2px 7px !important;
+  }
+  .twin-fr-inline-actions .twin-btn-sm {
+    padding: 6px 11px !important;
+    font-size: 12.5px !important;
+  }
+}
+
+/* ---- Fix Messages layout overlap with 72px desktop left rail ---- */
+@media (min-width: 1024px) {
+  body.twin-has-pin-rail .twin-messenger-wrap {
+    margin-left: var(--pin-rail-w, 72px) !important;
+    margin-right: 0 !important;
+    width: calc(100% - var(--pin-rail-w, 72px)) !important;
+    max-width: none !important;
+    padding: 16px 24px !important;
+    box-sizing: border-box;
+  }
+}
+
+/* ---- Modal Số 1: Tin 24 giờ tối giản ---- */
+.twin-cs-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.twin-cs-circle-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px solid var(--primary);
+}
+.twin-cs-min-tabs {
+  margin-bottom: 14px !important;
+  gap: 14px !important;
+}
+.twin-cs-min-tabs .twin-friends-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 2px 11px;
+}
+
+/* ---- Modal Số 2: Studio Đăng lên Trang chủ & Reels (Chữ 60s · Ảnh 60s · Video) ---- */
+.twin-cr-modal {
+  max-width: 720px !important;
+  width: min(720px, 95vw);
+  max-height: 92dvh;
+  overflow-y: auto;
+}
+.twin-cr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.twin-cr-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.twin-cr-brand-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: var(--primary);
+  color: #ffffff;
+}
+.twin-cr-tabs {
+  margin-bottom: 16px !important;
+  gap: 18px !important;
+}
+.twin-cr-tabs .twin-friends-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 2px 11px;
+}
+.twin-cr-body {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.twin-cr-preview-col {
+  display: flex;
+  justify-content: center;
+}
+.twin-cr-phone-stage {
+  position: relative;
+  width: 100%;
+  max-width: 268px;
+  aspect-ratio: var(--cr-ar, 4 / 3);
+  min-height: 220px;
+  max-height: 360px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0f0f0f;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.twin-cr-phone-stage.is-text-preview {
+  aspect-ratio: auto;
+  min-height: 260px;
+  max-height: 360px;
+}
+.twin-cr-phone-progress {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 5;
+  pointer-events: none;
+}
+.twin-cr-phone-progress-seg {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.3);
+  overflow: hidden;
+}
+.twin-cr-phone-progress-fill {
+  height: 100%;
+  width: 45%;
+  background: #ffffff;
+  border-radius: 999px;
+}
+.twin-cr-preview-badge {
+  position: absolute;
+  top: 20px;
+  left: 10px;
+  z-index: 5;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.56);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+.twin-cr-preview-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 56px 18px 72px;
+  color: #ffffff;
+  font-size: 19px;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow: hidden;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
+}
+.twin-cr-preview-text.is-placeholder {
+  opacity: 0.82;
+  font-size: 14px;
+  font-weight: 600;
+}
+.twin-cr-preview-text.is-medium {
+  font-size: 15.5px;
+}
+.twin-cr-preview-text.is-long {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.twin-cr-preview-img-wrap,
+.twin-cr-preview-vid-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #0e0e0e;
+}
+.twin-cr-preview-img-bg {
+  position: absolute;
+  inset: -16px;
+  width: calc(100% + 32px);
+  height: calc(100% + 32px);
+  object-fit: cover;
+  filter: blur(22px) brightness(0.65);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+.twin-cr-preview-img-fg {
+  position: relative;
+  z-index: 2;
+  max-width: 100%;
+  max-height: 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.twin-cr-preview-video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000000;
+}
+.twin-cr-preview-empty {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.twin-cr-phone-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 24px 12px 12px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72), transparent);
+  color: #ffffff;
+  pointer-events: none;
+}
+.twin-cr-phone-author {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.twin-cr-phone-author .twin-avatar {
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+}
+.twin-cr-phone-caption {
+  margin: 5px 0 0;
+  font-size: 12px;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.twin-cr-controls-col {
+  min-width: 0;
+}
+.twin-cr-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.twin-cr-note {
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+.twin-cr-actions {
+  margin-top: 2px;
+}
+.twin-cr-img-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.twin-cr-thumb {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  background: var(--surface-2);
+}
+.twin-cr-thumb.active {
+  border-color: var(--primary);
+}
+.twin-cr-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.twin-cr-thumb-rm {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font-size: 10px;
+  display: grid;
+  place-items: center;
+}
+.twin-swatch.twin-swatch-blur {
+  background: linear-gradient(135deg, #2b2b2b, #525252);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+@media (max-width: 720px) {
+  .twin-cr-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .twin-cr-phone-stage {
+    max-width: 100%;
+    min-height: 190px;
+    max-height: 300px;
+  }
+}
+
+/* ---- Reels 60s Text & Image Cards (reels.html) ---- */
+.twin-reel-frame.is-story-reel {
+  background: #0d0d0d;
+}
+.twin-reel-story-progress {
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  gap: 5px;
+  z-index: 8;
+  pointer-events: none;
+}
+.twin-reel-story-progress-seg {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.28);
+  overflow: hidden;
+}
+.twin-reel-story-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #ffffff;
+  border-radius: 999px;
+  will-change: width;
+}
+.twin-reel-frame.is-story-reel .twin-reel-top-bar {
+  top: 20px;
+}
+.twin-reel-60s-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.56);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+.twin-reel-story-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  cursor: pointer;
+}
+.twin-reel-story-text-stage {
+  padding: 74px 68px 118px 24px;
+  text-align: center;
+}
+.twin-reel-story-text-body {
+  color: #ffffff;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.4;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-shadow: 0 3px 16px rgba(0, 0, 0, 0.28);
+  max-height: 100%;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.twin-reel-story-text-body::-webkit-scrollbar {
+  display: none;
+}
+.twin-reel-story-text-body.is-medium {
+  font-size: clamp(18px, 2.3vw, 23px);
+}
+.twin-reel-story-text-body.is-long {
+  font-size: clamp(15px, 1.9vw, 18.5px);
+  line-height: 1.48;
+}
+.twin-reel-story-img-bg {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  object-fit: cover;
+  filter: blur(28px) brightness(0.6);
+  transform: scale(1.08);
+  pointer-events: none;
+}
+.twin-reel-story-img-fg {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.twin-reel-frame.clean-mode .twin-reel-story-progress,
+.twin-reel-frame.clean-mode .twin-reel-60s-pill {
+  opacity: 0;
+  pointer-events: none;
 }
 
 

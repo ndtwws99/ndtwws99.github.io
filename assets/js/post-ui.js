@@ -1401,7 +1401,10 @@ export function renderPostCard(post, currentUser) {
               ${isPinned ? `<span class="twin-pin-float-badge">${SVG.pin}<span>Đã ghim</span></span>` : ""}
               ${postImgs.length > 1 ? `<span class="twin-pin-float-badge">${postImgs.length} ảnh</span>` : ""}
             </div>
-            ${saveOverlayBtnHtml}
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${post.reelEligible ? `<a href="./reels.html?id=${encodeURIComponent(post.id)}" class="twin-post-video-reel-link">Reels · ${Number(post.reelDuration) || 60}s</a>` : ""}
+              ${saveOverlayBtnHtml}
+            </div>
           </div>
           <div class="twin-pin-overlay-bottom">
             <button type="button" class="twin-pin-circle-btn btn-share-overlay" title="Sao chép liên kết" aria-label="Sao chép liên kết">${SVG.share}</button>
@@ -1489,7 +1492,10 @@ export function renderPostCard(post, currentUser) {
         <div class="twin-pin-text-stage twin-pin-story-stage" style="background:${escapeHtml(getStoryBgCss(post.bgId))};">
           <div class="twin-pin-text-stage-top">
             ${isPinned ? `<span class="twin-pin-float-badge">${SVG.pin}<span>Đã ghim</span></span>` : `<span></span>`}
-            ${saveOverlayBtnHtml}
+            <div style="display:flex;align-items:center;gap:6px;">
+              ${post.reelEligible ? `<a href="./reels.html?id=${encodeURIComponent(post.id)}" class="twin-post-video-reel-link">Reels · ${Number(post.reelDuration) || 60}s</a>` : ""}
+              ${saveOverlayBtnHtml}
+            </div>
           </div>
           <div class="twin-pin-story-text ${escapeHtml(post.fontClass || "font-bold")}">${textState.fullHtml}</div>
         </div>
@@ -2107,7 +2113,7 @@ function postSignature(p, currentUser) {
   const canManage = Boolean(currentUser && (currentUser.uid === p.authorUid || isUserAdmin(currentUser)));
   return JSON.stringify([
     p.content, Boolean(p.isHtml), p.privacy || "public", p.imageUrl, Array.isArray(p.imageUrls) ? p.imageUrls.join("|") : "", p.videoUrl || "", p.videoType || "", p.videoDuration || 0,
-    Boolean(p.storyStyle), p.bgId || "", p.fontClass || "",
+    Boolean(p.storyStyle), Boolean(p.reelEligible), p.reelType || "", p.bgId || "", p.fontClass || "",
     p.feeling, p.groupName, p.pageName, p.authorName, p.authorAvatar,
     Boolean(p.pinned), p.pinnedAt || 0, p.editedAt || 0,
     Number(p.sharesCount) || 0, Array.isArray(p.savedBy) ? p.savedBy.length : 0,
@@ -2129,7 +2135,25 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
     return;
   }
 
-  const useTwoColStagger = container.id === "twin-feed";
+  if (container.id === "twin-feed") {
+    container._lastRenderArgs = { posts, currentUser, emptyHtml };
+    if (!container._responsiveColBound && typeof window !== "undefined" && window.matchMedia) {
+      container._responsiveColBound = true;
+      const mq = window.matchMedia("(max-width: 767px)");
+      const onBreakChange = () => {
+        const a = container._lastRenderArgs;
+        if (a) renderPostList(container, a.posts, a.currentUser, a.emptyHtml);
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onBreakChange);
+      else if (mq.addListener) mq.addListener(onBreakChange);
+    }
+  }
+
+  const isMobileSingleCol =
+    typeof window !== "undefined" && window.matchMedia
+      ? window.matchMedia("(max-width: 767px)").matches
+      : false;
+  const useTwoColStagger = container.id === "twin-feed" && !isMobileSingleCol;
   let col1 = null;
   let col2 = null;
 
@@ -2137,11 +2161,13 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
     col1 = container.querySelector(":scope > .twin-masonry-col.is-col-1");
     col2 = container.querySelector(":scope > .twin-masonry-col.is-col-2");
     if (!col1 || !col2) {
-      container.innerHTML = "";
       col1 = document.createElement("div");
       col1.className = "twin-masonry-col is-col-1";
       col2 = document.createElement("div");
       col2.className = "twin-masonry-col is-col-2";
+      [...container.children].forEach((ch) => {
+        if (!ch.dataset.postId) ch.remove();
+      });
       container.append(col1, col2);
     } else {
       [...container.children].forEach((ch) => {
@@ -2149,7 +2175,9 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
       });
     }
   } else {
-    [...container.children].forEach((ch) => { if (!ch.dataset.postId) ch.remove(); });
+    [...container.children].forEach((ch) => {
+      if (!ch.dataset.postId) ch.remove();
+    });
   }
 
   const seen = new Set();

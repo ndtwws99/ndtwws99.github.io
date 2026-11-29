@@ -31,7 +31,7 @@
       <section class="twin-home-stories-panel" aria-label="Tin 24 giờ">
         <div class="twin-home-stories-head">
           <span class="twin-home-stories-title">Tin 24 giờ</span>
-          <button type="button" class="twin-home-create-pill" onclick="const s=document.getElementById('twin-create-sheet-backdrop');if(s){s.classList.add('open');}else{window.dispatchEvent(new CustomEvent('twin-open-story-create',{detail:{target:'story',tab:'text'}}));}">
+          <button type="button" class="twin-home-create-pill" onclick="window.dispatchEvent(new CustomEvent('twin-open-story-create',{detail:{target:'story',tab:'text'}}))">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
             <span>Đăng tin</span>
           </button>
@@ -193,18 +193,18 @@
     </aside>
   </main>
 
-  <!-- Modal Tạo Tin (24h) & Đăng dạng tin lên Trang chủ (Vĩnh viễn) -->
+  <!-- Modal Số 1: Tạo Tin 24 giờ (hiển thị trong ô tròn Tin của bạn) -->
   <div class="twin-modal-backdrop" id="create-story-modal">
-    <div class="twin-modal twin-cs-modal" style="max-width:480px;">
-      <div class="twin-cs-head">
-        <div style="min-width:0;">
-          <h2 id="cs-modal-title" style="font-size:18.5px;font-weight:800;line-height:1.2;">Tạo tin mới (24 giờ)</h2>
-          <p id="cs-policy-hint" class="twin-post-meta" style="margin-top:3px;">Chữ, ảnh hoặc video tối đa 60 giây · Hiển thị trong 24 giờ</p>
+    <div class="twin-modal twin-cs-modal twin-cs-story-only" style="max-width:448px;">
+      <div class="twin-cs-head" style="align-items:center;">
+        <div class="twin-cs-title-group" style="align-items:center;">
+          <span class="twin-cs-circle-badge" aria-hidden="true">24h</span>
+          <h2 id="cs-modal-title" style="font-size:18px;font-weight:800;line-height:1.2;">Đăng tin</h2>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
-          <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem">
+          <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem tin">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"/></svg>
-            <select id="cs-privacy-select" class="twin-feeling-select" aria-label="Quyền xem">
+            <select id="cs-privacy-select" class="twin-feeling-select" aria-label="Quyền xem tin">
               <option value="public">Công khai</option>
               <option value="friends">Bạn bè</option>
               <option value="private">Riêng tư</option>
@@ -214,39 +214,27 @@
         </div>
       </div>
 
-      <!-- Chọn nơi hiển thị: Tin 24h hoặc Trang chủ (Vĩnh viễn) -->
-      <div id="cs-dest-switch" class="twin-cs-dest-switch" role="tablist" aria-label="Nơi hiển thị">
-        <button type="button" id="cs-dest-story" class="twin-cs-dest-btn active" data-dest="story" role="tab" aria-selected="true">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
-          <span>Tin (24 giờ)</span>
-        </button>
-        <button type="button" id="cs-dest-feed" class="twin-cs-dest-btn" data-dest="feed" role="tab" aria-selected="false">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="6" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/><rect x="13.5" y="12.5" width="7" height="8" rx="2"/></svg>
-          <span>Trang chủ (Vĩnh viễn)</span>
-        </button>
-      </div>
-
-      <div class="twin-seg-tabs twin-cs-type-tabs" style="margin-bottom:14px;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;">
-        <button type="button" id="cs-tab-text" class="twin-seg-tab active">
+      <div class="twin-friends-tabs twin-cs-min-tabs" role="tablist" aria-label="Loại tin">
+        <button type="button" id="cs-tab-text" class="twin-friends-tab active" role="tab" aria-selected="true">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5V5h16v1.5"/><path d="M12 5v14"/><path d="M8.5 19h7"/></svg>
           <span>Chữ</span>
         </button>
-        <button type="button" id="cs-tab-image" class="twin-seg-tab">
+        <button type="button" id="cs-tab-image" class="twin-friends-tab" role="tab" aria-selected="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L6 20"/></svg>
           <span>Ảnh</span>
         </button>
-        <button type="button" id="cs-tab-video" class="twin-seg-tab">
+        <button type="button" id="cs-tab-video" class="twin-friends-tab" role="tab" aria-selected="false">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2.8"/><path d="m16.5 10.2 5-3v9.6l-5-3"/></svg>
-          <span>Video ≤60s</span>
+          <span id="cs-tab-video-label">Video</span>
         </button>
       </div>
 
-      <!-- Panel Tin văn bản (ô gọn ban đầu, tự mở rộng theo nội dung) -->
+      <!-- Panel Tin chữ -->
       <div id="cs-panel-text">
         <div id="cs-text-stage" class="twin-story-stage twin-story-stage-auto font-bold is-placeholder">
-          Bắt đầu nhập nội dung...
+          Nhập nội dung tin...
         </div>
-        <textarea id="cs-text-input" class="twin-textarea twin-cs-auto-textarea" rows="2" maxlength="600" placeholder="Nhập nội dung của bạn..."></textarea>
+        <textarea id="cs-text-input" class="twin-textarea twin-cs-auto-textarea" rows="2" maxlength="600" placeholder="Viết nội dung..."></textarea>
 
         <div style="margin-top:10px;">
           <div class="twin-post-meta" style="font-weight:600;margin-bottom:5px;">Màu nền</div>
@@ -255,12 +243,12 @@
 
         <div class="twin-cs-footer">
           <select id="cs-font-select" class="twin-select" style="width:auto;padding:6px 12px;font-size:13px;">
-            <option value="font-bold">Kiểu chữ: Đậm hiện đại</option>
-            <option value="">Kiểu chữ: Cơ bản</option>
-            <option value="font-italic">Kiểu chữ: Nghiêng</option>
-            <option value="font-mono">Kiểu chữ: Đơn cách (Mono)</option>
+            <option value="font-bold">Đậm hiện đại</option>
+            <option value="">Cơ bản</option>
+            <option value="font-italic">Nghiêng</option>
+            <option value="font-mono">Đơn cách (Mono)</option>
           </select>
-          <button type="button" id="cs-publish-text" class="twin-btn twin-btn-primary">Đăng tin 24h</button>
+          <button type="button" id="cs-publish-text" class="twin-btn twin-btn-primary">Đăng tin</button>
         </div>
       </div>
 
@@ -271,16 +259,16 @@
         </div>
         <label class="twin-btn twin-btn-secondary" style="width:100%;cursor:pointer;margin-bottom:10px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-          <span id="cs-img-label">Chọn ảnh từ thiết bị</span>
+          <span id="cs-img-label">Chọn ảnh</span>
           <input id="cs-img-input" type="file" accept="image/*" hidden />
         </label>
-        <input id="cs-img-caption" class="twin-input" type="text" maxlength="200" placeholder="Chú thích ngắn (tùy chọn)..." />
+        <input id="cs-img-caption" class="twin-input" type="text" maxlength="200" placeholder="Viết chú thích..." />
         <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-          <button type="button" id="cs-publish-img" class="twin-btn twin-btn-primary">Đăng tin ảnh 24h</button>
+          <button type="button" id="cs-publish-img" class="twin-btn twin-btn-primary">Đăng tin</button>
         </div>
       </div>
 
-      <!-- Panel Video ngắn (tối đa 60s) -->
+      <!-- Panel Tin video -->
       <div id="cs-panel-video" style="display:none;">
         <div id="cs-vid-preview-box" class="twin-story-preview-compact" style="display:none;">
           <video id="cs-vid-preview" class="twin-story-preview-media" controls playsinline muted></video>
@@ -288,11 +276,11 @@
         </div>
         <label class="twin-btn twin-btn-secondary" style="width:100%;cursor:pointer;margin-bottom:8px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/><path d="M8.5 3 11 9"/><path d="M14.5 3 17 9"/><polygon points="10.2 12.2 15.5 15.2 10.2 18.2 10.2 12.2" fill="currentColor" stroke="none"/></svg>
-          <span id="cs-vid-label">Chọn video ngắn (tối đa 60 giây)</span>
+          <span id="cs-vid-label">Chọn video</span>
           <input id="cs-vid-input" type="file" accept="video/*" hidden />
         </label>
         <div id="cs-vid-meta" class="twin-post-meta" style="display:none;margin-bottom:8px;font-weight:600;"></div>
-        <input id="cs-vid-caption" class="twin-input" type="text" maxlength="200" placeholder="Chú thích ngắn (tùy chọn)..." />
+        <input id="cs-vid-caption" class="twin-input" type="text" maxlength="200" placeholder="Viết chú thích..." />
         <div id="cs-vid-progress" class="twin-upload-progress" style="display:none;">
           <div class="twin-upload-progress-track">
             <div id="cs-vid-progress-fill" class="twin-upload-progress-fill" style="width:0%"></div>
@@ -300,13 +288,187 @@
           <span id="cs-vid-progress-text" class="twin-post-meta">Đang tải video 0%...</span>
         </div>
         <div style="display:flex;justify-content:flex-end;margin-top:12px;">
-          <button type="button" id="cs-publish-vid" class="twin-btn twin-btn-primary">Đăng tin video 24h</button>
+          <button type="button" id="cs-publish-vid" class="twin-btn twin-btn-primary">Đăng tin</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Modal Xem Tin (Văn bản, Ảnh & Video ngắn chuẩn tỉ lệ 9:16 + Thả tim + Tự chuyển + Xóa tin) -->
+  <!-- Modal Số 2: Đăng lên Trang chủ & Reels -->
+  <div class="twin-modal-backdrop" id="create-reel-modal">
+    <div class="twin-modal twin-cr-modal">
+      <div class="twin-cr-head" style="align-items:center;">
+        <div class="twin-cr-title-group" style="align-items:center;">
+          <span class="twin-cr-brand-ico" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="17" rx="4"/><path d="M3 9h18"/><path d="M8.5 3.5 11 9"/><path d="M14.5 3.5 17 9"/><polygon points="10.2 12 15.5 15 10.2 18 10.2 12" fill="currentColor" stroke="none"/></svg>
+          </span>
+          <h2 style="font-size:18.5px;font-weight:800;line-height:1.2;">Đăng lên Trang chủ &amp; Reels</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19Z"/></svg>
+            <select id="cr-privacy-select" class="twin-feeling-select" aria-label="Quyền xem">
+              <option value="public">Công khai</option>
+              <option value="friends">Bạn bè</option>
+              <option value="private">Riêng tư</option>
+            </select>
+          </div>
+          <button type="button" id="cr-close-btn" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
+        </div>
+      </div>
+
+      <div class="twin-friends-tabs twin-cr-tabs" role="tablist" aria-label="Định dạng đăng Reels">
+        <button type="button" id="cr-tab-text" class="twin-friends-tab active" role="tab" aria-selected="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5V5h16v1.5"/><path d="M12 5v14"/><path d="M8.5 19h7"/></svg>
+          <span>Chữ</span>
+        </button>
+        <button type="button" id="cr-tab-image" class="twin-friends-tab" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L6 20"/></svg>
+          <span>Ảnh</span>
+        </button>
+        <button type="button" id="cr-tab-video" class="twin-friends-tab" role="tab" aria-selected="false">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5.5" width="14" height="13" rx="2.8"/><path d="m16.5 10.2 5-3v9.6l-5-3"/></svg>
+          <span>Video</span>
+        </button>
+      </div>
+
+      <div class="twin-cr-body">
+        <!-- Cột trái: Khung xem trước trực tiếp (tự theo tỉ lệ gốc) -->
+        <div class="twin-cr-preview-col">
+          <div id="cr-phone-stage" class="twin-cr-phone-stage is-text-preview">
+            <div class="twin-cr-phone-progress" id="cr-preview-progress" aria-hidden="true">
+              <div class="twin-cr-phone-progress-seg"><div class="twin-cr-phone-progress-fill"></div></div>
+            </div>
+            <span id="cr-preview-badge" class="twin-cr-preview-badge" style="display:none;"></span>
+
+            <!-- Xem trước Chữ -->
+            <div id="cr-preview-text-wrap" class="twin-cr-preview-text font-bold is-placeholder">
+              Nội dung sẽ hiển thị tại đây...
+            </div>
+
+            <!-- Xem trước Ảnh -->
+            <div id="cr-preview-img-wrap" class="twin-cr-preview-img-wrap" style="display:none;">
+              <img id="cr-preview-img-bg" class="twin-cr-preview-img-bg" alt="" aria-hidden="true" />
+              <img id="cr-preview-img-fg" class="twin-cr-preview-img-fg" alt="Xem trước ảnh" style="display:none;" />
+              <div id="cr-preview-img-empty" class="twin-cr-preview-empty">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15.5-5-5L6 20"/></svg>
+                <span>Chọn ảnh</span>
+              </div>
+            </div>
+
+            <!-- Xem trước Video -->
+            <div id="cr-preview-vid-wrap" class="twin-cr-preview-vid-wrap" style="display:none;">
+              <video id="cr-vid-preview" class="twin-cr-preview-video" controls playsinline muted style="display:none;"></video>
+              <div id="cr-preview-vid-empty" class="twin-cr-preview-empty">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5.5" width="14" height="13" rx="2.8"/><path d="m16.5 10.2 5-3v9.6l-5-3"/></svg>
+                <span>Chọn video</span>
+              </div>
+            </div>
+
+            <div class="twin-cr-phone-footer" id="cr-preview-footer">
+              <div class="twin-cr-phone-author">
+                <img id="cr-preview-avatar" class="twin-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' fill='%23262626'/%3E%3C/svg%3E" alt="" />
+                <span id="cr-preview-name">Bạn</span>
+              </div>
+              <p id="cr-preview-caption" class="twin-cr-phone-caption" style="display:none;"></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cột phải: Bảng điều khiển nhập liệu -->
+        <div class="twin-cr-controls-col">
+          <!-- Panel Chữ -->
+          <div id="cr-panel-text" class="twin-cr-panel">
+            <label class="twin-field-label" for="cr-text-input">Nội dung</label>
+            <textarea id="cr-text-input" class="twin-textarea" rows="4" maxlength="600" placeholder="Nhập nội dung..."></textarea>
+
+            <div>
+              <div class="twin-field-label" style="margin-bottom:6px;">Màu nền</div>
+              <div id="cr-swatch-row" class="twin-swatch-row"></div>
+            </div>
+
+            <div>
+              <label class="twin-field-label" for="cr-font-select">Kiểu chữ</label>
+              <select id="cr-font-select" class="twin-select">
+                <option value="font-bold">Đậm hiện đại</option>
+                <option value="">Cơ bản</option>
+                <option value="font-italic">Nghiêng thanh lịch</option>
+                <option value="font-mono">Đơn cách (Mono)</option>
+              </select>
+            </div>
+
+            <div class="twin-cr-actions">
+              <button type="button" id="cr-publish-text" class="twin-btn twin-btn-primary" style="width:100%;">Đăng</button>
+            </div>
+          </div>
+
+          <!-- Panel Ảnh -->
+          <div id="cr-panel-image" class="twin-cr-panel" style="display:none;">
+            <label class="twin-btn twin-btn-secondary" style="width:100%;cursor:pointer;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              <span id="cr-img-label">Chọn ảnh</span>
+              <input id="cr-img-input" type="file" accept="image/*" multiple hidden />
+            </label>
+
+            <div id="cr-img-thumbs" class="twin-cr-img-thumbs" style="display:none;"></div>
+
+            <div>
+              <div class="twin-field-label" style="margin-bottom:6px;">Màu nền</div>
+              <div id="cr-img-bg-row" class="twin-swatch-row"></div>
+            </div>
+
+            <div>
+              <label class="twin-field-label" for="cr-img-caption">Chú thích</label>
+              <textarea id="cr-img-caption" class="twin-textarea" rows="2" maxlength="300" placeholder="Viết chú thích..."></textarea>
+            </div>
+
+            <div id="cr-img-progress" class="twin-upload-progress" style="display:none;">
+              <div class="twin-upload-progress-track">
+                <div id="cr-img-progress-fill" class="twin-upload-progress-fill" style="width:0%"></div>
+              </div>
+              <span id="cr-img-progress-text" class="twin-post-meta">Đang tải ảnh...</span>
+            </div>
+
+            <div class="twin-cr-actions">
+              <button type="button" id="cr-publish-img" class="twin-btn twin-btn-primary" style="width:100%;">Đăng</button>
+            </div>
+          </div>
+
+          <!-- Panel Video -->
+          <div id="cr-panel-video" class="twin-cr-panel" style="display:none;">
+            <label class="twin-btn twin-btn-secondary" style="width:100%;cursor:pointer;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M3 9h18"/><path d="M8.5 3 11 9"/><path d="M14.5 3 17 9"/><polygon points="10.2 12.2 15.5 15.2 10.2 18.2 10.2 12.2" fill="currentColor" stroke="none"/></svg>
+              <span id="cr-vid-label">Chọn video</span>
+              <input id="cr-vid-input" type="file" accept="video/*" hidden />
+            </label>
+
+            <div id="cr-vid-meta-row" style="display:none;align-items:center;justify-content:space-between;gap:8px;">
+              <span id="cr-vid-meta" class="twin-post-meta" style="font-weight:600;"></span>
+              <button type="button" id="cr-vid-remove" class="twin-btn twin-btn-ghost twin-btn-sm" style="color:var(--danger);padding:3px 8px;">Bỏ chọn</button>
+            </div>
+
+            <div>
+              <label class="twin-field-label" for="cr-vid-caption">Mô tả</label>
+              <textarea id="cr-vid-caption" class="twin-textarea" rows="3" maxlength="500" placeholder="Viết mô tả..."></textarea>
+            </div>
+
+            <div id="cr-vid-progress" class="twin-upload-progress" style="display:none;">
+              <div class="twin-upload-progress-track">
+                <div id="cr-vid-progress-fill" class="twin-upload-progress-fill" style="width:0%"></div>
+              </div>
+              <span id="cr-vid-progress-text" class="twin-post-meta">Đang tải video 0%...</span>
+            </div>
+
+            <div class="twin-cr-actions">
+              <button type="button" id="cr-publish-vid" class="twin-btn twin-btn-primary" style="width:100%;">Đăng</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Xem Tin (Tự động theo tỉ lệ gốc của ảnh/video & văn bản) -->
   <div class="twin-modal-backdrop twin-story-modal-backdrop" id="story-modal">
     <div class="twin-modal twin-story-viewer-modal">
       <div class="twin-story-viewer-stage">
@@ -566,20 +728,13 @@
     });
 
     function openStoryModalFromAction(arg = "text") {
-      const opts = typeof arg === "string" ? { target: "story", tab: arg } : (arg || {});
-      const nextTarget = opts.target === "feed" ? "feed" : "story";
-      const nextTab = opts.tab === "image" || opts.tab === "video" ? opts.tab : "text";
-      if (nextTarget === "story") {
-        if (!canPublishStoryNow()) return;
-      } else {
-        if (!requireMemberAction(me, "đăng dạng tin lên Trang chủ")) return;
-        const cfg = getSiteSettings();
-        if (cfg.readOnlyMode && !isUserAdmin(me)) {
-          showToast("Hệ thống đang ở chế độ chỉ đọc. Chỉ Admin được đăng nội dung mới.");
-          return;
-        }
+      const opts = typeof arg === "string" ? { tab: arg } : (arg || {});
+      if (opts.target === "feed" || opts.target === "reel") {
+        openReelModalFromAction(opts.tab || "text");
+        return;
       }
-      switchStoryTarget(nextTarget);
+      const nextTab = opts.tab === "image" || opts.tab === "video" ? opts.tab : "text";
+      if (!canPublishStoryNow()) return;
       syncSitePolicyUI({ skipStories: true });
       switchStoryCreateTab(nextTab);
       createStoryModal.classList.add("open");
@@ -588,8 +743,30 @@
       }
     }
 
+    function openReelModalFromAction(arg = "text") {
+      const opts = typeof arg === "string" ? { tab: arg } : (arg || {});
+      const nextTab = opts.tab === "image" || opts.tab === "video" ? opts.tab : "text";
+      if (!requireMemberAction(me, "đăng nội dung lên Trang chủ & Reels")) return;
+      const cfg = getSiteSettings();
+      if (cfg.readOnlyMode && !isUserAdmin(me)) {
+        showToast("Hệ thống đang ở chế độ chỉ đọc. Chỉ Admin được đăng nội dung mới.");
+        return;
+      }
+      if (crPreviewAvatar && me) crPreviewAvatar.src = me.avatar || DEFAULT_AVATAR;
+      if (crPreviewName && me) crPreviewName.textContent = me.name || "Bạn";
+      switchReelCreateTab(nextTab);
+      createReelModal.classList.add("open");
+      if (nextTab === "text") {
+        setTimeout(() => crTextInput?.focus(), 60);
+      }
+    }
+
     window.addEventListener("twin-open-story-create", (e) => {
-      openStoryModalFromAction(e?.detail || { target: "story", tab: "text" });
+      openStoryModalFromAction(e?.detail || { tab: "text" });
+    });
+
+    window.addEventListener("twin-open-reel-create", (e) => {
+      openReelModalFromAction(e?.detail || { tab: "text" });
     });
 
     const communityDrawer = document.getElementById("twin-community-drawer");
@@ -760,16 +937,15 @@
 
     document.getElementById("post-preview-remove").onclick = () => clearComposerMedia();
 
-    // ---- Story & Permanent Home Story-Card Creator Modal (Chữ, Ảnh, Video ≤ 60s) ----
+    // ---- Modal Số 1: Tạo Tin 24 giờ (Chữ, Ảnh, Video ≤ 60s — hiển thị trong ô tròn Tin của bạn) ----
     const createStoryModal = document.getElementById("create-story-modal");
     const csModalTitle = document.getElementById("cs-modal-title");
     const csPolicyHint = document.getElementById("cs-policy-hint");
     const csPrivacySelect = document.getElementById("cs-privacy-select");
-    const csDestStory = document.getElementById("cs-dest-story");
-    const csDestFeed = document.getElementById("cs-dest-feed");
     const csTabText = document.getElementById("cs-tab-text");
     const csTabImage = document.getElementById("cs-tab-image");
     const csTabVideo = document.getElementById("cs-tab-video");
+    const csTabVideoLabel = document.getElementById("cs-tab-video-label");
     const csPanelText = document.getElementById("cs-panel-text");
     const csPanelImage = document.getElementById("cs-panel-image");
     const csPanelVideo = document.getElementById("cs-panel-video");
@@ -791,11 +967,7 @@
     const csVidProgress = document.getElementById("cs-vid-progress");
     const csVidProgressFill = document.getElementById("cs-vid-progress-fill");
     const csVidProgressText = document.getElementById("cs-vid-progress-text");
-    const csPublishTextBtn = document.getElementById("cs-publish-text");
-    const csPublishImgBtn = document.getElementById("cs-publish-img");
-    const csPublishVidBtn = document.getElementById("cs-publish-vid");
 
-    let activeStoryTarget = "story"; // "story" (24h) | "feed" (vĩnh viễn trên Trang chủ)
     let selectedStoryBg = STORY_BACKGROUNDS[0].id;
     let selectedStoryFile = null;
     let selectedStoryVideoFile = null;
@@ -805,70 +977,53 @@
     let storyVideoTooLong = false;
     let storyVideoObjUrl = "";
 
-    function getPublishBtnLabels() {
-      if (activeStoryTarget === "feed") {
-        return {
-          text: "Đăng lên Trang chủ",
-          img: "Đăng ảnh lên Trang chủ",
-          vid: "Đăng video lên Trang chủ"
-        };
-      }
-      return {
-        text: "Đăng tin 24h",
-        img: "Đăng tin ảnh 24h",
-        vid: "Đăng tin video 24h"
-      };
+    function getEmptyStoryVideoLabel() {
+      return "Chọn video";
     }
 
-    function switchStoryTarget(target) {
-      activeStoryTarget = target === "feed" ? "feed" : "story";
-      const isFeed = activeStoryTarget === "feed";
-      csDestStory?.classList.toggle("active", !isFeed);
-      csDestStory?.setAttribute("aria-selected", !isFeed ? "true" : "false");
-      csDestFeed?.classList.toggle("active", isFeed);
-      csDestFeed?.setAttribute("aria-selected", isFeed ? "true" : "false");
-      const cfg = getSiteSettings();
-      const maxSec = cfg.maxShortVideoSec || 60;
-      const hours = cfg.storyDurationHours || 24;
-      if (csModalTitle) {
-        csModalTitle.textContent = isFeed ? "Đăng dạng tin lên Trang chủ" : `Tạo tin mới (${hours} giờ)`;
+    function syncSelectedStoryVideoLimit({ toast = false } = {}) {
+      if (!selectedStoryVideoFile) {
+        storyVideoTooLong = false;
+        if (csVidLabel) csVidLabel.textContent = getEmptyStoryVideoLabel();
+        return;
       }
-      if (csPolicyHint) {
-        csPolicyHint.textContent = isFeed
-          ? `Chữ, ảnh hoặc video tối đa ${maxSec} giây · Hiển thị vĩnh viễn trên Trang chủ`
-          : `Chữ, ảnh hoặc video tối đa ${maxSec} giây · Hiển thị trong ${hours} giờ`;
+      const maxSec = getSiteSettings().maxShortVideoSec || 60;
+      const sizeMb = (selectedStoryVideoFile.size / (1024 * 1024)).toFixed(1);
+      if (selectedStoryVideoDuration > maxSec) {
+        storyVideoTooLong = true;
+        csVidMeta.style.color = "var(--danger)";
+        csVidMeta.textContent = `Thời lượng ${formatDuration(selectedStoryVideoDuration)} vượt quá giới hạn ${maxSec} giây cho Tin 24 giờ!`;
+        if (toast) showToast(`Video Tin 24 giờ chỉ cho phép tối đa ${maxSec} giây.`);
+      } else {
+        storyVideoTooLong = false;
+        csVidMeta.style.color = "";
+        csVidMeta.textContent = `${selectedStoryVideoDuration ? `Thời lượng: ${formatDuration(selectedStoryVideoDuration)} · ` : ""}${sizeMb} MB`;
       }
-      const labels = getPublishBtnLabels();
-      if (csPublishTextBtn && !csPublishTextBtn.disabled) csPublishTextBtn.textContent = labels.text;
-      if (csPublishImgBtn && !csPublishImgBtn.disabled) csPublishImgBtn.textContent = labels.img;
-      if (csPublishVidBtn && !csPublishVidBtn.disabled) csPublishVidBtn.textContent = labels.vid;
     }
 
-    csDestStory?.addEventListener("click", () => switchStoryTarget("story"));
-    csDestFeed?.addEventListener("click", () => switchStoryTarget("feed"));
+    function syncStory24hPolicyTexts() {
+      if (csModalTitle) csModalTitle.textContent = "Đăng tin";
+      if (csTabVideoLabel) csTabVideoLabel.textContent = "Video";
+      syncSelectedStoryVideoLimit();
+    }
 
     function syncStoryTextStageLayout() {
       const val = csTextInput.value;
       const trimmed = val.trim();
       const isEmpty = !trimmed;
-      csTextStage.textContent = isEmpty ? "Bắt đầu nhập nội dung..." : val;
+      csTextStage.textContent = isEmpty ? "Nhập nội dung tin..." : val;
       csTextStage.classList.toggle("is-placeholder", isEmpty);
       const len = trimmed.length;
       const lines = trimmed ? trimmed.split(/\r?\n/).length : 1;
       csTextStage.classList.toggle("is-medium", len > 70 || lines >= 3);
       csTextStage.classList.toggle("is-long", len > 160 || lines >= 6);
-      // Tự co giãn ô nhập chữ theo nội dung
       csTextInput.style.height = "auto";
       csTextInput.style.height = `${Math.min(Math.max(csTextInput.scrollHeight, 62), 180)}px`;
     }
 
     function syncSitePolicyUI({ skipStories = false } = {}) {
       const cfg = getSiteSettings();
-      const maxSec = cfg.maxShortVideoSec || 60;
-      switchStoryTarget(activeStoryTarget);
-      if (!selectedStoryVideoFile && csVidLabel) {
-        csVidLabel.textContent = `Chọn video ngắn (tối đa ${maxSec} giây)`;
-      }
+      syncStory24hPolicyTexts();
       if (postVideoLabel) {
         const allowVid = cfg.allowVideoPosts || isUserAdmin(me);
         postVideoLabel.style.display = allowVid ? "inline-flex" : "none";
@@ -898,8 +1053,7 @@
       csVidPreviewBox.style.display = "none";
       csVidMeta.style.display = "none";
       csVidMeta.style.color = "";
-      const maxSec = getSiteSettings().maxShortVideoSec || 60;
-      csVidLabel.textContent = `Chọn video ngắn (tối đa ${maxSec} giây)`;
+      csVidLabel.textContent = getEmptyStoryVideoLabel();
     }
 
     function renderSwatches() {
@@ -930,8 +1084,11 @@
 
     function switchStoryCreateTab(tab) {
       csTabText.classList.toggle("active", tab === "text");
+      csTabText.setAttribute("aria-selected", tab === "text" ? "true" : "false");
       csTabImage.classList.toggle("active", tab === "image");
+      csTabImage.setAttribute("aria-selected", tab === "image" ? "true" : "false");
       csTabVideo.classList.toggle("active", tab === "video");
+      csTabVideo.setAttribute("aria-selected", tab === "video" ? "true" : "false");
       csPanelText.style.display = tab === "text" ? "block" : "none";
       csPanelImage.style.display = tab === "image" ? "block" : "none";
       csPanelVideo.style.display = tab === "video" ? "block" : "none";
@@ -955,7 +1112,7 @@
         csImgLabel.textContent = "Đổi ảnh: " + selectedStoryFile.name;
       } else {
         csImgPreviewBox.style.display = "none";
-        csImgLabel.textContent = "Chọn ảnh từ thiết bị";
+        csImgLabel.textContent = "Chọn ảnh";
       }
     };
 
@@ -965,7 +1122,6 @@
       if (!f) return;
       const cfg = getSiteSettings();
       const maxMb = cfg.maxVideoSizeMb || 100;
-      const maxSec = cfg.maxShortVideoSec || 60;
       if (!f.type || !f.type.startsWith("video/")) {
         showToast("Vui lòng chọn tệp video hợp lệ.");
         return;
@@ -988,16 +1144,346 @@
       selectedStoryVideoDuration = meta.duration || 0;
       selectedStoryVideoWidth = meta.width || 0;
       selectedStoryVideoHeight = meta.height || 0;
-      if (selectedStoryVideoDuration > maxSec) {
-        storyVideoTooLong = true;
-        csVidMeta.style.color = "var(--danger)";
-        csVidMeta.textContent = `Thời lượng ${formatDuration(selectedStoryVideoDuration)} vượt quá giới hạn ${maxSec} giây!`;
-        showToast(`Video chỉ cho phép tối đa ${maxSec} giây.`);
+      syncSelectedStoryVideoLimit({ toast: true });
+    };
+
+    // ---- Modal Số 2: Studio Đăng lên Trang chủ & Reels (Chữ 60s · Ảnh 60s · Video gốc) ----
+    const createReelModal = document.getElementById("create-reel-modal");
+    const crPrivacySelect = document.getElementById("cr-privacy-select");
+    const crTabText = document.getElementById("cr-tab-text");
+    const crTabImage = document.getElementById("cr-tab-image");
+    const crTabVideo = document.getElementById("cr-tab-video");
+    const crPanelText = document.getElementById("cr-panel-text");
+    const crPanelImage = document.getElementById("cr-panel-image");
+    const crPanelVideo = document.getElementById("cr-panel-video");
+    const crPhoneStage = document.getElementById("cr-phone-stage");
+    const crPreviewProgress = document.getElementById("cr-preview-progress");
+    const crPreviewBadge = document.getElementById("cr-preview-badge");
+    const crPreviewTextWrap = document.getElementById("cr-preview-text-wrap");
+    const crPreviewImgWrap = document.getElementById("cr-preview-img-wrap");
+    const crPreviewImgBg = document.getElementById("cr-preview-img-bg");
+    const crPreviewImgFg = document.getElementById("cr-preview-img-fg");
+    const crPreviewImgEmpty = document.getElementById("cr-preview-img-empty");
+    const crPreviewVidWrap = document.getElementById("cr-preview-vid-wrap");
+    const crVidPreview = document.getElementById("cr-vid-preview");
+    const crPreviewVidEmpty = document.getElementById("cr-preview-vid-empty");
+    const crPreviewAvatar = document.getElementById("cr-preview-avatar");
+    const crPreviewName = document.getElementById("cr-preview-name");
+    const crPreviewCaption = document.getElementById("cr-preview-caption");
+    const crTextInput = document.getElementById("cr-text-input");
+    const crFontSelect = document.getElementById("cr-font-select");
+    const crSwatchRow = document.getElementById("cr-swatch-row");
+    const crImgInput = document.getElementById("cr-img-input");
+    const crImgLabel = document.getElementById("cr-img-label");
+    const crImgThumbs = document.getElementById("cr-img-thumbs");
+    const crImgBgRow = document.getElementById("cr-img-bg-row");
+    const crImgCaption = document.getElementById("cr-img-caption");
+    const crImgProgress = document.getElementById("cr-img-progress");
+    const crImgProgressFill = document.getElementById("cr-img-progress-fill");
+    const crImgProgressText = document.getElementById("cr-img-progress-text");
+    const crVidInput = document.getElementById("cr-vid-input");
+    const crVidLabel = document.getElementById("cr-vid-label");
+    const crVidMetaRow = document.getElementById("cr-vid-meta-row");
+    const crVidMeta = document.getElementById("cr-vid-meta");
+    const crVidCaption = document.getElementById("cr-vid-caption");
+    const crVidProgress = document.getElementById("cr-vid-progress");
+    const crVidProgressFill = document.getElementById("cr-vid-progress-fill");
+    const crVidProgressText = document.getElementById("cr-vid-progress-text");
+
+    let activeReelTab = "text";
+    let selectedReelTextBg = STORY_BACKGROUNDS[0].id;
+    let selectedReelImgBg = "blur";
+    let selectedReelImages = []; // [{ file, url }]
+    let activeReelImgIdx = 0;
+    let selectedReelVideoFile = null;
+    let selectedReelVideoDuration = 0;
+    let selectedReelVideoWidth = 0;
+    let selectedReelVideoHeight = 0;
+    let reelVideoObjUrl = "";
+
+    function syncReelPreviewCaption() {
+      if (!crPreviewCaption) return;
+      const cap =
+        activeReelTab === "image"
+          ? crImgCaption.value.trim()
+          : activeReelTab === "video"
+            ? crVidCaption.value.trim()
+            : "";
+      crPreviewCaption.textContent = cap;
+      crPreviewCaption.style.display = cap ? "block" : "none";
+    }
+
+    function syncReelTextPreview() {
+      const val = crTextInput.value;
+      const trimmed = val.trim();
+      const isEmpty = !trimmed;
+      crPreviewTextWrap.textContent = isEmpty ? "Nội dung sẽ hiển thị tại đây..." : val;
+      crPreviewTextWrap.className = `twin-cr-preview-text ${crFontSelect.value}${isEmpty ? " is-placeholder" : ""}${trimmed.length > 90 ? " is-medium" : ""}${trimmed.length > 200 ? " is-long" : ""}`;
+      crPreviewTextWrap.style.background = getStoryBgCss(selectedReelTextBg);
+    }
+
+    function setReelPreviewStageAspect(w, h) {
+      if (!crPhoneStage) return;
+      if (w > 0 && h > 0) {
+        const ratio = Math.min(Math.max(w / h, 0.56), 1.85);
+        crPhoneStage.classList.remove("is-text-preview");
+        crPhoneStage.style.setProperty("--cr-ar", `${ratio.toFixed(4)}`);
       } else {
-        storyVideoTooLong = false;
-        csVidMeta.style.color = "";
-        csVidMeta.textContent = `${selectedStoryVideoDuration ? `Thời lượng: ${formatDuration(selectedStoryVideoDuration)} · ` : ""}${sizeMb} MB`;
+        crPhoneStage.style.removeProperty("--cr-ar");
       }
+    }
+
+    crPreviewImgFg.addEventListener("load", () => {
+      if (activeReelTab === "image" && crPreviewImgFg.naturalWidth && crPreviewImgFg.naturalHeight) {
+        setReelPreviewStageAspect(crPreviewImgFg.naturalWidth, crPreviewImgFg.naturalHeight);
+      }
+    });
+    crVidPreview.addEventListener("loadedmetadata", () => {
+      if (activeReelTab === "video" && crVidPreview.videoWidth && crVidPreview.videoHeight) {
+        setReelPreviewStageAspect(crVidPreview.videoWidth, crVidPreview.videoHeight);
+      }
+    });
+
+    function syncReelImagePreview() {
+      const count = selectedReelImages.length;
+      if (activeReelTab === "image") {
+        const segs = Math.max(count, 1);
+        crPreviewProgress.innerHTML = Array.from({ length: segs }, (_, idx) =>
+          `<div class="twin-cr-phone-progress-seg"><div class="twin-cr-phone-progress-fill" style="width:${idx < activeReelImgIdx ? 100 : idx === activeReelImgIdx ? 55 : 0}%"></div></div>`
+        ).join("");
+      }
+      if (!count) {
+        crPreviewImgFg.style.display = "none";
+        crPreviewImgFg.removeAttribute("src");
+        crPreviewImgBg.style.display = "none";
+        crPreviewImgBg.removeAttribute("src");
+        crPreviewImgEmpty.style.display = "flex";
+        crPreviewImgWrap.style.background = selectedReelImgBg === "blur" ? "#111111" : getStoryBgCss(selectedReelImgBg);
+        crImgThumbs.style.display = "none";
+        crImgThumbs.innerHTML = "";
+        crImgLabel.textContent = "Chọn ảnh";
+        if (activeReelTab === "image") setReelPreviewStageAspect(0, 0);
+        return;
+      }
+      if (activeReelImgIdx >= count) activeReelImgIdx = 0;
+      const current = selectedReelImages[activeReelImgIdx];
+      crPreviewImgEmpty.style.display = "none";
+      crPreviewImgFg.src = current.url;
+      crPreviewImgFg.style.display = "block";
+      if (activeReelTab === "image" && crPreviewImgFg.complete && crPreviewImgFg.naturalWidth) {
+        setReelPreviewStageAspect(crPreviewImgFg.naturalWidth, crPreviewImgFg.naturalHeight);
+      }
+      if (selectedReelImgBg === "blur") {
+        crPreviewImgBg.src = current.url;
+        crPreviewImgBg.style.display = "block";
+        crPreviewImgWrap.style.background = "#0e0e0e";
+      } else {
+        crPreviewImgBg.style.display = "none";
+        crPreviewImgWrap.style.background = getStoryBgCss(selectedReelImgBg);
+      }
+      crImgLabel.textContent = count === 1 ? "Thêm hoặc đổi ảnh (1/6)" : `Đã chọn ${count}/6 ảnh · Thêm ảnh`;
+      crImgThumbs.style.display = "flex";
+      crImgThumbs.innerHTML = "";
+      selectedReelImages.forEach((item, idx) => {
+        const tile = document.createElement("div");
+        tile.className = `twin-cr-thumb${idx === activeReelImgIdx ? " active" : ""}`;
+        tile.innerHTML = `
+          <img src="${item.url}" alt="Ảnh ${idx + 1}" />
+          <button type="button" class="twin-cr-thumb-rm" title="Bỏ ảnh" aria-label="Bỏ ảnh">✕</button>
+        `;
+        tile.addEventListener("click", (e) => {
+          if (e.target.closest(".twin-cr-thumb-rm")) return;
+          activeReelImgIdx = idx;
+          syncReelImagePreview();
+        });
+        tile.querySelector(".twin-cr-thumb-rm").addEventListener("click", (e) => {
+          e.stopPropagation();
+          URL.revokeObjectURL(item.url);
+          selectedReelImages.splice(idx, 1);
+          if (activeReelImgIdx >= selectedReelImages.length) activeReelImgIdx = Math.max(0, selectedReelImages.length - 1);
+          syncReelImagePreview();
+        });
+        crImgThumbs.appendChild(tile);
+      });
+    }
+
+    function clearReelImages() {
+      selectedReelImages.forEach((it) => URL.revokeObjectURL(it.url));
+      selectedReelImages = [];
+      activeReelImgIdx = 0;
+      crImgInput.value = "";
+      syncReelImagePreview();
+    }
+
+    function clearReelVideo() {
+      if (reelVideoObjUrl) {
+        URL.revokeObjectURL(reelVideoObjUrl);
+        reelVideoObjUrl = "";
+      }
+      selectedReelVideoFile = null;
+      selectedReelVideoDuration = 0;
+      selectedReelVideoWidth = 0;
+      selectedReelVideoHeight = 0;
+      crVidInput.value = "";
+      crVidPreview.pause();
+      crVidPreview.removeAttribute("src");
+      crVidPreview.load();
+      crVidPreview.style.display = "none";
+      crPreviewVidEmpty.style.display = "flex";
+      crVidMetaRow.style.display = "none";
+      crVidLabel.textContent = "Chọn video";
+      if (activeReelTab === "video") setReelPreviewStageAspect(0, 0);
+    }
+
+    function renderReelTextSwatches() {
+      crSwatchRow.innerHTML = "";
+      STORY_BACKGROUNDS.forEach((bg) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `twin-swatch ${bg.id === selectedReelTextBg ? "active" : ""}`;
+        b.style.background = bg.css;
+        b.title = bg.label;
+        b.onclick = () => {
+          selectedReelTextBg = bg.id;
+          syncReelTextPreview();
+          renderReelTextSwatches();
+        };
+        crSwatchRow.appendChild(b);
+      });
+    }
+
+    function renderReelImgBgSwatches() {
+      crImgBgRow.innerHTML = "";
+      const blurBtn = document.createElement("button");
+      blurBtn.type = "button";
+      blurBtn.className = `twin-swatch twin-swatch-blur ${selectedReelImgBg === "blur" ? "active" : ""}`;
+      blurBtn.title = "Nền mờ theo ảnh";
+      blurBtn.textContent = "Mờ";
+      blurBtn.onclick = () => {
+        selectedReelImgBg = "blur";
+        syncReelImagePreview();
+        renderReelImgBgSwatches();
+      };
+      crImgBgRow.appendChild(blurBtn);
+      STORY_BACKGROUNDS.forEach((bg) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `twin-swatch ${bg.id === selectedReelImgBg ? "active" : ""}`;
+        b.style.background = bg.css;
+        b.title = bg.label;
+        b.onclick = () => {
+          selectedReelImgBg = bg.id;
+          syncReelImagePreview();
+          renderReelImgBgSwatches();
+        };
+        crImgBgRow.appendChild(b);
+      });
+    }
+
+    function switchReelCreateTab(tab) {
+      activeReelTab = tab === "image" || tab === "video" ? tab : "text";
+      crTabText.classList.toggle("active", activeReelTab === "text");
+      crTabText.setAttribute("aria-selected", activeReelTab === "text" ? "true" : "false");
+      crTabImage.classList.toggle("active", activeReelTab === "image");
+      crTabImage.setAttribute("aria-selected", activeReelTab === "image" ? "true" : "false");
+      crTabVideo.classList.toggle("active", activeReelTab === "video");
+      crTabVideo.setAttribute("aria-selected", activeReelTab === "video" ? "true" : "false");
+
+      crPanelText.style.display = activeReelTab === "text" ? "flex" : "none";
+      crPanelImage.style.display = activeReelTab === "image" ? "flex" : "none";
+      crPanelVideo.style.display = activeReelTab === "video" ? "flex" : "none";
+
+      crPreviewTextWrap.style.display = activeReelTab === "text" ? "flex" : "none";
+      crPreviewImgWrap.style.display = activeReelTab === "image" ? "flex" : "none";
+      crPreviewVidWrap.style.display = activeReelTab === "video" ? "flex" : "none";
+
+      if (activeReelTab !== "video") crVidPreview.pause();
+
+      if (activeReelTab === "video") {
+        crPreviewProgress.style.display = "none";
+        if (crPhoneStage) crPhoneStage.classList.remove("is-text-preview");
+        setReelPreviewStageAspect(selectedReelVideoWidth || crVidPreview.videoWidth, selectedReelVideoHeight || crVidPreview.videoHeight);
+      } else {
+        crPreviewProgress.style.display = "flex";
+        if (activeReelTab === "text") {
+          if (crPhoneStage) {
+            crPhoneStage.classList.add("is-text-preview");
+            crPhoneStage.style.removeProperty("--cr-ar");
+          }
+          crPreviewProgress.innerHTML = `<div class="twin-cr-phone-progress-seg"><div class="twin-cr-phone-progress-fill" style="width:45%"></div></div>`;
+        } else {
+          if (crPhoneStage) crPhoneStage.classList.remove("is-text-preview");
+          syncReelImagePreview();
+        }
+      }
+      syncReelPreviewCaption();
+    }
+
+    renderReelTextSwatches();
+    renderReelImgBgSwatches();
+    syncReelTextPreview();
+    syncReelImagePreview();
+
+    crTextInput.addEventListener("input", syncReelTextPreview);
+    crFontSelect.addEventListener("change", syncReelTextPreview);
+    crImgCaption.addEventListener("input", syncReelPreviewCaption);
+    crVidCaption.addEventListener("input", syncReelPreviewCaption);
+
+    crTabText.onclick = () => switchReelCreateTab("text");
+    crTabImage.onclick = () => switchReelCreateTab("image");
+    crTabVideo.onclick = () => switchReelCreateTab("video");
+
+    document.getElementById("cr-close-btn").onclick = () => {
+      crVidPreview.pause();
+      createReelModal.classList.remove("open");
+    };
+    document.getElementById("cr-vid-remove").onclick = clearReelVideo;
+
+    crImgInput.onchange = () => {
+      const picked = [...(crImgInput.files || [])].filter((f) => f && f.type && f.type.startsWith("image/"));
+      crImgInput.value = "";
+      if (!picked.length) return;
+      const remaining = Math.max(0, 6 - selectedReelImages.length);
+      if (picked.length > remaining) {
+        showToast("Tin ảnh Reels 60s hỗ trợ tối đa 6 ảnh.");
+      }
+      picked.slice(0, remaining).forEach((file) => {
+        selectedReelImages.push({ file, url: URL.createObjectURL(file) });
+      });
+      activeReelImgIdx = Math.max(0, selectedReelImages.length - 1);
+      syncReelImagePreview();
+    };
+
+    crVidInput.onchange = async () => {
+      const f = crVidInput.files[0] || null;
+      clearReelVideo();
+      if (!f) return;
+      const cfg = getSiteSettings();
+      const maxMb = cfg.maxVideoSizeMb || 100;
+      if (!f.type || !f.type.startsWith("video/")) {
+        showToast("Vui lòng chọn tệp video hợp lệ.");
+        return;
+      }
+      if (f.size > maxMb * 1024 * 1024) {
+        showToast(`Video quá lớn (tối đa ${maxMb}MB).`);
+        return;
+      }
+      selectedReelVideoFile = f;
+      reelVideoObjUrl = URL.createObjectURL(f);
+      crVidPreview.src = reelVideoObjUrl;
+      crVidPreview.style.display = "block";
+      crPreviewVidEmpty.style.display = "none";
+      crVidLabel.textContent = "Đổi video: " + f.name;
+      const sizeMb = (f.size / (1024 * 1024)).toFixed(1);
+      crVidMeta.textContent = `Dung lượng: ${sizeMb} MB · Trang chủ & Reels`;
+      crVidMetaRow.style.display = "flex";
+
+      const meta = await readVideoMetadata(f);
+      if (selectedReelVideoFile !== f) return;
+      selectedReelVideoDuration = meta.duration || 0;
+      selectedReelVideoWidth = meta.width || 0;
+      selectedReelVideoHeight = meta.height || 0;
+      crVidMeta.textContent = `${meta.duration ? `Thời lượng: ${formatDuration(meta.duration)} · ` : ""}${sizeMb} MB · Trang chủ & Reels`;
     };
 
     // ---- Story Viewer Modal (Text/Image 60s Auto-Advance + Video ngắn playback) ----
@@ -1269,25 +1755,37 @@
     const storyModalBox = storyModal.querySelector(".twin-story-viewer-modal");
     function resetStoryViewerOrientation() {
       if (!storyModalBox) return;
-      storyModalBox.classList.remove("is-landscape-video");
+      storyModalBox.classList.remove("is-landscape-video", "is-text-story", "has-media-ratio");
       storyModalBox.style.removeProperty("--video-ar");
       storyModalBox.style.removeProperty("--video-ratio");
+      storyModalBox.style.removeProperty("--story-ar");
+      storyModalBox.style.removeProperty("--story-ratio");
+    }
+    function applyStoryMediaAspect(w, h) {
+      if (!storyModalBox || !w || !h) return;
+      const clamped = Math.min(Math.max(w / h, 0.45), 2.3);
+      storyModalBox.classList.remove("is-text-story");
+      storyModalBox.classList.add("has-media-ratio");
+      storyModalBox.classList.toggle("is-landscape-video", clamped > 1.05);
+      storyModalBox.style.setProperty("--story-ar", `${w} / ${h}`);
+      storyModalBox.style.setProperty("--story-ratio", clamped.toFixed(4));
+      storyModalBox.style.setProperty("--video-ar", `${w} / ${h}`);
+      storyModalBox.style.setProperty("--video-ratio", clamped.toFixed(4));
     }
     function syncStoryVideoOrientation() {
       if (!storyModalBox || !isVideoStory(viewingStory)) return;
       const vw = storyVideoEl.videoWidth || Number(viewingStory?.videoWidth) || 0;
       const vh = storyVideoEl.videoHeight || Number(viewingStory?.videoHeight) || 0;
-      if (!vw || !vh) return;
-      const isLandscape = vw > vh * 1.05;
-      if (isLandscape) {
-        storyModalBox.style.setProperty("--video-ar", `${vw} / ${vh}`);
-        storyModalBox.style.setProperty("--video-ratio", String(vw / vh));
-        storyModalBox.classList.add("is-landscape-video");
-      } else {
-        resetStoryViewerOrientation();
-      }
+      if (vw && vh) applyStoryMediaAspect(vw, vh);
+    }
+    function syncStoryImageOrientation() {
+      if (!storyModalBox || !viewingStory || isVideoStory(viewingStory) || viewingStory.type === "text") return;
+      const nw = storyImgEl.naturalWidth || 0;
+      const nh = storyImgEl.naturalHeight || 0;
+      if (nw && nh) applyStoryMediaAspect(nw, nh);
     }
     storyVideoEl.addEventListener("loadedmetadata", syncStoryVideoOrientation);
+    storyImgEl.addEventListener("load", syncStoryImageOrientation);
 
     storyVideoEl.onended = () => {
       if (storyModal.classList.contains("open") && isVideoStory(viewingStory)) {
@@ -2048,6 +2546,7 @@
         }
       } else if (s.type === "text" || (!s.imageUrl && s.text)) {
         resetStoryViewerOrientation();
+        storyModalBox?.classList.add("is-text-story");
         storyImgEl.style.display = "none";
         storyVideoEl.style.display = "none";
         storyMuteBtn.style.display = "none";
@@ -2063,6 +2562,9 @@
         storyMuteBtn.style.display = "none";
         storyImgEl.style.display = "block";
         storyImgEl.src = s.imageUrl;
+        if (storyImgEl.complete && storyImgEl.naturalWidth) {
+          syncStoryImageOrientation();
+        }
         if (s.caption) {
           capEl.textContent = s.caption;
           capEl.style.display = "block";
@@ -2654,11 +3156,16 @@
           }
         };
 
-        function canPublishCurrentDestination() {
-          if (activeStoryTarget === "story") {
-            return canPublishStoryNow();
-          }
-          if (!requireMemberAction(me, "đăng nội dung lên Trang chủ")) return false;
+        function getSelectedReelPrivacyPayload() {
+          const privacy = crPrivacySelect?.value || "public";
+          return {
+            privacy,
+            allowedFriendUids: privacy === "friends" && Array.isArray(me?.friends) ? me.friends : []
+          };
+        }
+
+        function canPublishReelNow() {
+          if (!requireMemberAction(me, "đăng nội dung lên Trang chủ & Reels")) return false;
           const cfg = getSiteSettings();
           if (cfg.readOnlyMode && !isUserAdmin(me)) {
             showToast("Hệ thống đang ở chế độ chỉ đọc. Chỉ Admin được đăng nội dung mới.");
@@ -2667,151 +3174,89 @@
           return true;
         }
 
-        // Publish Text (Tin 24h hoặc Trang chủ Vĩnh viễn dạng tin)
+        // ---- Modal Số 1: Đăng Tin 24 giờ (Chữ, Ảnh, Video ≤ 60s) vào vòng tròn Tin ----
         document.getElementById("cs-publish-text").onclick = async () => {
-          if (!canPublishCurrentDestination()) return;
+          if (!canPublishStoryNow()) return;
           const text = csTextInput.value.trim();
-          if (!text) return showToast("Hãy nhập nội dung văn bản.");
+          if (!text) return showToast("Hãy nhập nội dung tin 24 giờ.");
           const btn = document.getElementById("cs-publish-text");
-          const isFeed = activeStoryTarget === "feed";
           btn.disabled = true;
           btn.textContent = "Đang đăng...";
           try {
-            if (isFeed) {
-              await addDoc(collection(db, "posts"), {
-                authorUid: me.uid,
-                authorName: me.name,
-                authorAvatar: me.avatar || DEFAULT_AVATAR,
-                content: text,
-                isHtml: false,
-                feeling: "",
-                storyStyle: true,
-                storyType: "text",
-                bgId: selectedStoryBg,
-                fontClass: csFontSelect.value,
-                imageUrl: "",
-                imageUrls: [],
-                videoUrl: "",
-                videoType: "",
-                videoDuration: 0,
-                videoPoster: "",
-                pinned: false,
-                ...getSelectedStoryPrivacyPayload(),
-                reactions: {},
-                comments: [],
-                savedBy: [],
-                sharesCount: 0,
-                createdAt: serverTimestamp()
-              });
-            } else {
-              await addDoc(collection(db, "stories"), {
-                type: "text",
-                authorUid: me.uid,
-                authorName: me.name,
-                authorAvatar: me.avatar || DEFAULT_AVATAR,
-                text,
-                bgId: selectedStoryBg,
-                fontClass: csFontSelect.value,
-                imageUrl: "",
-                caption: "",
-                ...getSelectedStoryPrivacyPayload(),
-                likes: [],
-                replies: [],
-                savedBy: [],
-                sharesCount: 0,
-                createdAt: serverTimestamp()
-              });
-            }
+            await addDoc(collection(db, "stories"), {
+              type: "text",
+              authorUid: me.uid,
+              authorName: me.name,
+              authorAvatar: me.avatar || DEFAULT_AVATAR,
+              text,
+              bgId: selectedStoryBg,
+              fontClass: csFontSelect.value,
+              imageUrl: "",
+              caption: "",
+              ...getSelectedStoryPrivacyPayload(),
+              likes: [],
+              replies: [],
+              savedBy: [],
+              sharesCount: 0,
+              createdAt: serverTimestamp()
+            });
             csTextInput.value = "";
             syncStoryTextStageLayout();
             createStoryModal.classList.remove("open");
-            showToast(isFeed ? "Đã đăng dạng tin vĩnh viễn lên Trang chủ!" : "Đã đăng tin chữ (hiển thị 24h)!");
+            showToast("Đã đăng tin chữ (hiển thị 24 giờ ở vòng tròn Tin)!");
           } catch (err) {
             showToast(friendlyError(err));
           } finally {
             btn.disabled = false;
-            btn.textContent = getPublishBtnLabels().text;
+            btn.textContent = "Đăng tin";
           }
         };
 
-        // Publish Image (Tin 24h hoặc Trang chủ Vĩnh viễn dạng tin)
         document.getElementById("cs-publish-img").onclick = async () => {
-          if (!canPublishCurrentDestination()) return;
+          if (!canPublishStoryNow()) return;
           if (!selectedStoryFile) return showToast("Hãy chọn một tấm ảnh.");
           const btn = document.getElementById("cs-publish-img");
-          const isFeed = activeStoryTarget === "feed";
           btn.disabled = true;
           btn.textContent = "Đang tải ảnh...";
           try {
             const imageUrl = await uploadToCloudinary(selectedStoryFile);
             const caption = csImgCaption.value.trim();
-            if (isFeed) {
-              await addDoc(collection(db, "posts"), {
-                authorUid: me.uid,
-                authorName: me.name,
-                authorAvatar: me.avatar || DEFAULT_AVATAR,
-                content: caption,
-                isHtml: false,
-                feeling: "",
-                storyStyle: true,
-                storyType: "image",
-                imageUrl,
-                imageUrls: [imageUrl],
-                videoUrl: "",
-                videoType: "",
-                videoDuration: 0,
-                videoPoster: "",
-                pinned: false,
-                ...getSelectedStoryPrivacyPayload(),
-                reactions: {},
-                comments: [],
-                savedBy: [],
-                sharesCount: 0,
-                createdAt: serverTimestamp()
-              });
-            } else {
-              await addDoc(collection(db, "stories"), {
-                type: "image",
-                authorUid: me.uid,
-                authorName: me.name,
-                authorAvatar: me.avatar || DEFAULT_AVATAR,
-                imageUrl,
-                caption,
-                ...getSelectedStoryPrivacyPayload(),
-                likes: [],
-                replies: [],
-                savedBy: [],
-                sharesCount: 0,
-                createdAt: serverTimestamp()
-              });
-            }
+            await addDoc(collection(db, "stories"), {
+              type: "image",
+              authorUid: me.uid,
+              authorName: me.name,
+              authorAvatar: me.avatar || DEFAULT_AVATAR,
+              imageUrl,
+              caption,
+              ...getSelectedStoryPrivacyPayload(),
+              likes: [],
+              replies: [],
+              savedBy: [],
+              sharesCount: 0,
+              createdAt: serverTimestamp()
+            });
             selectedStoryFile = null;
             csImgInput.value = "";
             csImgCaption.value = "";
             csImgPreviewBox.style.display = "none";
-            csImgLabel.textContent = "Chọn ảnh từ thiết bị";
+            csImgLabel.textContent = "Chọn ảnh";
             createStoryModal.classList.remove("open");
-            showToast(isFeed ? "Đã đăng ảnh dạng tin lên Trang chủ!" : "Đã đăng tin ảnh (hiển thị 24h)!");
+            showToast("Đã đăng tin ảnh 24 giờ!");
           } catch (err) {
             showToast(friendlyError(err));
           } finally {
             btn.disabled = false;
-            btn.textContent = getPublishBtnLabels().img;
+            btn.textContent = "Đăng tin";
           }
         };
 
-        // Publish Short Video ≤ 60s (Tin 24h hoặc Trang chủ Vĩnh viễn dạng tin)
         document.getElementById("cs-publish-vid").onclick = async () => {
-          if (!canPublishCurrentDestination()) return;
+          if (!canPublishStoryNow()) return;
           const cfg = getSiteSettings();
           const maxSec = cfg.maxShortVideoSec || 60;
-          const isFeed = activeStoryTarget === "feed";
-          if (isFeed && !cfg.allowVideoPosts && !isUserAdmin(me)) {
-            return showToast("Admin đang tạm tắt đăng video lên Trang chủ.");
-          }
           if (!selectedStoryVideoFile) return showToast("Hãy chọn một video ngắn.");
           if (storyVideoTooLong || selectedStoryVideoDuration > maxSec) {
-            return showToast(`Video chỉ cho phép tối đa ${maxSec} giây.`);
+            return showToast(`Video Tin 24 giờ chỉ cho phép tối đa ${maxSec} giây.`);
           }
           const btn = document.getElementById("cs-publish-vid");
           btn.disabled = true;
@@ -2831,68 +3276,219 @@
             );
             const finalDur = uploaded.duration || selectedStoryVideoDuration || 0;
             if (finalDur > maxSec) {
-              return showToast(`Video dài ${finalDur}s vượt quá giới hạn ${maxSec} giây.`);
+              return showToast(`Video dài ${finalDur}s vượt quá giới hạn ${maxSec} giây cho Tin 24 giờ.`);
             }
             const caption = csVidCaption.value.trim();
             const poster = uploaded.poster || getVideoPosterUrl(uploaded.url);
-            if (isFeed) {
-              await addDoc(collection(db, "posts"), {
-                authorUid: me.uid,
-                authorName: me.name,
-                authorAvatar: me.avatar || DEFAULT_AVATAR,
-                content: caption,
-                isHtml: false,
-                feeling: "",
-                storyStyle: true,
-                storyType: "video",
-                imageUrl: "",
-                imageUrls: [],
-                videoUrl: uploaded.url,
-                videoType: "video",
-                videoPoster: poster,
-                videoDuration: finalDur,
-                videoWidth: uploaded.width || selectedStoryVideoWidth || 0,
-                videoHeight: uploaded.height || selectedStoryVideoHeight || 0,
-                pinned: false,
-                ...getSelectedStoryPrivacyPayload(),
-                reactions: {},
-                comments: [],
-                savedBy: [],
-                sharesCount: 0,
-                createdAt: serverTimestamp()
-              });
-            } else {
-              await addDoc(collection(db, "stories"), {
-                type: "video",
-                authorUid: me.uid,
-                authorName: me.name,
-                authorAvatar: me.avatar || DEFAULT_AVATAR,
-                videoUrl: uploaded.url,
-                videoPoster: poster,
-                videoWidth: uploaded.width || selectedStoryVideoWidth || 0,
-                videoHeight: uploaded.height || selectedStoryVideoHeight || 0,
-                duration: finalDur,
-                imageUrl: "",
-                caption,
-                ...getSelectedStoryPrivacyPayload(),
-                likes: [],
-                replies: [],
-                savedBy: [],
-                sharesCount: 0,
-                createdAt: serverTimestamp()
-              });
-            }
+            await addDoc(collection(db, "stories"), {
+              type: "video",
+              authorUid: me.uid,
+              authorName: me.name,
+              authorAvatar: me.avatar || DEFAULT_AVATAR,
+              videoUrl: uploaded.url,
+              videoPoster: poster,
+              videoWidth: uploaded.width || selectedStoryVideoWidth || 0,
+              videoHeight: uploaded.height || selectedStoryVideoHeight || 0,
+              duration: finalDur,
+              imageUrl: "",
+              caption,
+              ...getSelectedStoryPrivacyPayload(),
+              likes: [],
+              replies: [],
+              savedBy: [],
+              sharesCount: 0,
+              createdAt: serverTimestamp()
+            });
             csVidCaption.value = "";
             clearStoryVideo();
             createStoryModal.classList.remove("open");
-            showToast(isFeed ? "Đã đăng video dạng tin lên Trang chủ!" : "Đã đăng video ngắn vào Tin (24h)!");
+            showToast("Đã đăng tin video ngắn (24 giờ)!");
           } catch (err) {
             showToast(friendlyError(err));
           } finally {
             csVidProgress.style.display = "none";
             csVidProgressFill.style.width = "0%";
             btn.disabled = false;
-            btn.textContent = getPublishBtnLabels().vid;
+            btn.textContent = "Đăng tin";
+          }
+        };
+
+        // ---- Modal Số 2: Đăng lên Trang chủ & Reels ----
+        document.getElementById("cr-publish-text").onclick = async () => {
+          if (!canPublishReelNow()) return;
+          const text = crTextInput.value.trim();
+          if (!text) return showToast("Hãy nhập nội dung.");
+          const btn = document.getElementById("cr-publish-text");
+          btn.disabled = true;
+          btn.textContent = "Đang đăng...";
+          try {
+            await addDoc(collection(db, "posts"), {
+              authorUid: me.uid,
+              authorName: me.name,
+              authorAvatar: me.avatar || DEFAULT_AVATAR,
+              content: text,
+              isHtml: false,
+              feeling: "",
+              storyStyle: true,
+              storyType: "text",
+              reelEligible: true,
+              reelType: "text",
+              reelDuration: 60,
+              bgId: selectedReelTextBg,
+              fontClass: crFontSelect.value,
+              imageUrl: "",
+              imageUrls: [],
+              videoUrl: "",
+              videoType: "",
+              videoDuration: 0,
+              videoPoster: "",
+              pinned: false,
+              ...getSelectedReelPrivacyPayload(),
+              reactions: {},
+              comments: [],
+              savedBy: [],
+              sharesCount: 0,
+              createdAt: serverTimestamp()
+            });
+            crTextInput.value = "";
+            syncReelTextPreview();
+            createReelModal.classList.remove("open");
+            showToast("Đã đăng lên Trang chủ & Reels!");
+          } catch (err) {
+            showToast(friendlyError(err));
+          } finally {
+            btn.disabled = false;
+            btn.textContent = "Đăng";
+          }
+        };
+
+        document.getElementById("cr-publish-img").onclick = async () => {
+          if (!canPublishReelNow()) return;
+          if (!selectedReelImages.length) return showToast("Hãy chọn ít nhất 1 ảnh.");
+          const btn = document.getElementById("cr-publish-img");
+          btn.disabled = true;
+          btn.textContent = "Đang tải ảnh...";
+          crImgProgress.style.display = "flex";
+          crImgProgressFill.style.width = "0%";
+          try {
+            const imageUrls = [];
+            for (let i = 0; i < selectedReelImages.length; i++) {
+              const pct = Math.round((i / selectedReelImages.length) * 100);
+              crImgProgressFill.style.width = `${pct}%`;
+              crImgProgressText.textContent = `Đang tải ảnh ${i + 1}/${selectedReelImages.length}...`;
+              btn.textContent = `Đang tải ${i + 1}/${selectedReelImages.length}...`;
+              const url = await uploadToCloudinary(selectedReelImages[i].file);
+              if (url) imageUrls.push(url);
+            }
+            crImgProgressFill.style.width = "100%";
+            const caption = crImgCaption.value.trim();
+            await addDoc(collection(db, "posts"), {
+              authorUid: me.uid,
+              authorName: me.name,
+              authorAvatar: me.avatar || DEFAULT_AVATAR,
+              content: caption,
+              isHtml: false,
+              feeling: "",
+              storyStyle: true,
+              storyType: "image",
+              reelEligible: true,
+              reelType: "image",
+              reelDuration: 60,
+              bgId: selectedReelImgBg,
+              imageUrl: imageUrls[0] || "",
+              imageUrls,
+              videoUrl: "",
+              videoType: "",
+              videoDuration: 0,
+              videoPoster: "",
+              pinned: false,
+              ...getSelectedReelPrivacyPayload(),
+              reactions: {},
+              comments: [],
+              savedBy: [],
+              sharesCount: 0,
+              createdAt: serverTimestamp()
+            });
+            crImgCaption.value = "";
+            clearReelImages();
+            syncReelPreviewCaption();
+            createReelModal.classList.remove("open");
+            showToast("Đã đăng lên Trang chủ & Reels!");
+          } catch (err) {
+            showToast(friendlyError(err));
+          } finally {
+            crImgProgress.style.display = "none";
+            crImgProgressFill.style.width = "0%";
+            btn.disabled = false;
+            btn.textContent = "Đăng";
+          }
+        };
+
+        document.getElementById("cr-publish-vid").onclick = async () => {
+          if (!canPublishReelNow()) return;
+          const cfg = getSiteSettings();
+          if (!cfg.allowVideoPosts && !isUserAdmin(me)) {
+            return showToast("Admin đang tạm tắt đăng video.");
+          }
+          if (!selectedReelVideoFile) return showToast("Hãy chọn một video.");
+          const btn = document.getElementById("cr-publish-vid");
+          btn.disabled = true;
+          btn.textContent = "Đang tải video...";
+          crVidProgress.style.display = "flex";
+          crVidProgressFill.style.width = "0%";
+          crVidProgressText.textContent = "Đang tải video 0%...";
+          try {
+            const uploaded = await uploadVideoToCloudinary(
+              selectedReelVideoFile,
+              (pct) => {
+                crVidProgressFill.style.width = `${pct}%`;
+                crVidProgressText.textContent = `Đang tải video ${pct}%...`;
+                btn.textContent = `Đang tải ${pct}%...`;
+              },
+              { maxSizeMb: cfg.maxVideoSizeMb || 100 }
+            );
+            const finalDur = uploaded.duration || selectedReelVideoDuration || 0;
+            const caption = crVidCaption.value.trim();
+            const poster = uploaded.poster || getVideoPosterUrl(uploaded.url);
+            await addDoc(collection(db, "posts"), {
+              authorUid: me.uid,
+              authorName: me.name,
+              authorAvatar: me.avatar || DEFAULT_AVATAR,
+              content: caption,
+              isHtml: false,
+              feeling: "",
+              storyStyle: true,
+              storyType: "video",
+              reelEligible: true,
+              reelType: "video",
+              imageUrl: "",
+              imageUrls: [],
+              videoUrl: uploaded.url,
+              videoType: "video",
+              videoPoster: poster,
+              videoDuration: finalDur,
+              videoWidth: uploaded.width || selectedReelVideoWidth || 0,
+              videoHeight: uploaded.height || selectedReelVideoHeight || 0,
+              pinned: false,
+              ...getSelectedReelPrivacyPayload(),
+              reactions: {},
+              comments: [],
+              savedBy: [],
+              sharesCount: 0,
+              createdAt: serverTimestamp()
+            });
+            crVidCaption.value = "";
+            clearReelVideo();
+            syncReelPreviewCaption();
+            createReelModal.classList.remove("open");
+            showToast("Đã đăng lên Trang chủ & Reels!");
+          } catch (err) {
+            showToast(friendlyError(err));
+          } finally {
+            crVidProgress.style.display = "none";
+            crVidProgressFill.style.width = "0%";
+            btn.disabled = false;
+            btn.textContent = "Đăng";
           }
         };
 
@@ -2920,16 +3516,22 @@
         }
 
         const composeParam = new URLSearchParams(window.location.search).get("compose") || "";
-        if (composeParam === "story" || composeParam.startsWith("story-") || composeParam.startsWith("feed-")) {
+        if (
+          composeParam === "story" ||
+          composeParam.startsWith("story-") ||
+          composeParam.startsWith("feed-") ||
+          composeParam.startsWith("reel-")
+        ) {
           try {
             const cleanUrl = new URL(window.location.href);
             cleanUrl.searchParams.delete("compose");
             history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
           } catch {}
-          const target = composeParam.startsWith("feed-") ? "feed" : "story";
+          const isReel = composeParam.startsWith("feed-") || composeParam.startsWith("reel-");
           const tab = composeParam.endsWith("-image") ? "image" : composeParam.endsWith("-video") ? "video" : "text";
           setTimeout(() => {
-            openStoryModalFromAction({ target, tab });
+            if (isReel) openReelModalFromAction({ tab });
+            else openStoryModalFromAction({ tab });
           }, 120);
         }
 
