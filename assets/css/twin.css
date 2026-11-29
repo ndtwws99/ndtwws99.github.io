@@ -8932,7 +8932,7 @@ body.page-messages {
 
 .twin-pin-board {
   width: 100%;
-  max-width: 1760px;
+  max-width: 1120px;
   margin: 0 auto;
 }
 
@@ -9016,7 +9016,7 @@ body.page-messages {
 }
 
 .twin-pin-composer-wrap {
-  max-width: 720px;
+  max-width: 780px;
   margin: 0 auto 20px !important;
   border-radius: 24px !important;
   background: var(--surface-subtle) !important;
@@ -9061,6 +9061,24 @@ body.page-messages {
   .twin-pin-masonry {
     column-count: 1;
     column-gap: 0;
+  }
+}
+
+/* Trang chủ hiển thị gọn đúng 2 cột */
+#twin-feed.twin-pin-masonry {
+  column-count: 2;
+  column-gap: 20px;
+}
+@media (max-width: 767px) {
+  #twin-feed.twin-pin-masonry {
+    column-count: 2;
+    column-gap: 12px;
+  }
+}
+@media (max-width: 479px) {
+  #twin-feed.twin-pin-masonry {
+    column-count: 2;
+    column-gap: 10px;
   }
 }
 
@@ -9551,6 +9569,17 @@ body.page-messages {
     font-size: 11px;
   }
 }
+
+/* Ẩn hoàn toàn khung đăng bài viết ở tất cả mọi nơi */
+.twin-composer-card,
+#twin-composer-card,
+#pf-composer-card,
+#pf-composer-slot,
+#gd-composer,
+#pf-page-composer {
+  display: none !important;
+}
+
 
 
 

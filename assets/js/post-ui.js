@@ -2165,6 +2165,10 @@ export function renderPostList(container, posts, currentUser, emptyHtml = "") {
 // Reusable Full-Featured Post Composer (dùng trên Trang cá nhân giống Bảng tin)
 // ==========================================================================
 export function mountPostComposer(container, currentUser, { isProfilePage = false, onAvatarClick = null, groupId = "", groupName = "" } = {}) {
+  if (container) container.innerHTML = "";
+  return null;
+}
+function _legacyMountPostComposerUnused(container, currentUser, { isProfilePage = false, onAvatarClick = null, groupId = "", groupName = "" } = {}) {
   if (!container || !currentUser || isGuestUser(currentUser)) return null;
 
   container.innerHTML = `

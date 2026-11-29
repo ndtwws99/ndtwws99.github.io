@@ -651,10 +651,7 @@
         let profileComposer = null;
 
         if (isMe) {
-          profileComposer = mountPostComposer(document.getElementById("pf-composer-slot"), me, {
-            isProfilePage: true,
-            onAvatarClick: openAvatarViewer
-          });
+          profileComposer = null;
 
           if (coverCamWrap) coverCamWrap.style.display = "block";
           document.getElementById("pf-avatar-btn").style.display = "grid";

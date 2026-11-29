@@ -227,7 +227,8 @@
       document.getElementById("pf-page-avatar").src = p.coverUrl || DEFAULT_AVATAR;
       document.getElementById("pf-page-name").textContent = p.name;
       document.getElementById("pf-page-meta").textContent = `${p.category} · ${(p.followers || []).length} theo dõi`;
-      document.getElementById("pf-page-composer").style.display = !isGuestUser(me) && p.ownerUid === me.uid ? "block" : "none";
+      const pageComposerEl = document.getElementById("pf-page-composer");
+      if (pageComposerEl) pageComposerEl.style.display = "none";
     }
 
     document.getElementById("pf-page-cover-input").onchange = async (e) => {

@@ -515,7 +515,7 @@ function closeCreateSheet() {
 
 function openCreateSheet() {
   if (currentUserData && isGuestUser(currentUserData)) {
-    requireMemberAction(currentUserData, "đăng bài viết, video hoặc tin mới");
+    requireMemberAction(currentUserData, "đăng tin text, tin ảnh hoặc video mới");
     return;
   }
   document.getElementById("twin-notif-dropdown")?.classList.remove("open");
@@ -532,11 +532,12 @@ function triggerCreateAction(kind) {
     return;
   }
   const page = getCurrentPageKey();
-  if (kind === "post") {
+  if (kind === "story-text" || kind === "story-image" || kind === "story") {
+    const tab = kind === "story-image" ? "image" : "text";
     if (page === "home") {
-      window.dispatchEvent(new CustomEvent("twin-open-composer"));
+      window.dispatchEvent(new CustomEvent("twin-open-story-create", { detail: { tab } }));
     } else {
-      window.location.href = "./index.html?compose=post";
+      window.location.href = `./index.html?compose=${encodeURIComponent(kind)}`;
     }
     return;
   }
@@ -545,14 +546,6 @@ function triggerCreateAction(kind) {
       window.dispatchEvent(new CustomEvent("twin-open-upload-video"));
     } else {
       window.location.href = "./reels.html?upload=1";
-    }
-    return;
-  }
-  if (kind === "story") {
-    if (page === "home") {
-      window.dispatchEvent(new CustomEvent("twin-open-story-create"));
-    } else {
-      window.location.href = "./index.html?compose=story";
     }
   }
 }
@@ -687,11 +680,18 @@ function ensureOverlayShells() {
           <button type="button" id="twin-create-sheet-close" class="twin-icon-btn" style="width:32px;height:32px;" aria-label="Đóng">✕</button>
         </div>
         <div class="twin-create-sheet-grid">
-          <button type="button" class="twin-create-option" data-create-kind="post">
+          <button type="button" class="twin-create-option" data-create-kind="story-text">
             <span class="twin-create-option-ico is-post">${ICONS.edit}</span>
             <span class="twin-create-option-text">
-              <strong>Đăng bài viết</strong>
-              <small>Chia sẻ cảm nghĩ, ảnh hoặc video lên Nhật ký</small>
+              <strong>Đăng tin text (60s)</strong>
+              <small>Tạo tin văn bản nổi bật hiển thị trong 60 giây</small>
+            </span>
+          </button>
+          <button type="button" class="twin-create-option" data-create-kind="story-image">
+            <span class="twin-create-option-ico is-story">${ICONS.story}</span>
+            <span class="twin-create-option-text">
+              <strong>Đăng tin ảnh (60s)</strong>
+              <small>Chia sẻ khoảnh khắc ảnh hiển thị trong 60 giây</small>
             </span>
           </button>
           <button type="button" class="twin-create-option" data-create-kind="video">
@@ -699,13 +699,6 @@ function ensureOverlayShells() {
             <span class="twin-create-option-text">
               <strong>Đăng Video</strong>
               <small>Tải video lên trang Reels toàn màn hình</small>
-            </span>
-          </button>
-          <button type="button" class="twin-create-option" data-create-kind="story">
-            <span class="twin-create-option-ico is-story">${ICONS.story}</span>
-            <span class="twin-create-option-text">
-              <strong>Tạo Tin</strong>
-              <small>Đăng khoảnh khắc ảnh, chữ hoặc video 24 giờ</small>
             </span>
           </button>
         </div>
@@ -751,7 +744,7 @@ export function renderAppChrome() {
 
       <nav class="twin-nav-center" aria-label="Điều hướng chính">
         <a href="./index.html" class="twin-nav-link twin-nav-tab ${page === "home" ? "active" : ""}" title="Khám phá"><span>Khám phá</span></a>
-        <a href="./reels.html" class="twin-nav-link twin-nav-tab ${page === "reels" ? "active" : ""}" title="Video"><span>Video</span></a>
+        <a href="./reels.html" class="twin-nav-link twin-nav-tab ${page === "reels" ? "active" : ""}" title="Reels"><span>Reels</span></a>
       </nav>
 
       <div class="twin-header-right" id="twin-header-right">
@@ -777,10 +770,10 @@ export function renderAppChrome() {
           <a href="./index.html" class="twin-pin-rail-btn ${page === "home" ? "active" : ""}" data-tip="Trang chủ" title="Trang chủ" aria-label="Trang chủ">
             ${ICONS.home}
           </a>
-          <a href="./reels.html" class="twin-pin-rail-btn ${page === "reels" ? "active" : ""}" data-tip="Khám phá Video" title="Video" aria-label="Video">
+          <a href="./reels.html" class="twin-pin-rail-btn ${page === "reels" ? "active" : ""}" data-tip="Reels" title="Reels" aria-label="Reels">
             ${ICONS.reels}
           </a>
-          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Tạo Ghim mới" title="Tạo Ghim / Bài viết mới" aria-label="Tạo mới">
+          <button type="button" id="twin-rail-create-btn" class="twin-pin-rail-btn twin-pin-rail-create" data-tip="Tạo mới" title="Đăng tin text (60s), tin ảnh (60s) hoặc video" aria-label="Tạo mới">
             ${ICONS.plus}
           </button>
           <a href="./friends.html" class="twin-pin-rail-btn ${page === "friends" ? "active" : ""}" data-tip="Bạn bè" title="Bạn bè" aria-label="Bạn bè">
@@ -788,10 +781,6 @@ export function renderAppChrome() {
           </a>
           <a href="./groups.html" class="twin-pin-rail-btn ${page === "groups" ? "active" : ""}" data-tip="Nhóm" title="Nhóm" aria-label="Nhóm">
             ${ICONS.groups}
-          </a>
-          <a href="./messages.html" class="twin-pin-rail-btn ${page === "messages" ? "active" : ""}" data-tip="Tin nhắn" title="Tin nhắn" aria-label="Tin nhắn">
-            ${ICONS.chat}
-            <span class="twin-badge twin-rail-badge" id="twin-rail-chat-badge" style="display:none">0</span>
           </a>
           <a href="./saved.html" class="twin-pin-rail-btn ${page === "saved" ? "active" : ""}" data-tip="Bảng đã lưu" title="Đã lưu" aria-label="Đã lưu">
             ${ICONS.bookmark}
@@ -813,10 +802,6 @@ export function renderAppChrome() {
 
       document.getElementById("twin-rail-create-btn")?.addEventListener("click", (e) => {
         e.stopPropagation();
-        if (page === "home" && typeof window.__twinOpenHomeComposer === "function") {
-          window.__twinOpenHomeComposer();
-          return;
-        }
         openCreateSheet();
       });
       document.getElementById("twin-rail-gemini-btn")?.addEventListener("click", (e) => {
@@ -917,7 +902,7 @@ export function renderAppChrome() {
     mobileBar.innerHTML = `
       <a href="./index.html" class="twin-mobile-tab ${page === "home" ? "active" : ""}" title="Trang chủ">${ICONS.home}<span>Trang chủ</span></a>
       <a href="./friends.html" class="twin-mobile-tab ${page === "friends" ? "active" : ""}" title="Bạn bè">${ICONS.friends}<span>Bạn bè</span></a>
-      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create" title="Đăng bài / Video / Tin" aria-label="Đăng bài, video hoặc tin">
+      <button type="button" id="twin-mobile-create-btn" class="twin-mobile-tab twin-mobile-tab-create" title="Đăng tin text (60s), tin ảnh (60s) hoặc video" aria-label="Đăng tin text (60s), tin ảnh (60s) hoặc video">
         <span class="twin-mobile-create-pill">${ICONS.plus}</span>
         <span>Đăng</span>
       </button>
@@ -2494,11 +2479,11 @@ export function openHelpModal(initialTab = "guide") {
         <!-- TAB 1: CÁCH SỬ DỤNG -->
         <div class="twin-settings-panel ${initialTab === "guide" ? "active" : ""}" data-hpanel="guide">
           <div class="twin-help-card">
-            <h3>1. Đăng bài, Album ảnh &amp; Quyền xem</h3>
+            <h3>1. Đăng tin text (60s), Tin ảnh (60s) &amp; Video</h3>
             <ul class="twin-help-list">
-              <li>Nhấn vào khung <strong>"Bạn đang nghĩ gì thế?"</strong> ở Bảng tin, Trang cá nhân hoặc Nhóm để mở rộng trình soạn thảo.</li>
-              <li>Chọn <strong>Ảnh / Album</strong> (tối đa 10 ảnh/bài) hoặc <strong>Video</strong> trực tiếp từ 2 icon nhanh bên phải.</li>
-              <li>Chọn quyền xem: <strong>Công khai</strong>, <strong>Bạn bè</strong> hoặc <strong>Riêng tư</strong> và chọn <strong>Cảm xúc</strong> đi kèm.</li>
+              <li>Nhấn nút <strong>+</strong> trên thanh điều hướng để chọn <strong>Đăng tin text (60s)</strong>, <strong>Đăng tin ảnh (60s)</strong> hoặc <strong>Đăng Video</strong>.</li>
+              <li><strong>Tin text &amp; Tin ảnh:</strong> Hiển thị tối đa 60 giây trên thanh Tin, hỗ trợ chọn màu nền nổi bật hoặc tải ảnh trực tiếp.</li>
+              <li><strong>Video Reels:</strong> Tải video lên trang <strong>Reels</strong> toàn màn hình để chia sẻ với cộng đồng.</li>
             </ul>
           </div>
 

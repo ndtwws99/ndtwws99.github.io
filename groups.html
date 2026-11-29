@@ -377,19 +377,12 @@
 
       const gdComposer = document.getElementById("gd-composer");
       const gdNote = document.getElementById("gd-composer-note");
-      if (canPostInGroup(g)) {
-        gdComposer.style.display = "block";
-        if (gdNote) gdNote.style.display = "none";
-        if (gdComposer.dataset.groupId !== g.id) {
-          gdComposer.dataset.groupId = g.id;
-          mountPostComposer(gdComposer, me, { groupId: g.id, groupName: g.name });
-        }
-      } else {
+      if (gdComposer) {
         gdComposer.style.display = "none";
         gdComposer.innerHTML = "";
         gdComposer.dataset.groupId = "";
-        if (gdNote) gdNote.style.display = isMember && isOwnerOnlyPosting(g) ? "block" : "none";
       }
+      if (gdNote) gdNote.style.display = "none";
     }
 
     function openGroupDetail(g, { scroll = true } = {}) {

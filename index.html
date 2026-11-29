@@ -27,28 +27,6 @@
 
   <main class="twin-main twin-pin-main">
     <div class="twin-pin-board">
-      <!-- Thanh lọc chủ đề kiểu Pinterest -->
-      <div class="twin-pin-cats-bar">
-        <div class="twin-pin-cats" id="twin-pin-cat-tabs" role="tablist" aria-label="Lọc bảng Ghim">
-          <button type="button" class="twin-pin-cat-tab active" data-cat="all" role="tab" aria-selected="true">Tất cả</button>
-          <button type="button" class="twin-pin-cat-tab" data-cat="images" role="tab" aria-selected="false">Hình ảnh</button>
-          <button type="button" class="twin-pin-cat-tab" data-cat="videos" role="tab" aria-selected="false">Video</button>
-          <button type="button" class="twin-pin-cat-tab" data-cat="text" role="tab" aria-selected="false">Bài viết</button>
-          <button type="button" class="twin-pin-cat-tab" data-cat="pinned" role="tab" aria-selected="false">Đã ghim</button>
-          <button type="button" class="twin-pin-cat-tab" data-cat="friends" role="tab" aria-selected="false">Bạn bè</button>
-        </div>
-        <div class="twin-pin-cats-actions">
-          <button type="button" id="twin-quick-create-pin" class="twin-btn twin-btn-primary twin-btn-sm">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-            <span>Tạo Ghim</span>
-          </button>
-          <button type="button" id="twin-community-toggle" class="twin-btn twin-btn-secondary twin-btn-sm" aria-expanded="false" aria-controls="twin-community-drawer">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3a5 5 0 0 1 5 5.7"/></svg>
-            <span>Cộng đồng</span>
-          </button>
-        </div>
-      </div>
-
       <!-- Thanh Stories gọn phía trên bảng Ghim -->
       <div class="twin-stories-row twin-pin-stories" id="twin-stories"></div>
 
@@ -57,14 +35,14 @@
         <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
           <div>
             <div style="font-weight:700;font-size:15px;">Bạn đang duyệt Twin ở chế độ Khách</div>
-            <p class="twin-post-meta" style="margin-top:2px;">Đăng nhập tài khoản để tạo Ghim, đăng tin, bình luận, lưu nội dung và nhắn tin.</p>
+            <p class="twin-post-meta" style="margin-top:2px;">Đăng nhập tài khoản để đăng tin text (60s), tin ảnh (60s), video, bình luận và lưu nội dung.</p>
           </div>
           <a href="./login.html" class="twin-btn twin-btn-primary twin-btn-sm">Đăng nhập ngay</a>
         </div>
       </div>
 
-      <!-- Khung tạo Ghim / đăng bài gọn (tự động nhận diện văn bản & mã HTML) -->
-      <div id="twin-composer-card" class="twin-card twin-composer-card twin-pin-composer-wrap">
+      <!-- Khung đăng bài viết đã tắt theo yêu cầu -->
+      <div id="twin-composer-card" class="twin-card twin-composer-card twin-pin-composer-wrap" hidden style="display:none !important;">
         <div class="twin-composer-bar">
           <div class="twin-composer-pills">
             <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem bài đăng">
@@ -212,7 +190,7 @@
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px;">
         <div style="min-width:0;">
           <h2 style="font-size:19px;font-weight:800;line-height:1.2;">Tạo tin mới</h2>
-          <p id="cs-policy-hint" class="twin-post-meta" style="margin-top:3px;">Tin hiển thị trong 24 giờ · Video ngắn tối đa 60 giây</p>
+          <p id="cs-policy-hint" class="twin-post-meta" style="margin-top:3px;">Tin text &amp; Tin ảnh hiển thị 60 giây · Video ngắn tối đa 60 giây</p>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
           <div class="twin-feeling-pill twin-privacy-pill" title="Quyền xem tin">
@@ -228,8 +206,8 @@
       </div>
 
       <div class="twin-seg-tabs" style="margin-bottom:14px;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;">
-        <button type="button" id="cs-tab-text" class="twin-seg-tab active">Văn bản</button>
-        <button type="button" id="cs-tab-image" class="twin-seg-tab">Ảnh</button>
+        <button type="button" id="cs-tab-text" class="twin-seg-tab active">Tin text (60s)</button>
+        <button type="button" id="cs-tab-image" class="twin-seg-tab">Tin ảnh (60s)</button>
         <button type="button" id="cs-tab-video" class="twin-seg-tab">Video</button>
       </div>
 
@@ -557,27 +535,15 @@
       }
     });
 
-    function openComposerFromAction() {
-      if (!requireMemberAction(me, "đăng bài viết")) return;
-      expandComposer(true);
-      composerCard.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    function openStoryModalFromAction() {
+    function openStoryModalFromAction(tab = "text") {
       if (!canPublishStoryNow()) return;
       syncSitePolicyUI({ skipStories: true });
+      switchStoryCreateTab(tab === "image" || tab === "video" ? tab : "text");
       createStoryModal.classList.add("open");
     }
 
-    window.__twinOpenHomeComposer = openComposerFromAction;
-    window.addEventListener("twin-open-composer", openComposerFromAction);
-    window.addEventListener("twin-open-story-create", openStoryModalFromAction);
-
-    // Quick Create Pin & Community Slide-Over Drawer
-    const quickCreatePinBtn = document.getElementById("twin-quick-create-pin");
-    quickCreatePinBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      openComposerFromAction();
+    window.addEventListener("twin-open-story-create", (e) => {
+      openStoryModalFromAction(e?.detail?.tab || "text");
     });
 
     const communityDrawer = document.getElementById("twin-community-drawer");
@@ -789,7 +755,7 @@
       const maxSec = cfg.maxShortVideoSec || 60;
       const hours = cfg.storyDurationHours || 24;
       if (csPolicyHint) {
-        csPolicyHint.textContent = `Tin hiển thị trong ${hours} giờ · Video ngắn tối đa ${maxSec} giây`;
+        csPolicyHint.textContent = `Tin text & Tin ảnh hiển thị 60 giây (${hours} giờ) · Video ngắn tối đa ${maxSec} giây`;
       }
       if (!selectedStoryVideoFile && csVidLabel) {
         csVidLabel.textContent = `Chọn video ngắn (tối đa ${maxSec} giây)`;
@@ -921,8 +887,8 @@
       }
     };
 
-    // ---- Story Viewer Modal (Text/Image 5s Auto-Advance + Video ngắn playback) ----
-    const STORY_AUTO_ADVANCE_MS = 5000;
+    // ---- Story Viewer Modal (Text/Image 60s Auto-Advance + Video ngắn playback) ----
+    const STORY_AUTO_ADVANCE_MS = 60000;
     const STORY_PAUSE_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.2"/><rect x="14" y="4" width="4" height="16" rx="1.2"/></svg>`;
     const STORY_PLAY_SVG = `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>`;
     const STORY_SOUND_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
@@ -2737,15 +2703,14 @@
         }
 
         const composeParam = new URLSearchParams(window.location.search).get("compose");
-        if (composeParam === "post" || composeParam === "story") {
+        if (composeParam === "story" || composeParam === "story-text" || composeParam === "story-image") {
           try {
             const cleanUrl = new URL(window.location.href);
             cleanUrl.searchParams.delete("compose");
             history.replaceState(null, "", cleanUrl.pathname + cleanUrl.search + cleanUrl.hash);
           } catch {}
           setTimeout(() => {
-            if (composeParam === "post") openComposerFromAction();
-            else openStoryModalFromAction();
+            openStoryModalFromAction(composeParam === "story-image" ? "image" : "text");
           }, 120);
         }
 
